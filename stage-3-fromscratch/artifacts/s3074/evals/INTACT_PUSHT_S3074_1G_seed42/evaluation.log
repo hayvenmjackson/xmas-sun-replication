@@ -1,0 +1,16 @@
+/usr/local/lib/python3.12/dist-packages/pygame/pkgdata.py:25: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_stream, resource_exists
+[2026-12-16 05:54:40,097][datasets][INFO] - JAX version 0.12.1 available.
+05:54:42 | INFO  | atomic_chec~| [atomic_save] installed crash-safe checkpoint plugin (write to sibling .tmp + fsync + atomic rename)
+[2026-12-16 05:54:42,257][root][INFO] - Cached 'action' from '/workspace/stage3/evals/INTACT_PUSHT_S3074_1G_seed42/cache/datasets/pusht_expert_train.h5'
+[2026-12-16 05:54:42,294][root][INFO] - Cached 'proprio' from '/workspace/stage3/evals/INTACT_PUSHT_S3074_1G_seed42/cache/datasets/pusht_expert_train.h5'
+[2026-12-16 05:54:42,346][root][INFO] - Cached 'state' from '/workspace/stage3/evals/INTACT_PUSHT_S3074_1G_seed42/cache/datasets/pusht_expert_train.h5'
+05:54:43 | INFO  | utils.py    | Created ViT-tiny from scratch with config: {'hidden_size': 192, 'num_hidden_layers': 12, 'num_attention_heads': 3, 'intermediate_size': 768, 'image_size': 224, 'patch_size': 14}
+1869611 valid starting points found for evaluation.
+[ 201659  209213  221574  472619 1015442 1028378 1529313 1627829 1805164
+ 2005714]
+EVAL_ACTION_HISTORY={"block_size": 5, "current_dataset_row_action_used": false, "initial_rows": "rows[t-slots:t]", "mode": "expert_continuation", "module": "action_history", "n_blocks": 1, "online_update": "shift in executed primitive actions", "padding": "raw-zero left padding only before episode start", "slots": 5, "target_action_visible": false}
+/usr/local/lib/python3.12/dist-packages/gymnasium/spaces/box.py:424: UserWarning: [33mWARN: Casting input x to numpy array.[0m
+  gym.logger.warn("Casting input x to numpy array.")
+{'success_rate': 100.0, 'episode_successes': array([ True,  True,  True,  True,  True,  True,  True,  True,  True,
+        True]), 'seeds': None, 'solver_timing': {'candidate_action_steps_sum': 0.0, 'candidate_action_steps_mean': 0.0, 'configured_rollout_budget_sum': 0.0, 'configured_rollout_budget_mean': 0.0, 'get_cost_calls_sum': 0.0, 'get_cost_calls_mean': 0.0, 'solve_time_sum': 0.367263708030805, 'solve_time_mean': 0.1836318540154025, 'num_solves': 2.0}, 'eval_total_time': 1.5001800060272217, 'cem_time_per_step': 0.1836318540154025, 'cem_time_per_episode': 0.0367263708030805, 'get_cost_calls': 0.0, 'rollout_candidates': 0.0, 'configured_rollout_candidates_per_solve': 0.0}

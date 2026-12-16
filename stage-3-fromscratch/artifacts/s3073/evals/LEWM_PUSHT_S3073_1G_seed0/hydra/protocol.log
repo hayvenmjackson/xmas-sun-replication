@@ -1,0 +1,4 @@
+[2026-12-16 06:00:47,323][datasets][INFO] - JAX version 0.12.1 available.
+[2026-12-16 06:00:50,040][root][INFO] - Cached 'action' from '/workspace/stage3/evals/LEWM_PUSHT_S3073_1G_seed0/cache/datasets/pusht_expert_train.h5'
+[2026-12-16 06:00:50,082][root][INFO] - Cached 'proprio' from '/workspace/stage3/evals/LEWM_PUSHT_S3073_1G_seed0/cache/datasets/pusht_expert_train.h5'
+[2026-12-16 06:00:50,140][root][INFO] - Cached 'state' from '/workspace/stage3/evals/LEWM_PUSHT_S3073_1G_seed0/cache/datasets/pusht_expert_train.h5'

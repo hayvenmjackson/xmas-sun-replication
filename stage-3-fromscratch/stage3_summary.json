@@ -1,0 +1,405 @@
+{
+  "experiment": "Stage 3a single-task PushT from-scratch INTACT/LeWM with official SIGReg 0.015 / SADL 0.01",
+  "seeds": [
+    3072,
+    3073,
+    3074,
+    3075,
+    3076,
+    3077,
+    3078
+  ],
+  "planners": {
+    "INTACT": "direct",
+    "LEWM": "cem"
+  },
+  "evaluation": "seeds 0/1/42 x 10 episodes per checkpoint",
+  "training": "one epoch = 5654 optimizer steps, global batch 256, single A40, world_size=1",
+  "models": {
+    "INTACT": {
+      "baseline": {
+        "per_seed": [
+          {
+            "seed": 3072,
+            "successes": 28,
+            "episodes": 30,
+            "success_rate": 93.33333333333333,
+            "per_eval_seed": {
+              "0": 10,
+              "1": 8,
+              "42": 10
+            }
+          },
+          {
+            "seed": 3073,
+            "successes": 26,
+            "episodes": 30,
+            "success_rate": 86.66666666666667,
+            "per_eval_seed": {
+              "0": 10,
+              "1": 8,
+              "42": 8
+            }
+          },
+          {
+            "seed": 3074,
+            "successes": 28,
+            "episodes": 30,
+            "success_rate": 93.33333333333333,
+            "per_eval_seed": {
+              "0": 10,
+              "1": 8,
+              "42": 10
+            }
+          },
+          {
+            "seed": 3075,
+            "successes": 27,
+            "episodes": 30,
+            "success_rate": 90.0,
+            "per_eval_seed": {
+              "0": 10,
+              "1": 9,
+              "42": 8
+            }
+          },
+          {
+            "seed": 3076,
+            "successes": 28,
+            "episodes": 30,
+            "success_rate": 93.33333333333333,
+            "per_eval_seed": {
+              "0": 10,
+              "1": 9,
+              "42": 9
+            }
+          },
+          {
+            "seed": 3077,
+            "successes": 28,
+            "episodes": 30,
+            "success_rate": 93.33333333333333,
+            "per_eval_seed": {
+              "0": 10,
+              "1": 9,
+              "42": 9
+            }
+          },
+          {
+            "seed": 3078,
+            "successes": 27,
+            "episodes": 30,
+            "success_rate": 90.0,
+            "per_eval_seed": {
+              "0": 9,
+              "1": 9,
+              "42": 9
+            }
+          }
+        ],
+        "episodes": 210,
+        "successes": 192,
+        "success_rate": 91.42857142857143,
+        "mean_seed_success_rate": 91.42857142857143
+      },
+      "sadl": {
+        "per_seed": [
+          {
+            "seed": 3072,
+            "successes": 28,
+            "episodes": 30,
+            "success_rate": 93.33333333333333,
+            "per_eval_seed": {
+              "0": 10,
+              "1": 9,
+              "42": 9
+            }
+          },
+          {
+            "seed": 3073,
+            "successes": 28,
+            "episodes": 30,
+            "success_rate": 93.33333333333333,
+            "per_eval_seed": {
+              "0": 10,
+              "1": 8,
+              "42": 10
+            }
+          },
+          {
+            "seed": 3074,
+            "successes": 28,
+            "episodes": 30,
+            "success_rate": 93.33333333333333,
+            "per_eval_seed": {
+              "0": 10,
+              "1": 8,
+              "42": 10
+            }
+          },
+          {
+            "seed": 3075,
+            "successes": 27,
+            "episodes": 30,
+            "success_rate": 90.0,
+            "per_eval_seed": {
+              "0": 10,
+              "1": 9,
+              "42": 8
+            }
+          },
+          {
+            "seed": 3076,
+            "successes": 28,
+            "episodes": 30,
+            "success_rate": 93.33333333333333,
+            "per_eval_seed": {
+              "0": 10,
+              "1": 8,
+              "42": 10
+            }
+          },
+          {
+            "seed": 3077,
+            "successes": 27,
+            "episodes": 30,
+            "success_rate": 90.0,
+            "per_eval_seed": {
+              "0": 10,
+              "1": 9,
+              "42": 8
+            }
+          },
+          {
+            "seed": 3078,
+            "successes": 28,
+            "episodes": 30,
+            "success_rate": 93.33333333333333,
+            "per_eval_seed": {
+              "0": 10,
+              "1": 9,
+              "42": 9
+            }
+          }
+        ],
+        "episodes": 210,
+        "successes": 194,
+        "success_rate": 92.38095238095238,
+        "mean_seed_success_rate": 92.38095238095238
+      },
+      "all7_paired": {
+        "a_success": 192,
+        "b_success": 194,
+        "a_only": 4,
+        "b_only": 6,
+        "n_discordant": 10,
+        "exact_mcnemar_p": 0.75390625,
+        "baseline_success_rate": 91.42857142857143,
+        "sadl_success_rate": 92.38095238095238
+      },
+      "published3_paired": {
+        "a_success": 82,
+        "b_success": 84,
+        "a_only": 1,
+        "b_only": 3,
+        "n_discordant": 4,
+        "exact_mcnemar_p": 0.625,
+        "baseline_success_rate": 91.11111111111111,
+        "sadl_success_rate": 93.33333333333333
+      }
+    },
+    "LEWM": {
+      "baseline": {
+        "per_seed": [
+          {
+            "seed": 3072,
+            "successes": 26,
+            "episodes": 30,
+            "success_rate": 86.66666666666667,
+            "per_eval_seed": {
+              "0": 9,
+              "1": 10,
+              "42": 7
+            }
+          },
+          {
+            "seed": 3073,
+            "successes": 26,
+            "episodes": 30,
+            "success_rate": 86.66666666666667,
+            "per_eval_seed": {
+              "0": 9,
+              "1": 9,
+              "42": 8
+            }
+          },
+          {
+            "seed": 3074,
+            "successes": 26,
+            "episodes": 30,
+            "success_rate": 86.66666666666667,
+            "per_eval_seed": {
+              "0": 9,
+              "1": 8,
+              "42": 9
+            }
+          },
+          {
+            "seed": 3075,
+            "successes": 25,
+            "episodes": 30,
+            "success_rate": 83.33333333333333,
+            "per_eval_seed": {
+              "0": 9,
+              "1": 9,
+              "42": 7
+            }
+          },
+          {
+            "seed": 3076,
+            "successes": 27,
+            "episodes": 30,
+            "success_rate": 90.0,
+            "per_eval_seed": {
+              "0": 10,
+              "1": 9,
+              "42": 8
+            }
+          },
+          {
+            "seed": 3077,
+            "successes": 27,
+            "episodes": 30,
+            "success_rate": 90.0,
+            "per_eval_seed": {
+              "0": 9,
+              "1": 9,
+              "42": 9
+            }
+          },
+          {
+            "seed": 3078,
+            "successes": 24,
+            "episodes": 30,
+            "success_rate": 80.0,
+            "per_eval_seed": {
+              "0": 7,
+              "1": 9,
+              "42": 8
+            }
+          }
+        ],
+        "episodes": 210,
+        "successes": 181,
+        "success_rate": 86.19047619047619,
+        "mean_seed_success_rate": 86.19047619047619
+      },
+      "sadl": {
+        "per_seed": [
+          {
+            "seed": 3072,
+            "successes": 26,
+            "episodes": 30,
+            "success_rate": 86.66666666666667,
+            "per_eval_seed": {
+              "0": 8,
+              "1": 9,
+              "42": 9
+            }
+          },
+          {
+            "seed": 3073,
+            "successes": 24,
+            "episodes": 30,
+            "success_rate": 80.0,
+            "per_eval_seed": {
+              "0": 7,
+              "1": 8,
+              "42": 9
+            }
+          },
+          {
+            "seed": 3074,
+            "successes": 25,
+            "episodes": 30,
+            "success_rate": 83.33333333333333,
+            "per_eval_seed": {
+              "0": 9,
+              "1": 8,
+              "42": 8
+            }
+          },
+          {
+            "seed": 3075,
+            "successes": 25,
+            "episodes": 30,
+            "success_rate": 83.33333333333333,
+            "per_eval_seed": {
+              "0": 8,
+              "1": 8,
+              "42": 9
+            }
+          },
+          {
+            "seed": 3076,
+            "successes": 27,
+            "episodes": 30,
+            "success_rate": 90.0,
+            "per_eval_seed": {
+              "0": 9,
+              "1": 9,
+              "42": 9
+            }
+          },
+          {
+            "seed": 3077,
+            "successes": 26,
+            "episodes": 30,
+            "success_rate": 86.66666666666667,
+            "per_eval_seed": {
+              "0": 9,
+              "1": 8,
+              "42": 9
+            }
+          },
+          {
+            "seed": 3078,
+            "successes": 24,
+            "episodes": 30,
+            "success_rate": 80.0,
+            "per_eval_seed": {
+              "0": 6,
+              "1": 8,
+              "42": 10
+            }
+          }
+        ],
+        "episodes": 210,
+        "successes": 177,
+        "success_rate": 84.28571428571429,
+        "mean_seed_success_rate": 84.28571428571429
+      },
+      "all7_paired": {
+        "a_success": 181,
+        "b_success": 177,
+        "a_only": 23,
+        "b_only": 19,
+        "n_discordant": 42,
+        "exact_mcnemar_p": 0.6439689563703723,
+        "baseline_success_rate": 86.19047619047619,
+        "sadl_success_rate": 84.28571428571429
+      },
+      "published3_paired": {
+        "a_success": 78,
+        "b_success": 75,
+        "a_only": 9,
+        "b_only": 6,
+        "n_discordant": 15,
+        "exact_mcnemar_p": 0.60723876953125,
+        "baseline_success_rate": 86.66666666666667,
+        "sadl_success_rate": 83.33333333333333
+      }
+    }
+  },
+  "caveat_4task": "SADL README epoch-1 headline is joint four-task training; these cells are single-task PushT. Four-task datasets total 260 GB and one epoch is 22,782 steps."
+}

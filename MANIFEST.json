@@ -22,9 +22,9 @@
     "results_sha256": "317640fefbed9d805d48a0318f94c5dde492c239c9345de3cc0740b76ca84644",
     "checkpoint_sha256": "62717a29698f588d7d10013f95b96a3f80ec5df68043d64d2a793eaeed377392"
   },
-  "readme_sha256": "37a8785a90b19decfef620c5ff3f66223f94dbfd7f672063fd5d686f2efd05da",
+  "readme_sha256": "b9bcd8ca29a64d3f2e93d32ac5340e52d31ae0cb1300131cd8233c0c508cc68f",
   "old_void_readme_sha256": "26e75bb30ea7619de31937e15edcbd985424a23b2872e5a1f59414983561f971",
-  "runpod_resources": "one A40 pod (5ypezlyfkvvr5t) for Stage 2b, deleted; no active Runpod resources",
+  "runpod_resources": "Stage 2b: one A40 (5ypezlyfkvvr5t); Stage 3: seven A40s (seeds 3072-3078) plus TI-JEPA A40 (s8hjq9n1vi9cgo); all 9 pods deleted; no active Runpod resources",
   "publication": "none; no arXiv, website, or X post",
   "stage2b": {
     "status": "pilot complete; negative SADL add-on result; n=1 historical checkpoint per model",
@@ -58,5 +58,24 @@
       "lewm_sadl": "99c9edd5d7ac3bfa6314bc48329ab855e9d0acfd832bd92fb8c41ea187fdeeae"
     },
     "notes": "Trained arm weights were not copied off the ephemeral pod; configs/logs/eval sidecars and weight hashes are archived."
+  },
+  "stage3": {
+    "status": "complete; 3a single-task null; 3b toy positive relative; 3c TI-JEPA exploratory null",
+    "manifest": "stage-3-fromscratch/MANIFEST.json",
+    "protocol": "stage-3-fromscratch/PROTOCOL.md",
+    "results": "stage-3-fromscratch/RESULTS.md",
+    "toy_results": "stage-3-fromscratch/TOY_RESULTS.md",
+    "tijepa_results": "stage-3-fromscratch/TIJEPA_RESULTS.md",
+    "summary": "stage-3-fromscratch/stage3_summary.json",
+    "weights_sha256": "stage-3-fromscratch/weights_sha256.txt",
+    "primary_result_3a": {
+      "INTACT": {"baseline": 91.42857142857143, "sadl": 92.38095238095238, "exact_mcnemar_p": 0.75390625},
+      "LEWM": {"baseline": 86.19047619047619, "sadl": 84.28571428571429, "exact_mcnemar_p": 0.6439689563703723},
+      "evaluation": "PushT, seeds 0/1/42 x 10 episodes; n=7 seeds"
+    },
+    "toy_3b": {"pre_specified_best_relative": 0.1148, "posthoc_best_relative": 0.1227, "official_anchor_relative": 0.02327837844325354},
+    "tijepa_3c": {"mean_baseline_v_t_mse": 0.5227438889329679, "mean_sadl_v_t_mse": 0.5286808855575761, "status": "exploratory null"},
+    "scope_caveat": "README epoch-1 headline is joint four-task training; Stage 3a cells are single-task PushT. 4T needs ~260 GB data and 22,782 steps/cell; not run and not refuted.",
+    "weights": "Raw Stage 3 arm weights were not copied off the ephemeral pods; all 28 SHA-256 hashes are archived."
   }
 }

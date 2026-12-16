@@ -1,0 +1,55 @@
+
+==== CONFIG ====
+cache_dir: /workspace/stage3/evals/LEWM_PUSHT_S3072_1G_BASE_seed42/cache
+solver:
+  _target_: sic_solver.TimedCEMSolver
+  model: ???
+  batch_size: 1
+  num_samples: 300
+  var_scale: 1.0
+  n_steps: 30
+  topk: 30
+  device: cuda
+  seed: ${seed}
+world:
+  env_name: swm/PushT-v1
+  num_envs: ${eval.num_eval}
+  max_episode_steps: 100
+dataset:
+  stats: ${eval.dataset_name}
+  keys_to_cache:
+  - action
+  - proprio
+  - state
+seed: 42
+policy: model/weights_epoch_1.pt
+plan_config:
+  horizon: 5
+  receding_horizon: 5
+  action_block: 5
+eval:
+  num_eval: 10
+  goal_offset_steps: 25
+  eval_budget: 50
+  episode_manifest: null
+  episode_split: test
+  img_size: 224
+  dataset_name: pusht_expert_train
+  actor_warmstart: false
+  callables:
+  - method: _set_state
+    args:
+      state:
+        value: state
+  - method: _set_goal_state
+    args:
+      goal_state:
+        value: goal_state
+  save_video: false
+output:
+  filename: /workspace/stage3/evals/LEWM_PUSHT_S3072_1G_BASE_seed42/evaluation.txt
+
+==== RESULTS ====
+metrics: {'success_rate': 70.0, 'episode_successes': array([ True,  True,  True,  True, False, False,  True,  True,  True,
+       False]), 'seeds': None, 'solver_timing': {'actor_warmstart_enabled_sum': 0.0, 'actor_warmstart_enabled_mean': 0.0, 'candidate_action_sequences_sum': 117000.0, 'candidate_action_sequences_mean': 58500.0, 'candidate_action_steps_sum': 585000.0, 'candidate_action_steps_mean': 292500.0, 'cem_final_best_cost_sum': 47.22478689452013, 'cem_final_best_cost_mean': 23.612393447260065, 'cem_final_elite_mean_cost_sum': 48.34473107655843, 'cem_final_elite_mean_cost_mean': 24.172365538279216, 'cem_final_elite_over_initial_mean_ratio_sum': 0.3617384040422393, 'cem_final_elite_over_initial_mean_ratio_mean': 0.18086920202111964, 'cem_final_mean_action_cost_sum': 48.17809026539326, 'cem_final_mean_action_cost_mean': 24.08904513269663, 'cem_final_population_mean_cost_sum': 54.73156367540359, 'cem_final_population_mean_cost_mean': 27.365781837701796, 'cem_initial_best_cost_sum': 208.7491470972697, 'cem_initial_best_cost_mean': 104.37457354863486, 'cem_initial_best_to_final_best_delta_sum': 161.52436020274956, 'cem_initial_best_to_final_best_delta_mean': 80.76218010137478, 'cem_initial_elite_mean_cost_sum': 270.14359696706134, 'cem_initial_elite_mean_cost_mean': 135.07179848353067, 'cem_initial_mean_action_cost_sum': 380.64988797505697, 'cem_initial_mean_action_cost_mean': 190.32494398752848, 'cem_initial_population_mean_cost_sum': 415.2477055867513, 'cem_initial_population_mean_cost_mean': 207.62385279337565, 'cem_initial_to_final_elite_delta_sum': 332.3051568984985, 'cem_initial_to_final_elite_delta_mean': 166.15257844924926, 'configured_horizon_sum': 10.0, 'configured_horizon_mean': 5.0, 'configured_n_steps_sum': 60.0, 'configured_n_steps_mean': 30.0, 'configured_num_samples_sum': 600.0, 'configured_num_samples_mean': 300.0, 'configured_rollout_budget_sum': 90000.0, 'configured_rollout_budget_mean': 45000.0, 'get_cost_calls_sum': 390.0, 'get_cost_calls_mean': 195.0, 'get_cost_time_sum': 7.651075839996338, 'get_cost_time_mean': 3.825537919998169, 'get_cost_time_fraction_sum': 1.9396788489141685, 'get_cost_time_fraction_mean': 0.9698394244570843, 'mog_population_mode_sum': 0.0, 'mog_population_mode_mean': 0.0, 'solve_time_sum': 7.910493612289429, 'solve_time_mean': 3.9552468061447144, 'num_solves': 2}, 'eval_total_time': 9.42436408996582, 'cem_time_per_step': 3.9552468061447144, 'cem_time_per_episode': 0.7910493612289429, 'get_cost_calls': 390.0, 'rollout_candidates': 585000.0, 'configured_rollout_candidates_per_solve': 45000.0}
+evaluation_time: 9.42436408996582 seconds

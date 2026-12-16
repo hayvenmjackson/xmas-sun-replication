@@ -13,6 +13,8 @@ They are not byte-identical, for size reasons:
 | Stage 1 tiny model checkpoints | yes (small, LFS) | yes |
 | Stage 2 TI-JEPA and pilot checkpoints | no | yes |
 | Stage 2b historical INTACT/LeWM checkpoints | no | yes (extracted INTACT weights + LeWM) |
+| Stage 3 results, per-seed artifacts, toy grids, TI-JEPA exploratory results | yes | yes |
+| Stage 3 arm weights (28 checkpoints) | no | no — sha256 only (`weights_sha256.txt`); raw weights were not copied off the ephemeral pods |
 | Raw `intact-goal-e1-single-seed42.tar.gz` (296 MB) | no | no — duplicate of the extracted INTACT weights; source: `INTACT-JEPA/INTACT` |
 | Local `.git` metadata | n/a | no |
 
@@ -20,6 +22,9 @@ The raw INTACT tarball was left out of the Hugging Face upload after a slow
 sequential LFS transfer; its extracted weights (`weights_epoch_1.pt`, 80 MB) are
 present and SHA-256-verified against the tarball's Hugging Face LFS object.
 
-Stage 3 artifacts are added after the run completes. The Stage 3 checkpoints
-themselves remain on the ephemeral training pods and are not copied into these
-repos; their configs, evaluation results, logs and weight hashes are archived.
+Stage 3 artifacts (reports, per-seed eval JSONs/sidecars, training metrics,
+contracts, logs, exported configs, toy grids, TI-JEPA exploratory JSONs, all 28
+weight SHA-256 hashes) are included in both repos. The Stage 3 checkpoints
+themselves were not copied off the ephemeral training pods; all pods were
+deleted after their artifacts were collected. Re-training is reproducible from
+the archived configs and seeds, with the caveat that raw weights are gone.

@@ -1,0 +1,4 @@
+{"seed": 0, "successes": 7, "episodes": 10, "success_rate": 70.0, "gpu": "NVIDIA A40"}
+{"seed": 1, "successes": 9, "episodes": 10, "success_rate": 90.0, "gpu": "NVIDIA A40"}
+{"seed": 42, "successes": 8, "episodes": 10, "success_rate": 80.0, "gpu": "NVIDIA A40"}
+pusht cem: 80.00% over 30 episodes

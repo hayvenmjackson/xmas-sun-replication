@@ -1,0 +1,4 @@
+[2026-12-16 03:19:19,056][datasets][INFO] - JAX version 0.12.1 available.
+[2026-12-16 03:19:23,176][root][INFO] - Cached 'action' from '/workspace/stage3/evals_early/intact_base_3072_seed42/cache/datasets/pusht_expert_train.h5'
+[2026-12-16 03:19:23,340][root][INFO] - Cached 'proprio' from '/workspace/stage3/evals_early/intact_base_3072_seed42/cache/datasets/pusht_expert_train.h5'
+[2026-12-16 03:19:23,479][root][INFO] - Cached 'state' from '/workspace/stage3/evals_early/intact_base_3072_seed42/cache/datasets/pusht_expert_train.h5'

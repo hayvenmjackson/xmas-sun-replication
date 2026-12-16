@@ -1,0 +1,14 @@
+- policy=model/weights_epoch_1.pt
+- solver=timed_cem
+- solver.batch_size=1
+- solver.num_samples=300
+- solver.n_steps=30
+- solver.topk=30
+- solver.var_scale=1.0
+- ++eval.actor_warmstart=false
+- plan_config.receding_horizon=5
+- eval.num_eval=10
+- seed=1
+- cache_dir=/workspace/stage3/evals/LEWM_PUSHT_S3074_1G_BASE_seed1/cache
+- output.filename=/workspace/stage3/evals/LEWM_PUSHT_S3074_1G_BASE_seed1/evaluation.txt
+- ++eval.save_video=false

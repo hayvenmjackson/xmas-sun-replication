@@ -1,0 +1,9 @@
+{
+  "cell": "LEWM_PUSHT_S3076_1G_BASE",
+  "optimizer_steps": 5654,
+  "total_windows": 1447219,
+  "elapsed_seconds": 4199.376862192992,
+  "export_dir": "/workspace/stage3/runs/LEWM_PUSHT_S3076_1G_BASE/exports",
+  "pbn": false,
+  "parameter_ema": false
+}

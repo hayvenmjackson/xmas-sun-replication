@@ -1,0 +1,9 @@
+{
+  "cell": "INTACT_PUSHT_S3072_1G",
+  "optimizer_steps": 5654,
+  "total_windows": 1447219,
+  "elapsed_seconds": 4238.572856635903,
+  "export_dir": "/workspace/stage3/runs/INTACT_PUSHT_S3072_1G/exports",
+  "pbn": false,
+  "parameter_ema": false
+}

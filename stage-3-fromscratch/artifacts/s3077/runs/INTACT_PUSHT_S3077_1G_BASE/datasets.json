@@ -1,0 +1,11 @@
+[
+  {
+    "task": "pusht",
+    "path": "/workspace/stage3/data/pusht_expert_train.h5",
+    "size": 46300921856,
+    "mtime_ns": 1797384460818749892,
+    "total_windows": 1608021,
+    "train_windows": 1447219,
+    "split_seed": 3077
+  }
+]

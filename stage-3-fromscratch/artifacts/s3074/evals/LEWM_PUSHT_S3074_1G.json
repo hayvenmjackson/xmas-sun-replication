@@ -1,0 +1,29 @@
+{
+  "checkpoint": "/workspace/stage3/runs/LEWM_PUSHT_S3074_1G/exports/pusht",
+  "task": "pusht",
+  "planner": "cem",
+  "seeds": [
+    {
+      "seed": 0,
+      "successes": 9,
+      "episodes": 10,
+      "success_rate": 90.0,
+      "gpu": "NVIDIA A40"
+    },
+    {
+      "seed": 1,
+      "successes": 8,
+      "episodes": 10,
+      "success_rate": 80.0,
+      "gpu": "NVIDIA A40"
+    },
+    {
+      "seed": 42,
+      "successes": 8,
+      "episodes": 10,
+      "success_rate": 80.0,
+      "gpu": "NVIDIA A40"
+    }
+  ],
+  "success_rate": 83.33333333333333
+}

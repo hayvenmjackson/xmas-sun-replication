@@ -3,6 +3,15 @@
 Status: written after the first baseline cell started but before any cell completed
 and before any evaluation. This is the pre-specified Stage 3 analysis plan.
 
+**Post-hoc scope note (Dec 16).** The SADL README epoch-1 chart that reports
+28.2–54.4 → 95.4–95.6% (INTACT) and 23.8–47.7 → 62.8–75.3% (LeWM) is explicitly
+**joint four-task training**, not single-task PushT. This protocol's 3a cells
+are single-task PushT, matching the historical E1/LeWM checkpoints. The
+four-task datasets total about 260 GB and one epoch is 22,782 steps, which did
+not fit the overnight single-GPU/100 GB-pod budget; 4T remains untested. The
+3a result is therefore a single-task null, not a test of the 4T headline. See
+`RESULTS.md`.
+
 ## Objective
 
 Stage 2b showed that SADL did not help when added to already-trained historical

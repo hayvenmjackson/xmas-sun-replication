@@ -1,0 +1,5 @@
+[2026-12-16 03:17:36,701][matplotlib.font_manager][INFO] - generated new fontManager
+[2026-12-16 03:17:39,160][datasets][INFO] - JAX version 0.12.1 available.
+[2026-12-16 03:17:41,954][root][INFO] - Cached 'action' from '/workspace/stage3/evals_early/intact_base_3072_seed0/cache/datasets/pusht_expert_train.h5'
+[2026-12-16 03:17:42,144][root][INFO] - Cached 'proprio' from '/workspace/stage3/evals_early/intact_base_3072_seed0/cache/datasets/pusht_expert_train.h5'
+[2026-12-16 03:17:42,348][root][INFO] - Cached 'state' from '/workspace/stage3/evals_early/intact_base_3072_seed0/cache/datasets/pusht_expert_train.h5'
