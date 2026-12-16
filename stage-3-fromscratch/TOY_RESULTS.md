@@ -1,5 +1,8 @@
 # Stage 3b: toy regularization-weight sweep
 
+> **Separate research project.** This toy sweep is not part of the SADL
+> replication or its paper. See [../TOY_SEPARATE_PROJECT.md](../TOY_SEPARATE_PROJECT.md).
+
 **Bottom line.** On the 31,688-parameter Stage 1 tiny visual JEPA, increasing the
 SADL bridge weight and weakening the SIGReg output weight produced much larger
 *relative* probe gains than the official 0.015/0.01 anchor: best pre-specified

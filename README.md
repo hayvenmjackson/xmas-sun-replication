@@ -3,9 +3,10 @@
 Experiments testing SADL (Sun et al., [arXiv:2611.21596](https://arxiv.org/abs/2611.21596))
 using the official [zju3dv/SADL](https://github.com/zju3dv/SADL) implementation.
 Stages 1 and 2 ran on local CPU. Stages 2b (one A40) and 3 (seven A40s plus a
-short TI-JEPA A40) ran on RunPod; all eight pods have been deleted and no Runpod
-resources are active. Stage 3 is complete; no arXiv submission, website update,
-or X post has been made.
+short TI-JEPA A40) ran on RunPod; those pods have been deleted. Stage 3 is
+complete; Stage 4 (the joint four-task headline) is running on six A40s with a
+300 GB network volume. No arXiv submission, website update, or X post has been
+made.
 
 ## Status at a glance
 
@@ -88,7 +89,9 @@ epoch is 22,782 steps, so 4T did not fit this overnight/100 GB-pod budget. The
 headline 4T claim therefore remains untested; Stage 3a is a single-task null, not
 a refutation of it.
 
-**3b (toy tuning):** official anchor reproduced exactly (2.33%, p = 0.0273).
+**3b (toy tuning — separate research project, not part of the SADL replication
+or its paper; see [TOY_SEPARATE_PROJECT.md](TOY_SEPARATE_PROJECT.md)):**
+official anchor reproduced exactly (2.33%, p = 0.0273).
 Best pre-specified grid cell 11.48% (output 0.0025/bridge 0.1, 10/10, p =
 0.001953); post-hoc refinement best 12.27% (0.001/0.4, 10/10, p = 0.001953).
 This is mostly a *relative* gain from weakening SIGReg: the absolute SADL probe
@@ -97,13 +100,38 @@ comparisons apply. Continuation remains non-significant (p = 0.119).
 
 **3c (exploratory from-scratch TI-JEPA, official SIGReg):** three seeds, 512
 updates; mean `v_t` probe baseline 0.522744 vs SADL 0.528681 (SADL 1.14%
-worse; 2/3 improved; p = 1.0). `q_t` worse, `h_t` better. Not a positive.
+worse; 2/3 improved; p = 1.0). `q_t` worse, `h_t` better. Conclusion: TI-JEPA
+does not improve with SADL in this single-task setup; the high p-value also
+does not support a claim that SADL harms it.
 
 Details: [stage-3-fromscratch/RESULTS.md](stage-3-fromscratch/RESULTS.md),
 [TOY_RESULTS.md](stage-3-fromscratch/TOY_RESULTS.md),
 [TIJEPA_RESULTS.md](stage-3-fromscratch/TIJEPA_RESULTS.md).
 Raw weights were not copied off the pods; all 28 SHA-256 hashes are in
 [stage-3-fromscratch/weights_sha256.txt](stage-3-fromscratch/weights_sha256.txt).
+
+### Stage 4 — joint four-task headline (running)
+
+The actual initial-training experiment: from-scratch joint four-task training
+(PushT, Cube, Reacher, TwoRoom), official INTACT_4T/LEWM_4T cells, seeds
+3072–3074, baseline `sadl_weight=0.0` vs SADL `0.01`, SIGReg 0.015, one epoch =
+22,782 optimizer steps per cell (12 cells total). Four-task data total ~260 GB
+decimal / 243 GiB; `datasets_sha256.txt` records the hashes.
+
+Run started 2026-12-16 12:56 UTC on 300 GB high-performance volume
+`m7r6xwanzb` in CA-MTL-1; data downloaded and SHA-256 hashes match the Hugging
+Face LFS metadata. 4T on one A40 is **~1.8–2.0 s/step (~12 h per cell)** because
+four-task data loading is the bottleneck; the earlier ~4.6 h/cell projection
+was wrong. Revised plan (user choice, 13:15 UTC): **12 A40s, one cell each** —
+six existing pods run the baseline arms, six new pods run the SADL arms; wall
+~12–13 h plus evaluation, ~$88 compute, with a ~$35 top-up requested before the
+SADL pods are created. Protocol/actual state:
+[stage-4-four-task/PROTOCOL.md](stage-4-four-task/PROTOCOL.md). Primary
+evaluation: all four tasks, INTACT Direct / LeWM CEM, seeds 0/1/42 × 10
+episodes, macro mean; n=3 training seeds.
+
+The toy sweep is a separate project and is not evidence for Stage 4:
+[TOY_SEPARATE_PROJECT.md](TOY_SEPARATE_PROJECT.md).
 
 ## Directory map
 
@@ -139,9 +167,13 @@ Raw weights were not copied off the pods; all 28 SHA-256 hashes are in
   - `tijepa/`, `logs/`, `make_stage3_matrix.py`, `run_seed_cells.sh`,
     `eval_seed_cells.sh`, `toy_sweep.py`, `run_toy_sweep.py`,
     `run_toy_refine.py`, `tijepa_official_sigreg.py`
+- `stage-4-four-task/` — planned joint four-task headline replication
+  (PROTOCOL, matrix/runner/eval scripts, artifacts once run).
 - `sadl-official/` — official SADL source at commit
   `dc19e23622091251d84ce31cf69b6f8c9e5c493c`
 - `old-void-tiny-run/` — prior compromised tiny-run files, clearly void.
+- `TOY_SEPARATE_PROJECT.md` — boundary: the toy sweep is a separate research
+  project/paper, not part of the SADL replication.
 - `MANIFEST.json` (top level) — hashes of the main reports, code, results, and
   the Stage 2 checkpoint.
 - `BACKUP.md` — what is mirrored to the private GitHub and Hugging Face repos,
@@ -184,16 +216,24 @@ Raw weights were not copied off the pods; all 28 SHA-256 hashes are in
 
 ## Immediate next step
 
-Stage 3a is a single-task null, not a refutation of the four-task headline. The
-next clean experiment for Sun et al.'s initial-training claim is the **joint
-four-task** matched baseline/SADL cells (22,782 steps, n=3 published seeds) with
-the four official datasets (~260 GB) on a network volume or multi-GPU node. If
-the goal is SADL as an add-on, the remaining lever is a longer continuation
-and/or a pre-collapse checkpoint with headroom. Do not mix either with the
-single-task Stage 3a result, the Stage 1 toy, or the Stage 2b continuation.
+**Stage 4 (running): the joint four-task headline.** Protocol:
+[stage-4-four-task/PROTOCOL.md](stage-4-four-task/PROTOCOL.md). 12 cells:
+INTACT/LeWM × baseline/SADL × seeds 3072–3074, official 4T settings, 22,782
+steps per cell, four datasets (~260 GB) on a 300 GB network volume. User chose
+the 6 × A40 plan with a ~$40 top-up; six A40s started 2026-12-16 12:56 UTC;
+expected ~10 h plus evaluation. Current state is in the Stage 4 section above
+and in the protocol's "Actual execution" section.
 
-For a write-up: report Stage 2b, Stage 3a, Stage 3b, and Stage 3c separately;
-the defensible claim is that SADL did not help in the tested single-task/continuation
-regimes and strongly helped the toy only when SIGReg was weakened, while the
-four-task initial-training claim was not tested. The four-task data/storage
-barrier should be stated explicitly.
+TI-JEPA has no official four-task training cell; its 4T "results" are
+evaluations of official LeWM checkpoints, not a TI-JEPA 4T model. A 4T TI-JEPA
+with SADL would be a new exploratory adaptation and is deferred until the
+INTACT/LeWM 4T headline is done (Stage 4b, if budget remains).
+
+Earlier-stage next steps if needed: a longer continuation and/or a pre-collapse
+checkpoint for SADL as an add-on. Do not mix single-task Stage 3a, the toy, or
+Stage 2b into the 4T primary.
+
+For a write-up after Stage 4: report Stage 2b, Stage 3a, Stage 4 (4T), and the
+separate toy project separately. The toy is not evidence for or against Sun et
+al.'s four-task claim.
+

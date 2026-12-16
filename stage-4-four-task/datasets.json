@@ -1,0 +1,18 @@
+{
+  "pusht": {
+    "train": "/workspace/stage4/hf/datasets/pusht_expert_train.h5",
+    "evaluation": "/workspace/stage4/hf/datasets/pusht_expert_train.h5"
+  },
+  "cube": {
+    "train": "/workspace/stage4/hf/datasets/cube_single_expert.h5",
+    "evaluation": "/workspace/stage4/hf/datasets/cube_single_expert.h5"
+  },
+  "reacher": {
+    "train": "/workspace/stage4/hf/datasets/reacher.h5",
+    "evaluation": "/workspace/stage4/hf/datasets/reacher.h5"
+  },
+  "tworoom": {
+    "train": "/workspace/stage4/hf/datasets/tworoom.h5",
+    "evaluation": "/workspace/stage4/hf/datasets/tworoom.h5"
+  }
+}

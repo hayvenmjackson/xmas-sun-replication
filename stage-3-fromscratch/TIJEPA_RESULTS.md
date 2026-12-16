@@ -17,6 +17,12 @@ Secondary probes: mean `q_t` MSE 0.604758 -> 0.655001 (worse), mean `h_t` MSE
 0.773933 -> 0.613732 (better). The result is high-variance and does not support
 a SADL improvement for this model.
 
+**Conclusion (2026-12-16):** in this single-task TI-JEPA setup, SADL does not
+improve the velocity representation. The p-value near 1 also means we cannot
+claim SADL harms TI-JEPA; the honest statement is "no detectable improvement,
+not evidence of harm." This is a single-task exploratory result, not one of the
+official four-task cells.
+
 Protocol/implementation:
 
 - Model/data: Stage 2 TI-JEPA (`TIJEPAEncoder` ViT-tiny, `OfficialTIJEPAPredictor`,
