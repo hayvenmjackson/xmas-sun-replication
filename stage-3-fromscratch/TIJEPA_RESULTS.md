@@ -36,4 +36,4 @@ Protocol/implementation:
   INTACT/LeWM cells. It is exploratory because the user asked to include
   TI-JEPA with the official regularizer.
 
-Raw results and logs: `artifacts/tijepa/` in the Stage 3 archive.
+Raw results and logs: `tijepa/` and `logs/` in this stage's folder.

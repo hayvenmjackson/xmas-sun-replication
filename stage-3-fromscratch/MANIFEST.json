@@ -8,7 +8,7 @@
   "toy_results": "stage-3-fromscratch/TOY_RESULTS.md",
   "toy_results_sha256": "145ac4471d32377fa83efaad66380551c7a8c3dcf5761fc9b353046986f0b1b9",
   "tijepa_results": "stage-3-fromscratch/TIJEPA_RESULTS.md",
-  "tijepa_results_sha256": "253ead8615017436b0028365856fdbc5ccd096112dccece12da3b8ad331e0a04",
+  "tijepa_results_sha256": "ad1aa3c6af3c2ddb1ed174ae0e224b64c41037cb8b62709a601a9830e3b0bee3",
   "summary": "stage-3-fromscratch/stage3_summary.json",
   "summary_sha256": "4399bf7ee6f542880931cd7045488af91bee4c4d0a0bcf26d6813730113167a2",
   "weights_sha256": "stage-3-fromscratch/weights_sha256.txt",
