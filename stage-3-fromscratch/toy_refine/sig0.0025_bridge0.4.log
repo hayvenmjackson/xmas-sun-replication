@@ -17,3 +17,13 @@ seed=1009 arm=sadl     probe=0.216287542 rank=7.477 energy=0.196
 seed=2027 arm=baseline probe=0.283035573 rank=18.369 energy=0.002
 seed=2027 arm=sadl     probe=0.224148788 rank=7.985 energy=0.129
 seed=4093 arm=baseline probe=0.236214285 rank=3.888 energy=0.015
+seed=4093 arm=sadl     probe=0.219522703 rank=6.562 energy=0.157
+{
+  "output_weight": 0.0025,
+  "bridge_weight": 0.4,
+  "mean_baseline_probe_mse": 0.25118786668448345,
+  "mean_sadl_probe_mse": 0.22218183547843454,
+  "relative_reduction": 0.11547544707835482,
+  "n_seeds_improved": 10,
+  "paired_signflip_p": 0.001953125
+}

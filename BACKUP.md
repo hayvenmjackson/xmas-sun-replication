@@ -1,0 +1,25 @@
+# Off-machine backups
+
+Two private copies of this research folder are maintained:
+
+- **GitHub**: <https://github.com/hayvenmjackson/xmas-sun-replication> (private)
+- **Hugging Face**: <https://huggingface.co/datasets/krummholz-ai/xmas-sun-replication> (private dataset repo)
+
+They are not byte-identical, for size reasons:
+
+| Content | GitHub | Hugging Face |
+|---|---|---|
+| Reports, protocol, configs, scripts, metrics, eval JSONs, sidecars | yes | yes |
+| Stage 1 tiny model checkpoints | yes (small, LFS) | yes |
+| Stage 2 TI-JEPA and pilot checkpoints | no | yes |
+| Stage 2b historical INTACT/LeWM checkpoints | no | yes (extracted INTACT weights + LeWM) |
+| Raw `intact-goal-e1-single-seed42.tar.gz` (296 MB) | no | no — duplicate of the extracted INTACT weights; source: `INTACT-JEPA/INTACT` |
+| Local `.git` metadata | n/a | no |
+
+The raw INTACT tarball was left out of the Hugging Face upload after a slow
+sequential LFS transfer; its extracted weights (`weights_epoch_1.pt`, 80 MB) are
+present and SHA-256-verified against the tarball's Hugging Face LFS object.
+
+Stage 3 artifacts are added after the run completes. The Stage 3 checkpoints
+themselves remain on the ephemeral training pods and are not copied into these
+repos; their configs, evaluation results, logs and weight hashes are archived.

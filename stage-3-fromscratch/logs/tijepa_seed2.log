@@ -1,0 +1,7 @@
+seed=2 arm=baseline v_t_mse=0.636025 q_t_mse=0.611257 h_t_mse=0.756761 seconds=76.5
+seed=2 arm=sadl v_t_mse=0.541324 q_t_mse=0.607074 h_t_mse=0.610248 seconds=71.3
+{
+  "metric": "velocity_probe_v_t.mse",
+  "baseline": 0.6360254426710632,
+  "sadl": 0.5413243478764844
+}
