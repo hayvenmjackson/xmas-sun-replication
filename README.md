@@ -122,12 +122,12 @@ Run started 2026-12-16 12:56 UTC on 300 GB high-performance volume
 `m7r6xwanzb` in CA-MTL-1; data downloaded and SHA-256 hashes match the Hugging
 Face LFS metadata. 4T on one A40 is **~1.8–2.0 s/step (~12 h per cell)** because
 four-task data loading is the bottleneck; the earlier ~4.6 h/cell projection
-was wrong. Revised plan (user choice, 13:15 UTC): **12 A40s, one cell each** —
-six existing pods run the baseline arms, six new pods run the SADL arms; wall
-~12–13 h plus evaluation, ~$88 compute, with a ~$35 top-up requested before the
-SADL pods are created. Protocol/actual state:
-[stage-4-four-task/PROTOCOL.md](stage-4-four-task/PROTOCOL.md). Primary
-evaluation: all four tasks, INTACT Direct / LeWM CEM, seeds 0/1/42 × 10
+was wrong. Revised plan (user choice): **12 A40s, one cell each** — six pods run
+the baseline arms, six pods run the SADL arms; all 12 are now training. Wall
+~12–14 h plus evaluation; ~$88–$94 compute. A ~$35 top-up was added (balance
+$93.68 before pod burn); StopAt extended to 2026-12-17 08:00 UTC for margin.
+Protocol/actual state: [stage-4-four-task/PROTOCOL.md](stage-4-four-task/PROTOCOL.md).
+Primary evaluation: all four tasks, INTACT Direct / LeWM CEM, seeds 0/1/42 × 10
 episodes, macro mean; n=3 training seeds.
 
 The toy sweep is a separate project and is not evidence for Stage 4:

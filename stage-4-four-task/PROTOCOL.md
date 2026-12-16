@@ -173,10 +173,22 @@ protocol, clearly labeled exploratory. It is not part of Stage 4's primary.
   LEWM 3072–3074 BASE).
 - **Revised plan (user choice, 13:15 UTC):** 12 A40 pods, **one cell each**:
   the six existing pods run the baseline arms; six new pods run the SADL arms
-  (INTACT 3072–3074, LEWM 3072–3074). Wall ~12–13 h plus evaluation; estimated
-  compute 12 × ~12.5 h × $0.59 ≈ **$88**, plus volume; a **~$35 top-up** was
-  requested (balance was $58.98 before it). The six SADL pods are created only
-  after the top-up appears.
+  (INTACT 3072–3074, LEWM 3072–3074). Wall ~12–14 h plus evaluation; estimated
+  compute 12 × ~13 h × $0.59 ≈ **$92**, plus volume. The ~$35 top-up arrived
+  (balance $93.68); all six SADL pods were created 13:18–13:19 UTC and started
+  13:20–13:21 UTC. Baseline arms started 13:22–13:23 UTC after removing
+  incomplete pre-checkpoint directories (the first restart hit the official
+  "Existing valid training requires --resume" guard; `run_cell.sh` now deletes
+  an incomplete run without `last.ckpt` and resumes when `last.ckpt` exists).
+  A second ~$20 buffer was added (balance $110.71). StopAt: baseline pods
+  2026-12-17 03:30 UTC, SADL pods 2026-12-17 05:00 UTC. Measured rate at ~650
+  steps: baseline ~2.05 s/step, SADL ~2.15 s/step; projected finish ~02:20–03:00
+  UTC, evaluation after, within the stop times and budget.
+- **Pod map:** base `tigmo5fv3i82p7`/`msdiyeymcnsajp`/`cp8gnmqoobnwg1` (INTACT
+  3072/73/74), `manwlfyzlygg83`/`s1xjc1kp9r7z1s`/`69piydbs0clc3d` (LEWM
+  3072/73/74); SADL `3dvf2direl8akc`/`1hh0yzaztreiws`/`ocg90hekgyx940`
+  (INTACT 3072/73/74), `kba5mskntmikjh`/`at1mwz6w8bh5j6`/`pbqe085a4laa2h`
+  (LEWM 3072/73/74).
 - **TI-JEPA:** deferred (no official 4T TI-JEPA cell; see above).
 - **Preservation:** the volume keeps the data and all four-task checkpoints
   until the checkpoint/backup decision is made. No pod/volume deletion until

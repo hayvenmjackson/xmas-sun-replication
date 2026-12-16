@@ -12,10 +12,18 @@ if [ "$MODEL" = "INTACT" ]; then PLANNER=direct; elif [ "$MODEL" = "LEWM" ]; the
 if [ "$ARM" = "BASE" ]; then CELL="${MODEL}_4T_S${SEED}_1G_BASE"; elif [ "$ARM" = "SADL" ]; then CELL="${MODEL}_4T_S${SEED}_1G"; else echo "bad arm"; exit 2; fi
 echo "$(date -u) run_cell $MODEL $SEED $ARM cell=$CELL planner=$PLANNER"
 if [ ! -f "$ROOT/runs/$CELL/COMPLETE.json" ]; then
-  echo "$(date -u) start train $CELL"
+  # A killed pre-checkpoint run leaves contract/progress but no last.ckpt and
+  # cannot be resumed; remove it and start clean. A run with last.ckpt resumes.
+  if [ -d "$ROOT/runs/$CELL" ] && [ ! -f "$ROOT/runs/$CELL/last.ckpt" ]; then
+    echo "$(date -u) removing unstarted/incomplete run $CELL"
+    rm -rf "$ROOT/runs/$CELL"
+  fi
+  RESUME=""
+  if [ -f "$ROOT/runs/$CELL/last.ckpt" ]; then RESUME="--resume"; fi
+  echo "$(date -u) start train $CELL resume=${RESUME:-no}"
   python -m torch.distributed.run --standalone --nproc_per_node=1 \
     src/train_mixed.py --matrix src/matrix_stage4.json --cell "$CELL" \
-    --datasets "$ROOT/datasets.json" --output "$ROOT/runs/$CELL" \
+    --datasets "$ROOT/datasets.json" --output "$ROOT/runs/$CELL" $RESUME \
     > "$ROOT/logs/train_${CELL}.log" 2>&1
   rc=$?
   echo "$(date -u) train $CELL rc=$rc"

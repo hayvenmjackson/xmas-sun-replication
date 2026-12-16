@@ -22,14 +22,14 @@
     "results_sha256": "317640fefbed9d805d48a0318f94c5dde492c239c9345de3cc0740b76ca84644",
     "checkpoint_sha256": "62717a29698f588d7d10013f95b96a3f80ec5df68043d64d2a793eaeed377392"
   },
-  "readme_sha256": "532351218d516c3e1618deb8c61806fc5e56bcb63a755ee734e2ba43cf1b93a6",
+  "readme_sha256": "c9a64f725cae7fa87b6f41ff73849e644a26f1275d776b2f2516bdc4939011e1",
   "toy_separate_project": {
     "boundary": "TOY_SEPARATE_PROJECT.md",
     "sha256": "eddb3aff5d9ad665b4094bf9d1ed83f4c791dead693ecb29bd6ca4434d45b1c1",
     "note": "Stage 1/3b toy sweep is a separate research project/paper; not evidence for the SADL replication."
   },
   "old_void_readme_sha256": "26e75bb30ea7619de31937e15edcbd985424a23b2872e5a1f59414983561f971",
-  "runpod_resources": "Stage 2b: one A40 (deleted); Stage 3: seven A40s + TI-JEPA A40 (all deleted); Stage 4 active: six A40 baseline pods (tigmo5fv3i82p7, msdiyeymcnsajp, cp8gnmqoobnwg1, manwlfyzlygg83, s1xjc1kp9r7z1s, 69piydbs0clc3d) and 300 GB network volume m7r6xwanzb; six SADL pods pending ~$35 top-up; downloader xw82u6np5u2vjg deleted",
+  "runpod_resources": "Stage 2b: one A40 (deleted); Stage 3: seven A40s + TI-JEPA A40 (all deleted); Stage 4 active: 12 A40 pods (six baseline: tigmo5fv3i82p7, msdiyeymcnsajp, cp8gnmqoobnwg1, manwlfyzlygg83, s1xjc1kp9r7z1s, 69piydbs0clc3d; six SADL: 3dvf2direl8akc, 1hh0yzaztreiws, ocg90hekgyx940, kba5mskntmikjh, at1mwz6w8bh5j6, pbqe085a4laa2h) and 300 GB network volume m7r6xwanzb; downloader xw82u6np5u2vjg deleted",
   "publication": "none; no arXiv, website, or X post",
   "stage2b": {
     "status": "pilot complete; negative SADL add-on result; n=1 historical checkpoint per model",
@@ -84,25 +84,34 @@
     "weights": "Raw Stage 3 arm weights were not copied off the ephemeral pods; all 28 SHA-256 hashes are archived."
   },
   "stage4": {
-    "status": "running since 2026-12-16 12:56 UTC; 4T measured ~12 h/cell on A40; revised to 12 A40 pods one cell each (6 baseline running, 6 SADL pending ~$35 top-up); evaluation pending",
+    "status": "running since 2026-12-16 12:56 UTC; 12 A40 pods now one cell each (6 baseline + 6 SADL); 300 GB volume; evaluation pending",
     "protocol": "stage-4-four-task/PROTOCOL.md",
-    "protocol_sha256": "1229218f982671489abd9bceee2bf9b3585253aa6142030174f1e5f91e30da78",
+    "protocol_sha256": "a83e6b18aaa255483c7ef980cf75e44546427a1d78362ca073e3debb4da83af7",
     "scope": "joint four-task PushT/Cube/Reacher/TwoRoom, INTACT/LEWM, baseline vs SADL, seeds 3072-3074, 22,782 steps/cell",
-    "user_choice": "12 A40 pods, one cell each, ~$35 top-up; 300 GB network volume + ~260 GB data; wall ~12-13 h",
+    "user_choice": "12 A40 pods, one cell each, ~$35 top-up confirmed; 300 GB network volume + ~260 GB data; wall ~12-13 h",
     "run_cell_script": "stage-4-four-task/run_cell.sh",
-    "run_cell_sha256": "f6ba716541804cc0c29640f262a5782a253fd0004717eb0c238e88c4edd134e8",
-    "speed_correction": "4T A40 is ~1.8-2.0 s/step (~12 h/cell) due to four-task data loading; 2 cells/pod would be ~24 h. Six baseline arms were restarted one-cell-per-pod at 13:15 UTC.",
+    "run_cell_sha256": "a0e60d9754a74a4c173de3549cd60ba2b4198869bec723ef15872fa0b00e1be5",
+    "analysis_script": "stage-4-four-task/analyze_stage4.py",
+    "analysis_script_sha256": "f0b1a533d76144f99f9bfa9c0abdb592b4cc3dfe6683e3e95c14fa62db924f6b",
+    "speed_correction": "4T A40 is ~1.8-2.3 s/step (~12-14 h/cell) due to four-task data loading; 2 cells/pod would be ~24 h. Baseline arms were restarted one-cell-per-pod at 13:22-13:23 UTC; SADL pods started 13:20-13:21 UTC.",
+    "stop_at": "baseline pods 2026-12-17T03:30:00Z; SADL pods 2026-12-17T05:00:00Z",
+    "balance_after_topup": 110.7063395366,
     "volume": {"id": "m7r6xwanzb", "size_gb": 300, "type": "HIGH_PERFORMANCE", "data_center": "CA-MTL-1", "mount": "/workspace/stage4"},
     "pods": {
-      "INTACT_3072": "tigmo5fv3i82p7",
-      "INTACT_3073": "msdiyeymcnsajp",
-      "INTACT_3074": "cp8gnmqoobnwg1",
-      "LEWM_3072": "manwlfyzlygg83",
-      "LEWM_3073": "s1xjc1kp9r7z1s",
-      "LEWM_3074": "69piydbs0clc3d"
+      "INTACT_3072_BASE": "tigmo5fv3i82p7",
+      "INTACT_3073_BASE": "msdiyeymcnsajp",
+      "INTACT_3074_BASE": "cp8gnmqoobnwg1",
+      "LEWM_3072_BASE": "manwlfyzlygg83",
+      "LEWM_3073_BASE": "s1xjc1kp9r7z1s",
+      "LEWM_3074_BASE": "69piydbs0clc3d",
+      "INTACT_3072_SADL": "3dvf2direl8akc",
+      "INTACT_3073_SADL": "1hh0yzaztreiws",
+      "INTACT_3074_SADL": "ocg90hekgyx940",
+      "LEWM_3072_SADL": "kba5mskntmikjh",
+      "LEWM_3073_SADL": "at1mwz6w8bh5j6",
+      "LEWM_3074_SADL": "pbqe085a4laa2h"
     },
     "downloader_pod_deleted": "xw82u6np5u2vjg",
-    "stop_at": "2026-12-17T03:15:00Z",
     "data": {
       "sha256_file": "stage-4-four-task/datasets_sha256.txt",
       "sha256_file_sha256": "8971ca4140709748a1a18cc0ce20f46b969132e1728ce8669bf5390046bc981e",
