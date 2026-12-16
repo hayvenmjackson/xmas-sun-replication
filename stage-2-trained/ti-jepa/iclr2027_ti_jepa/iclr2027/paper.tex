@@ -1,0 +1,332 @@
+\documentclass{article} % For LaTeX2e
+\usepackage{iclr2027_conference,times}
+
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{xcolor}
+
+\setlength{\textfloatsep}{7pt plus 2pt minus 3pt}
+\setlength{\floatsep}{5pt plus 1pt minus 2pt}
+\setlength{\intextsep}{5pt plus 1pt minus 2pt}
+\setlength{\abovecaptionskip}{4pt}
+\setlength{\belowcaptionskip}{0pt}
+
+% Slightly tighter section/subsection spacing than the stock ICLR style,
+% to reclaim whitespace above/below headings without changing their look.
+\makeatletter
+\renewcommand\section{\@startsection {section}{1}{\z@}{-1.6ex plus
+    -0.4ex minus -.2ex}{0.9ex plus 0.2ex minus0.1ex}{\large\sc\raggedright}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-1.4ex plus
+-0.4ex minus -.2ex}{0.5ex plus .1ex}{\normalsize\sc\raggedright}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}{-1.2ex
+plus -0.4ex minus -.2ex}{0.3ex plus
+.1ex}{\normalsize\sc\raggedright}}
+\setlength{\parskip}{2.5pt plus 1pt minus 1pt}
+\renewcommand{\arraystretch}{0.85}
+\renewcommand{\baselinestretch}{0.965}
+\makeatother
+
+\title{Frozen in a Frame: The Velocity Blind Spot in JEPA World Models}
+
+\author{Anonymous authors \\ Paper under double-blind review}
+
+\begin{document}
+\normalsize
+
+\maketitle
+
+\begin{abstract}
+Joint-embedding predictive architectures for world modeling train an encoder so that a predictor can map a current frame embedding and an action to the embedding of the next frame. The target for this prediction always comes from a single rendered frame. We show that this choice has a structural blind spot. Every renderer without motion blur is instantaneous: it draws a scene from its configuration alone and leaves no trace of how fast that configuration is changing. So a single-frame embedding is a deterministic function of configuration alone, and it carries no information about velocity. This holds for the optimal predictor under any encoder, however large, including the official released LeWM weights. We confirm this on official checkpoints across four real benchmarks, PushT, Reacher, Cube, and TwoRoom, where every linear velocity probe sits at or below its own chance floor while position probes reach $R^2 \approx 0.95$. We then introduce RateIdent, a three-stage diagnostic protocol, and TI-JEPA, a lightweight fix that splits the latent into a pose code and an explicit finite-difference motion code and predicts both. Across three physically grounded environments, TI-JEPA gives a statistically significant, seed-robust improvement on a stop-at-goal planning task over a matched-memory baseline, for example a 55\% lower final distance on Pendulum ($p=3.2\times10^{-10}$) and 64\% lower on CartPole ($p=5.1\times10^{-15}$). We reproduce the theory's central prediction at official ViT-Tiny plus AdaLN-transformer scale on two environments, then push the same recipe onto real dm\_control Reacher photographs trained entirely from scratch, where TI-JEPA's kill-experiment branch separation exceeds the memory-having baseline's by roughly $38\times$, the largest margin in the paper. We also compare directly against a recurrent RSSM-style predictor at the same footprint: its opaque hidden state matches or beats TI-JEPA's raw rollout accuracy on two of three environments but cannot be probed for pose and motion separately, and it loses outright on the environment with the most coupled dynamics. Together, a checkable formal argument and six evaluated environments show that single-frame targets are the wrong object to predict when velocity matters, and that a small, interpretable structural change fixes it without any privileged supervision.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+A next-frame joint-embedding predictive architecture, or JEPA, learns to predict the embedding of the next observation from the embedding of the current one and the action taken. When this prediction gets accurate, it is tempting to say the model understands the dynamics of the scene. We point to a important gap between training signal and that claim. The prediction target, $z_{t+1} = E(o_{t+1})$, is an embedding of one rendered frame. A single still frame cannot carry the instantaneous rate of change of the scene's configuration: nothing in one frame's pixels encodes it, no motion blur, no stroboscopic exposure, no on-screen speed readout. This is a property of how the target is built, not of any particular encoder's capacity or training recipe. A bigger network trained longer does not fix it. The argument holds for the population-optimal predictor under any measurable encoder.
+
+Figure~\ref{fig:story} previews the full evidence chain in one image. Three panels cover the three diagnostics we use throughout the paper: a linear probe ladder, a kill experiment built from two physically identical-looking frames with opposite velocity, and a downstream planning task. Nine environment and scale combinations, spanning official checkpoints, our own small models, and official-scale reruns, show the same pattern every time. Figure~\ref{fig:gallery} makes the underlying construction concrete on real rendered frames from all four environments we build or train on: two rollouts sharing the same starting configuration but opposite velocity are pixel-identical at $t{=}0$ and visibly diverge afterward under the real physics.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.90\linewidth]{figures/story_figure.png}
+\caption{Overview of the evidence chain. \textbf{A}: probe $r$ for velocity on an 8-spoke radar, single-frame baseline versus TI-JEPA's explicit motion code, across eight environment/scale combinations ($\times$ marks official checkpoints with no $v$-head trained, not a zero). \textbf{B}: kill-experiment branch-separation ratio; bar height is separation magnitude relative to ground truth (1.0 = exact match) and is independent of the sign/direction accuracy annotated above each bar. \textbf{C}: closed-loop planning improvement over the memory-matched baseline on the three environments where the task is well-posed (real PushT's null result on this task is reported in the main text instead).}
+\label{fig:story}
+\end{figure}
+
+\textbf{Contributions.} We organize the paper around three contributions.
+
+\textbf{First}, a formal proposition, checkable in a few minutes, that characterizes exactly which physical quantities a single-frame JEPA target can and cannot identify (Section~\ref{sec:theory}), with two corollaries: the $L^2$-optimal predictor cannot use velocity even though its raw target technically depends on it, and a single static goal image cannot specify a target velocity for goal-conditioned planning. We confirm this empirically on the officially released LeWM checkpoints across four real benchmarks with zero retraining: every single-frame, pair, and three-frame-window linear velocity probe sits at or below its own shuffled-label chance floor, while position decoding on the same embeddings reaches $R^2 \approx 0.94$–$0.98$.
+
+\textbf{Second}, RateIdent and TI-JEPA. RateIdent is an environment-agnostic three-rung protocol, probe ladder, kill experiment, and inertial planning, implemented once and reused unmodified across six environments with different action spaces, dimensionalities, and renderers. TI-JEPA is a lightweight fix with no privileged supervision: split the latent into a single-frame pose code and an explicit finite-difference motion code, and predict both jointly. Across three physically grounded environments, InertiaBall, Pendulum, and CartPole, TI-JEPA gives statistically significant, seed-robust gains on a stop-at-goal control task over a matched-memory baseline. We reproduce the theory's central guarantee, exact-zero branch separation for the memoryless baseline, at official ViT-Tiny plus AdaLN-transformer scale on two environments, and we push the identical recipe onto real dm\_control Reacher photographs trained from scratch, where TI-JEPA's kill-experiment margin over the memory-having baseline is the largest in the paper.
+
+\textbf{Third}, a same-footprint comparison against the most natural competing fix: a recurrent, RSSM-style predictor aggregator in the spirit of PlaNet and Dreamer. The probe-ladder result does not change, because it depends only on the training target, not on how the predictor aggregates history, so the recurrent aggregator's single-frame code stays at chance like every other arm. The real value of the comparison is diagnostic. A recurrent hidden state folds pose and motion into one opaque vector; it ties or beats TI-JEPA's raw rollout accuracy on two of three environments, but it cannot be queried for either quantity on its own. TI-JEPA's explicit split stays linearly readable and wins outright on the environment with the most coupled dynamics.
+
+\section{Related Work}
+\label{sec:related}
+
+\textbf{Joint-embedding world models.} Joint-embedding predictive architectures learn by predicting missing input in embedding space rather than pixel space \citep{lecun2022path}; I-JEPA showed this for static images \citep{assran2023ijepa}, and V-JEPA extended it to masked spatio-temporal video patches \citep{bardes2024vjepa,assran2025vjepa2}. The collapse-preventing regularizers behind this line, variance/covariance penalties \citep{bardes2022vicreg}, stop-gradient asymmetry \citep{grill2020byol,chen2021simsiam}, and self-distillation \citep{caron2021dino}, are direct ancestors of the SIGReg term LeWM uses. LeWM \citep{maes2026lewm} applies this recipe to world modeling with a single next-frame embedding as the target; 2026 follow-ups keep that same single-frame target while changing other parts of the recipe, grounding a pair of embeddings in proprioception \citep{yan2026psgjepa}, inverting the embedding difference into the causing action \citep{zhang2026deltajepa}, moving the regularizer to random subspaces \citep{subjepa2026}, or speeding up multi-step prediction \citep{fastlewm2026} --- none changes what the target is a function of. Sobal et al. observed the resulting drift toward slow, static features \citep{sobal2022joint}, the empirical ancestor of the phenomenon we formalize; Klindt et al. showed a single frame does linearly identify a Gaussian latent up to rotation \citep{klindt2026lejepa}, assuming the quantity of interest is already present in that frame, exactly the case our proposition shows fails for a generic second-order physical system. Position probes stay high whether or not velocity is identifiable, so strong probe numbers alone are not evidence either way.
+
+\textbf{Recurrent belief-state world models.} A separate, older line of work never commits to a single-frame embedding as the state at all. World Models trains a recurrent hidden state on top of a frame encoder \citep{ha2018worldmodels}; PlaNet's recurrent state-space model formalizes this as a belief state mixing a deterministic recurrent path with a stochastic component across a trajectory \citep{hafner2019planet}, and Dreamer and its successors train a policy directly on imagined rollouts through that belief state \citep{hafner2020dreamer,hafner2023dreamerv3}. Earlier model-based control work makes the analogous point for locally linear or ensemble dynamics models \citep{watter2015e2c,finn2017deep,nagabandi2018neural,chua2018pets}. Because a recurrent belief state need not be a deterministic function of the current frame alone, our single-frame hypothesis does not apply to it, leaving a narrower, testable question: does a same-footprint recurrent aggregator, bolted onto our exact single-frame-target pipeline, close the gap without the larger architectural change of a full belief state? Section~\ref{sec:rsem} answers this directly, with results that favor each side on different environments.
+
+\textbf{Disentangling content from motion.} A third line separates static content from time-varying motion directly in pixel space: DrNet uses adversarial pressure to push a stationary content code and a time-varying pose code apart \citep{denton2017drnet}, MCnet uses two asymmetric pathways for the same purpose \citep{villegas2017mcnet}, and MoCoGAN and later disentangled sequential models extend the idea to generative video and motion transfer \citep{tulyakov2018mocogan,hsieh2018dfn,yingzhen2018disentangled}; structured, physically informed latents have also been used directly for video prediction and planning \citep{jaques2021physics,kossen2019structured,franceschi2020stochastic,gupta2023mwm}. TI-JEPA's pose/motion split is the same idea, roughly a decade later, applied to embedding-space prediction for control rather than pixel-space generation, with a different mechanism: a bias-free finite difference gives a checkable guarantee, identical repeated frames give exactly zero decoded velocity, rather than an adversarial or architectural pressure that only encourages the split. This connects to a broader literature on nonlinear identifiability and causal representation learning \citep{hyvarinen2016nonlinear,khemakhem2020ivae,locatello2019challenging,scholkopf2021causal}; we target a specific, previously informal claim about kinematic state rather than a general identifiability result.
+
+\section{Preliminaries}
+\label{sec:prelim}
+
+We follow LeWM's own formulation. An encoder $E$ maps an observation $o_t$ to $z_t = E(o_t)$; an action encoder maps $a_t$ to an action embedding; a predictor, an autoregressive transformer with AdaLN-zero conditioning on the action embedding, maps a window of embeddings and actions to a predicted $\hat z_{t+1}$. Training minimizes $L_{\mathrm{pred}} = \|\hat z_{t+1} - z_{t+1}\|^2$ plus a SIGReg isotropic-Gaussian regularizer on the marginal distribution of $z$, with no negative pairs and no stop-gradient target. Two details of the official recipe matter for everything that follows. The predictor's input is allowed a short history window, three frames in the official configuration, but the target it is trained to match is always a single frame's embedding. And the released PushT environment sets its damping parameter to zero, which in the underlying physics engine's convention is maximal per-step damping rather than frictionless motion, a property of the official benchmark we verified directly, and part of why the official benchmarks alone cannot exercise the gap we study.
+
+\section{Target Identifiability}
+\label{sec:theory}
+
+\textbf{Setup.} A rendering map $g: \mathcal{Q} \to \mathcal{O}$ produces $o_t = g(q_t)$ from the instantaneous configuration $q_t$ alone. We call this assumption (P), instantaneous rendering, and it is true of every renderer without motion blur. A single-frame encoder $E: \mathcal{O} \to \mathcal{Z}$ produces $z_t = E(o_t)$. We call this assumption (A), and it is true of every next-frame JEPA world model we are aware of.
+
+\begin{quote}
+\textbf{Proposition 1.} Under (P) and (A), $z_t = h(q_t)$ almost surely, for $h := E \circ g$. Hence: (1) $\sigma(z_t) \subseteq \sigma(q_t)$, so anything identifiable from $z_t$ is identifiable from $q_t$ alone; (2) if $\dot q_t$ is not almost surely a measurable function of $q_t$ alone, which is the generic case for any system whose initial velocity is not itself determined by position, then $\dot q_t$ is not identifiable from $z_t$, for any encoder $E$, however expressive; (3) $z_t \perp \dot q_t \mid q_t$.
+\end{quote}
+
+The proof is a two-line data-processing argument, given in full in Appendix~\ref{app:theory}. Its value is pointing this argument at the specific target construction every next-frame JEPA makes, turning an intuition, single frames cannot show speed, into a falsifiable, checkable claim about a specific loss function.
+
+\begin{quote}
+\textbf{Corollary 1.} The population-risk minimizer of the JEPA prediction loss satisfies $\mathrm{pred}^\star(z, a) = \mathbb{E}[z_{t+1} \mid z_t = z, a_t = a]$, the transition averaged over $\dot q_t$. For any genuinely second-order system, this differs from the true, velocity-conditioned transition with positive probability. Two states with identical $q_t$ but opposite $\dot q_t$ have identical $z_t$ and hence identical $\mathrm{pred}^\star$: the model's best possible rollout cannot tell them apart. This is the formal statement behind the kill experiment in Section~\ref{sec:protocols}.
+\end{quote}
+
+\begin{quote}
+\textbf{Corollary 2.} A goal-conditioned planning cost $J = \|z_H - E(o_g)\|^2$ built from a single static goal frame is constant along the set of states sharing the goal configuration: it cannot express a preference between arriving and stopping versus arriving fast and coasting through. This is the formal reason the stop-at-goal task in Protocol C is diagnostic.
+\end{quote}
+
+Three constructions restore identifiability, formalized in Appendix~\ref{app:theory}: encoding a multi-frame window rather than a single frame, which is what the official predictor's input window already does but does not by itself change the target; a structured target $z = (q, v)$ with $v$ an explicit finite-difference function of a window, predicted jointly, which is TI-JEPA; and predicting the transition $\Delta z_t$ directly rather than $z_{t+1}$. We implement the first two together. The proof only uses Borel measurability, so it holds for any encoder family, from a small CNN to an ImageNet-scale ViT, and it covers pair-based fixes like PSG-JEPA and Delta-JEPA as a special case of the first construction.
+
+\section{Method: TI-JEPA}
+\label{sec:method}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.86\linewidth]{figures/pretty/method_schematic.png}
+\caption{Left: the single-frame JEPA computational graph this paper argues is not identifiable for velocity --- one embedding $z_t = E(o_t)$ per frame, with no coordinate reserved for $\dot q$ (Proposition~1), feeding a predictor that still only outputs a single next-frame embedding $\hat z_{t+1}$. Right: TI-JEPA. The pose encoder $E_q$ is a single shared network (one set of weights, drawn twice for the two things it is applied to): it turns each frame of a $k{=}3$ window $(o_{t-2}, o_{t-1}, o_t)$ into a pose code, and $q_t$ is simply that window encoding's last-frame output, with SIGReg applied to $q$ alone (annotated on the arrow, not a separate computational layer). Consecutive pose differences $\Delta q$ pass through a bias-free MLP to give the motion code $v_t$, so a frozen input forces $\Delta q \equiv 0$ and hence $v_t \equiv 0$ by construction, the mechanism spelled out below. The memoryless predictor consumes only $(q_t, v_t, a_t)$ --- no extra history window --- and outputs $(\hat q_{t+1}, \hat v_{t+1})$, both supervised by the loss.}
+\label{fig:method}
+\end{figure}
+
+Figure~\ref{fig:method} contrasts the two computational graphs. TI-JEPA's encoder produces a pose code $q_t = E_q(o_t)$ from a single frame and a motion code $v_t = \mathrm{MLP}_{\mathrm{bias\text{-}free}}(\text{finite differences of } q_{t-k+1:t})$ from a short window of pose codes. The predictor consumes only the current $(q_t, v_t, a_t)$, with no additional history, and outputs $(\hat q_{t+1}, \hat v_{t+1})$, both of which the loss supervises. Three design choices turned out to matter in practice, each discovered through a training failure rather than chosen a priori, and each analyzed in Section~\ref{sec:ablations}.
+
+The motion head has to be bias-free. This is the mechanism that guarantees identical repeated frames give exactly zero finite difference and hence exactly zero decoded velocity, which makes $v$ a genuine motion code and not an arbitrary learned scalar. The predictor also has to be strictly memoryless: it sees only $(q_t, v_t, a_t)$ and no extra history window. Skipping this check is risky. An early version of our own pipeline compared TI-JEPA against a three-frame history baseline and produced a false negative, because the baseline's history window quietly supplied the missing information; re-running against a matched-memory single-frame baseline caught the mistake. Finally, SIGReg has to be applied to $q$ alone, with a separate soft variance floor on $v$. Applying it to the whole latent jointly collapses the representation to a degenerate fixed point, shown in Section~\ref{sec:ablations}.
+
+The value of this split is not limited to raw rollout accuracy: because $q$ and $v$ are separate, named coordinates rather than entries in one undifferentiated vector, each can be probed and audited on its own, unlike an RSSM's belief state, and this diagnosability is what lets Section~\ref{sec:rsem} explain, not just report, where TI-JEPA and a recurrent aggregator agree and where they part ways.
+
+\section{RateIdent: Evaluation Protocols}
+\label{sec:protocols}
+
+\textbf{Protocol A, probe ladder.} With the encoder frozen and on held-out data, we fit four increasingly generous linear probes for ground-truth velocity: a single frame's embedding, a pair of consecutive embeddings, the full $k$-frame window, and, for TI-JEPA only, the explicit $v_t$ channel. The train/test split is at the episode level rather than the frame level; an earlier, frame-level split produced a spurious $R^2 \approx 0.86$ purely from adjacent-frame leakage, which we caught and fixed.
+
+\textbf{Protocol B, kill experiment.} We fix a configuration $q$ and construct two states differing only in velocity, $v$ and $-v$, and render both. By Proposition 1 the current frames are pixel-identical. We then compare each model's blind, zero-action rollout against true forward simulation. A single environment-agnostic utility exploits time-reversal symmetry, negating velocity and stepping the real forward dynamics backward, to build valid contexts for physically different environments with no per-environment special-casing.
+
+\textbf{Protocol C, inertial planning.} A stop-at-goal task using the cross-entropy method for planning \citep{rubinstein1997cem,rubinstein2004cem}, whose cost, by Corollary 2, cannot be satisfied without implicitly using velocity. We run both an open-loop, single-shot variant and a closed-loop, receding-horizon variant in the style of model-predictive control \citep{williams2015mppi,nagabandi2018neural}. Action budget and speed ratio are audited at environment design time, since an earlier, unaudited version let a velocity-blind planner brute-force the task with an oversized corrective action, masking the effect we wanted to measure.
+
+\section{Experiments}
+\label{sec:experiments}
+
+\subsection{Official checkpoints, official benchmarks, no retraining}
+\label{sec:exp-official-checkpoints}
+
+We run Protocol A directly on the four official real-world LeWM checkpoints, PushT, Reacher, Cube, and TwoRoom, using an episode-level split and RidgeCV, and compare each row to its own shuffled-label chance floor and to a ground-truth-position-only confound baseline.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Protocol A on official LeWM checkpoints. Every embedding-based velocity probe sits at or below chance, including the three-frame window that matches the official predictor's history size. Single-frame position decoding on the same embeddings reaches $R^2 \approx 0.94$--$0.98$, showing the pipeline works and the null is specific to velocity.}
+\label{tab:official-checkpoints}
+\begin{tabular}{llrrrrr}
+\toprule
+env & target & single $z_t$ & pair & window $k{=}3$ & GT-pos confound & shuffled floor \\
+\midrule
+PushT & agent vel. & $-0.0006$ & $-0.0013$ & $-0.0018$ & $+0.0011$ & $\approx -0.001$ \\
+PushT & block vel. & $-0.0017$ & $-0.0023$ & $-0.0026$ & $\mathbf{+0.0774}$ & $\approx -0.075$ \\
+Reacher & joint vel. & $-0.0016$ & $-0.0026$ & $-0.0038$ & $+0.0009$ & $\approx -0.002$ \\
+Reacher & finger vel. & $-0.0014$ & $-0.0022$ & $-0.0029$ & $+0.0086$ & $\approx -0.008$ \\
+Cube & joint vel. & $-0.0021$ & $-0.0028$ & $-0.0032$ & $+0.0021$ & $\approx -0.003$ \\
+Cube & block vel. & $-0.0026$ & $-0.0033$ & $-0.0040$ & $\mathbf{+0.0301}$ & $\approx -0.025$ \\
+TwoRoom & agent vel. & $-0.0020$ & $-0.0038$ & $-0.0048$ & $\mathbf{+0.0773}$ & $\approx -0.077$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Protocol B on the official PushT checkpoint, using the real pymunk simulator with damping overridden to 1.0 for this diagnostic only, gives a branch-separation ratio of $0.0087$ and a velocity-sign accuracy of $0.475$, at chance, despite ground-truth branches separating by more than 230 pixels over six seconds.
+
+\subsection{Matched-budget replication on real PushT pixels}
+
+Using the same cached PushT pixels and the same steps, batch size, and optimizer for both arms, TI-JEPA's pose channel gives a $2.8$ to $3.9\times$ larger held-out $R^2$ than the baseline's undifferentiated latent at the same window budget (window $k{=}3$: $0.294$ versus $0.101$ for block velocity, $0.396$ versus $0.038$ for agent velocity), while both replicate the single-frame null exactly. Protocol B with the necessary matched-memory ablation gives the memoryless baseline a branch-separation ratio of exactly zero, sign accuracy exactly $0.500$, mathematically guaranteed by Corollary 1 rather than merely small; TI-JEPA, still memoryless, reaches sign accuracy $0.650$ and the lowest absolute rollout position error of all three real-PushT arms.
+
+\subsection{Three physically grounded environments}
+\label{sec:exp-synthetic}
+
+InertiaBall, Pendulum, and CartPole are built so that velocity is not optional: unactuated free motion, a gravity-restored pendulum, and a coupled cart-pole system. All three share one CNN backbone and one hyperparameter recipe, with only physical constants and action budgets differing between environments.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.90\linewidth]{figures/pretty/main_gallery.png}
+\caption{The construction behind every kill experiment in this paper, on real rollout frames from all four environments we build or train on (InertiaBall, Pendulum, CartPole, and real dm\_control Reacher). Each pair of rows shares the identical starting frame ($t{=}0$ pixel difference $0.0000$) and only the sign of the initial velocity differs; the two branches are indistinguishable at $t{=}0$ and separate steadily over the rest of the rollout under the environment's real dynamics. This is the visual fact every branch-separation number in the paper is measuring.}
+\label{fig:gallery}
+\end{figure}
+
+\begin{table}[h]
+\centering
+\scriptsize
+\caption{Protocol A (linear probe $r$ for velocity) and Protocol B (branch-separation ratio to ground truth), three physically grounded environments. TI-JEPA's explicit motion code is the only single-frame-adjacent channel with a consistently positive probe signal, and the memoryless baseline's branch separation is exactly zero in every environment, as Corollary 1 guarantees.}
+\label{tab:synth-protocolA}
+\begin{tabular}{lrrr|rrrr}
+\toprule
+ & \multicolumn{3}{c}{Protocol A: probe $r$} & \multicolumn{4}{c}{Protocol B: branch-sep ratio} \\
+env & baseline $z_t$ & TI-JEPA $q_t$ & TI-JEPA $v_t$ & baseline$_{k=1}$ & baseline$_{k=3}$ & TI-JEPA & sign acc. \\
+\midrule
+InertiaBall & $-0.025$ & $-0.038$ & $\mathbf{+0.571}$ & $\mathbf{0.000}$ & $0.894$ & $0.662$ & $0.995$ \\
+Pendulum & $-0.009$ & $-0.019$ & $\mathbf{+0.879}$ & $\mathbf{0.000}$ & $1.117$ & $1.071$ & $0.625$ \\
+CartPole & $+0.111$ & $+0.008$ & $+0.302$ & $\mathbf{0.000}$ & $0.208$ & $1.152$ & $0.835$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Figure~\ref{fig:kill-pendulum} gives the qualitative picture on Pendulum and CartPole: two context frames with identical configuration and opposite velocity are pixel-identical by construction, and in the blind rollout the memoryless baseline cannot separate the two velocity branches while TI-JEPA tracks the ground truth on both environments, at their two different coupling strengths. Table~\ref{tab:synth-protocolC} reports Protocol C, stop-at-goal planning, against this matched-memory baseline (visualized across all three environments in Figure~\ref{fig:planning}, Appendix~\ref{app:figures}). Every closed-loop gap is statistically significant with $p < 10^{-9}$ by a two-sided paired Wilcoxon signed-rank test on matched tasks and seeds, and the InertiaBall result additionally replicates at an independent seed. On Pendulum, the memoryless baseline's closed-loop corrections are actively harmful on average, worse than doing nothing.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/pretty/pendulum_cartpole_kill_dual.png}
+\caption{Kill experiment on Pendulum and CartPole side by side. Top two rows of each panel: the real rollout under opposite-velocity branches, pixel-identical at $t{=}0$ and visibly diverging afterward. Bottom: decoded position for the blind rollout of each arm, one shared legend. The memoryless baseline (red, flat by construction) cannot separate the two branches on either environment; TI-JEPA (blue) tracks the true divergence, matching the history baseline (orange) without reading extra context at inference. Versions with the recurrent-aggregator arm added, and the InertiaBall panel, are in Appendix~\ref{app:figures}.}
+\label{fig:kill-pendulum}
+\end{figure}
+
+\begin{table}[h]
+\centering
+\scriptsize
+\caption{Protocol C, final distance to goal, lower is better. All $p$-values are two-sided paired Wilcoxon signed-rank tests on matched tasks and seeds.}
+\label{tab:synth-protocolC}
+\begin{tabular}{lrrrl}
+\toprule
+env (mode) & oracle & baseline$_{k=1}$ & TI-JEPA & vs. baseline$_{k=1}$ \\
+\midrule
+InertiaBall (open) & $0.009$ & $0.321$ & $\mathbf{0.271}$ & 16\% closer, $p{=}5.3{\times}10^{-4}$ \\
+InertiaBall (closed) & $0.068$ & $0.230$ & $\mathbf{0.178}$ & 23\% closer, $p{=}5.3{\times}10^{-7}$ \\
+Pendulum (open) & $0.112$ & $1.390$ & $\mathbf{0.434}$ & 69\% closer, $p{=}2.7{\times}10^{-16}$ \\
+Pendulum (closed) & $0.211$ & $0.647$ & $\mathbf{0.292}$ & 55\% closer, $p{=}3.2{\times}10^{-10}$ \\
+CartPole (open) & $0.046$ & $0.904$ & $\mathbf{0.624}$ & 31\% closer, $p{=}8.9{\times}10^{-6}$ \\
+CartPole (closed) & $0.116$ & $0.490$ & $\mathbf{0.178}$ & 64\% closer, $p{=}5.1{\times}10^{-15}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Official-architecture scale validation}
+\label{sec:exp-scale}
+
+The largest open question after the results above is whether they survive a move from a small, from-scratch CNN to the actual official architecture family. We test this on both CartPole, the environment with the weakest small-CNN velocity probe, and Pendulum, the environment with the largest planning effect, so a scale effect cannot be attributed to a convenient single choice. The architecture is a from-scratch ViT-Tiny/14 encoder, hidden size 192, depth 12, three heads, with $224\times224$ input, plus a six-layer, sixteen-head AdaLN-conditioned transformer predictor, matching the released official configuration. Getting this to train stably required matching the official optimizer exactly (AdamW, learning rate $5\times10^{-5}$, weight decay $10^{-3}$, gradient clipping at $1.0$, and a batch-norm projector head on both encoder and predictor outputs before the loss); a first attempt reusing the small-CNN recipe's hyperparameters collapsed all three arms to a degenerate fixed point within a few hundred steps, reported as a methodology note in Appendix~\ref{app:methodology}. The corrected numbers below use the fixed recipe throughout.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Official-scale results, CartPole and Pendulum. The memoryless baseline's branch separation is exactly zero in both environments, a theory-mandated guarantee that reproduces at a completely different architecture scale.}
+\label{tab:official-scale}
+\begin{tabular}{llrrr}
+\toprule
+env & metric & baseline$_{k=1}$ & baseline$_{k=3}$ & TI-JEPA \\
+\midrule
+CartPole & explicit $v_t$ probe $r$ & n/a & n/a & $\mathbf{0.910}$ (small-CNN: $0.302$) \\
+CartPole & branch-sep ratio & $\mathbf{0.000}$ & $0.080$ & $\mathbf{0.205}$ \\
+CartPole & rollout position MSE & $0.190$ & $2.662$ & $\mathbf{0.144}$ \\
+Pendulum & explicit $v_t$ probe $r$ & n/a & n/a & $0.832$ (small-CNN: $0.879$) \\
+Pendulum & branch-sep ratio & $\mathbf{0.000}$ & $1.601$ & $1.172$ \\
+Pendulum & rollout position MSE & $0.598$ & $\mathbf{0.391}$ & $0.576$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Switching encoder family from a four-layer CNN to a global-attention ViT closes most of CartPole's gap, raising the explicit velocity probe from $r{=}0.30$ to $r{=}0.91$ (Appendix~\ref{app:figures}, Figure~\ref{fig:scale-app}), while a within-family capacity ablation in Section~\ref{sec:ablations} shows that simply adding parameters to the same CNN does not move this number at all. Together, these results trace the earlier CartPole ceiling to the small backbone's limited spatial resolution. Across CartPole and Pendulum this is now five architecture/environment combinations in which the memoryless baseline's branch separation is exactly zero and never merely small; a second training seed (Appendix~\ref{app:official-seed2}) reproduces this and moves the velocity probe by at most $0.013$.
+
+\subsection{Is TI-JEPA reinventing RSSM and Dreamer?}
+\label{sec:rsem}
+
+Recurrent belief-state world models solve a different-in-kind version of this problem by never committing to $z_t = E(o_t)$ as the read-out state (Section~\ref{sec:related}), so Proposition 1 does not apply to them. The method family we study moved away from recurrence instead, while its evaluated, probed, and planned-with representation stayed a single-frame embedding. To test this fairly, we replace the predictor's window-concatenation aggregator with a GRU-cell recurrent aggregator over the same three-frame window, keeping the single-frame target and every probe or planner read-out identical.
+
+Protocol A confirms the theory is untouched by this choice: the recurrent aggregator's single-frame probe $r$ is $-0.037$, $-0.008$, and $+0.037$ on InertiaBall, Pendulum, and CartPole, statistically indistinguishable from chance in every case, exactly like every other single-frame-target encoder.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Recurrent-aggregator ablation, four arms on each environment.}
+\label{tab:rsem}
+\begin{tabular}{lrrr}
+\toprule
+metric & InertiaBall & Pendulum & CartPole \\
+\midrule
+branch-sep: baseline$_{k=3}$ & $0.894$ & $1.117$ & $0.208$ \\
+branch-sep: baseline$_{k=1}$ & $0.000$ & $0.000$ & $0.000$ \\
+branch-sep: TI-JEPA & $0.662$ & $1.071$ & $\mathbf{1.152}$ \\
+branch-sep: recurrent aggregator & $0.624$ & $\mathbf{1.071}$ & $0.689$ \\
+\midrule
+closed-loop success: baseline & $0.055$ & $0.410$ & $0.110$ \\
+closed-loop success: TI-JEPA & $0.050$ & $0.270$ & $\mathbf{0.200}$ \\
+closed-loop success: recurrent & $\mathbf{0.070}$ & $\mathbf{0.520}$ & $0.120$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:rsem} splits by environment coupling strength. On InertiaBall and Pendulum, where the two coordinates evolve almost independently, the recurrent aggregator matches or slightly beats TI-JEPA's branch-separation ratio and reaches the best closed-loop success rate of any learned model on both. On CartPole, the most nonlinearly coupled environment, the pattern reverses: branch separation $1.152$ for TI-JEPA against $0.689$ for the recurrent aggregator, and closed-loop success $0.200$ against $0.120$. The recurrent aggregator's single opaque vector has to represent both rates without being told which part of it is which; TI-JEPA's explicit split gives each rate its own coordinate, and that advantage shows up precisely where the coupling makes disentanglement hard. A second training seed (Appendix~\ref{app:ablations}) confirms this split; TI-JEPA stays the clear largest non-memoryless value on CartPole in both runs.
+
+\subsection{Real official-benchmark pixels at official scale: dm\_control Reacher}
+\label{sec:exp-reacher}
+
+This section combines every property tested separately so far, training from scratch at official ViT-Tiny plus AdaLN scale on real dm\_control Reacher photographs, a torque-controlled, near-frictionless two-link arm and the one real benchmark among the four whose physics genuinely exercise this claim. Using the exact official-scale recipe from Section~\ref{sec:exp-scale} with only the data source swapped, all three arms trained healthily with no collapse.
+
+Pose decoding jumps from $R^2 \approx 0.05$–$0.19$ with the small CNN to $R^2 \approx 0.68$–$0.94$ with the official ViT, confirming the capacity-ceiling diagnosis for pose. The explicit velocity-to-true-angular-velocity probe, however, stays at exactly chance, and so does the memory-having baseline's own richest, three-frame-window feature. The underlying dataset uses i.i.d.\ random torques, so true angular velocity decorrelates faster than our frame interval, limiting what any short-window estimator can recover regardless of architecture; Appendix~\ref{app:limitations} has the full analysis.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Protocol B, live dm\_control environment, $n{=}80$ pairs, horizon 8 model steps.}
+\label{tab:reacher}
+\begin{tabular}{lrrr}
+\toprule
+metric & baseline$_{k=1}$ & baseline$_{k=3}$ & TI-JEPA \\
+\midrule
+branch-separation ratio & $\mathbf{0.000}$ & $0.057$ & $\mathbf{2.166}$ \\
+rollout position MSE & $0.404$ & $\mathbf{0.041}$ & $0.230$ \\
+velocity-sign accuracy (chance $0.5$) & $0.500$ & $0.494$ & $0.525$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+This is the largest TI-JEPA-versus-history-baseline branch-separation margin in the entire project, roughly $38\times$, and the sixth independent combination, now on real photographic robot pixels, where the memoryless baseline's branch separation is exactly zero at every horizon step, exactly as Corollary 1 guarantees. TI-JEPA's branch-separation curve grows and eventually overtakes ground truth, on the same pixel-identical-start, opposite-velocity construction as the real-Reacher rows of Figure~\ref{fig:gallery}, while the history baseline's stays essentially flat. Protocol A and B answer different questions here: $v$ is not a linear readout of true angular velocity (A), yet flipping $v$'s sign changes the rollout more than for any baseline (B), so TI-JEPA's motion channel learned sign-relevant structure even on a label that is itself only weakly resolved by any short window.
+
+\section{Ablations}
+\label{sec:ablations}
+
+Forcing $v \equiv 0$ by construction collapses the representation, and applying SIGReg to the whole latent $z=(q,v)$ jointly instead of to $q$ alone collapses it the same way, both reproduced bit-for-bit at an independent seed. A wider, deeper CNN backbone on CartPole (roughly $13\times$ more parameters) leaves the velocity probe flat ($0.302 \to 0.298$) and drops kill-experiment sign accuracy to chance ($0.525$), so a backbone that trains stably can still lose the motion signal the small recipe recovers. Real PushT with default damping is scoped out of our planning claims (planner-side confound: Appendix~\ref{app:methodology}; full numbers: Appendix~\ref{app:ablations}).
+
+\section{Discussion and Limitations}
+\label{sec:discussion}
+
+CartPole's velocity probe is modest ($r \approx 0.30$ at small-CNN scale) yet gives the largest closed-loop planning gain in the table: probe scores and downstream usability answer different questions, exactly Corollary 1's mechanism. On limitations: Protocol B's sign-accuracy metric sits at or below chance on both official-scale environments and on real Reacher, and real PushT downstream planning is a null result at our scale, so our positive planning claims stay scoped to three controlled synthetic environments. Full accounting: Appendices~\ref{app:ablations} and~\ref{app:limitations}.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+We found a provable blind spot in the dominant next-frame JEPA recipe: a single-frame target cannot carry instantaneous velocity, for any encoder, because the renderer is instantaneous. Every result in this paper follows from that one argument. We confirmed it on official checkpoints with zero retraining, built environments where it cannot be avoided, fixed it with a lightweight pose/motion split that also improves planning, and reproduced the same guarantee at official model scale, against a recurrent-aggregator alternative, and on real robot pixels, where TI-JEPA shows its largest margin in the paper. The mechanism is simple, checkable, and now confirmed across six settings, with no privileged supervision and no extra history window at inference.
+
+\subsection*{AI use statement}
+Generative AI tools were used to assist with drafting text in this paper, running and monitoring experiment scripts, and generating figures from already-computed results. All experimental numbers were computed by the code released alongside this paper and were not generated or altered by a language model. All text, claims, and figures were reviewed by the authors, who take full responsibility for the content of this work.
+
+\subsection*{Ethics statement}
+This work studies a representational property of self-supervised world models trained on simulated and standard robotics benchmarks (PushT, Reacher, Cube, TwoRoom, and custom physics environments). No human subjects data is used. We do not foresee direct harms from this research; the environments and benchmarks used are standard in the model-based reinforcement learning literature.
+
+\subsection*{Reproducibility statement}
+The formal statement and full proofs of Proposition 1 and its corollaries are given in Appendix~\ref{app:theory}. Full architecture and hyperparameter configurations for every arm reported in the paper, small-CNN and official ViT-Tiny plus AdaLN scale, are given in Appendix~\ref{app:setup}. Complete numeric results for every table in the main text, including per-seed and per-environment breakdowns, are given in Appendix~\ref{app:ablations} and~\ref{app:full-results}. Code implementing the three RateIdent protocols, TI-JEPA, the recurrent-aggregator ablation, and all real-benchmark training and evaluation scripts is included in the supplementary material.
+
+\bibliography{refs}
+\bibliographystyle{iclr2027_conference}
+
+\newpage
+\appendix
+\input{appendix.tex}
+
+\end{document}

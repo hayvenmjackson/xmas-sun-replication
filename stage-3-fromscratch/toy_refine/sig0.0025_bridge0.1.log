@@ -1,0 +1,19 @@
+seed=   0 arm=baseline probe=0.242650921 rank=5.281 energy=0.019
+seed=   0 arm=sadl     probe=0.222273227 rank=6.310 energy=0.083
+seed=  42 arm=baseline probe=0.245749424 rank=10.202 energy=0.003
+seed=  42 arm=sadl     probe=0.215360587 rank=6.751 energy=0.111
+seed=3072 arm=baseline probe=0.221991221 rank=6.537 energy=0.028
+seed=3072 arm=sadl     probe=0.210789328 rank=6.315 energy=0.475
+seed= 101 arm=baseline probe=0.250136913 rank=10.302 energy=0.007
+seed= 101 arm=sadl     probe=0.230138905 rank=6.078 energy=0.163
+seed= 223 arm=baseline probe=0.258284770 rank=7.246 energy=0.007
+seed= 223 arm=sadl     probe=0.226379823 rank=7.259 energy=0.121
+seed= 509 arm=baseline probe=0.279235312 rank=5.739 energy=0.007
+seed= 509 arm=sadl     probe=0.234154699 rank=5.864 energy=0.100
+seed= 719 arm=baseline probe=0.253241271 rank=6.854 energy=0.018
+seed= 719 arm=sadl     probe=0.225293202 rank=7.074 energy=0.116
+seed=1009 arm=baseline probe=0.241338977 rank=9.867 energy=0.005
+seed=1009 arm=sadl     probe=0.217142874 rank=6.044 energy=0.269
+seed=2027 arm=baseline probe=0.283035573 rank=18.369 energy=0.002
+seed=2027 arm=sadl     probe=0.223161302 rank=7.271 energy=0.122
+seed=4093 arm=baseline probe=0.236214285 rank=3.888 energy=0.015

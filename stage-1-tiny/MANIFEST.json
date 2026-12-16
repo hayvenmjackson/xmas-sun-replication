@@ -1,0 +1,45 @@
+{
+  "description": "audit hashes for the clean official-SADL tiny rerun; organized copy under Xmas 2026 SADL Replication Experiment",
+  "official_sadl_commit": "dc19e23622091251d84ce31cf69b6f8c9e5c493c",
+  "official_component_hashes": {
+    "module.py": "827c254ddd9e22e3ff2e72807567c500296af1c53065bf273f2d266dd77cbfa8",
+    "regularizers.py": "6d6879f3043ed4f746831e75be38d9c8c7ae130c2960bcd92e6b11a31c254ac8"
+  },
+  "init_manifest_sha256": "d23b8b9f06012c664b99fe763fd4f8791c874a23be8549c9bb45adbb43579878",
+  "data_hashes": {
+    "train_501003": {
+      "x": "9cd4fd20cdd284dbb288012158bf01b8c72d6539bf54a48d271d6cf4e4e45432",
+      "y": "74e86e2a4b859b53efb20982130fddc3f1df4610d712f795a6d480d0bad9d061",
+      "target": "3cea3ec704ec9c6470d8df441bce6fa94f4df16b9506b43326fc05025f2f19ba"
+    },
+    "continuation_601003": {
+      "x": "119b5683e75c036db855473dddb1c762fd62907b9ace88f02491b1cc7243e47b",
+      "y": "a269a124fea6f85fda0a03ed3d101a165eff5707cee4b5ffcc9236875cf95647",
+      "target": "81ff38b6411fe96e7a5042aaa8090bc0f2016ad0e44edbb7094a1e95190d6ab6"
+    },
+    "probe_910731": {
+      "x": "3d5a0a1e539300bfa5fe2332ea8aeec4d66d50d6f7739c9cd6916f1153cc4a5f",
+      "y": "a3f4217dc93217779048bcb6d313c63ed48115ec37e9ea0bb098109b238d4e6c",
+      "target": "7b1f0aaa2db8be5c4de19d639b5dee5bcaf4e7b4b334481b5adb5d7f1f55a886"
+    },
+    "test_812017": {
+      "x": "34f7c8d8578bdf4b0a486decb16aafe621ac8bba682d46a51552b3fd16aa68c8",
+      "y": "8a908b93cf7507fe10fc199010041a49e00f76730e539aed8428a2af84f45790",
+      "target": "cced2efdd11018ef2ff116a993c0b3817e6af3b294f99ddc74b7c85acb36491a"
+    }
+  },
+  "code_hashes": {
+    "run_official_sadl.py": "dbbc547a579f89392a06c41278a38558f8d1889c0fe597b328d096a91868daba",
+    "run_official_sadl_continuation.py": "ef133576f56139c20c0d2d4f41a6f5f3cd3036f9c2eb8409592accb7805ac96d",
+    "PROTOCOL.md": "5d7e4d638fb3cb00f8e89f8425e8c6ae2ecb78a30aef02004e4368bfc8751e75",
+    "RESULTS.md": "0881368a88250ab8b4e8b630f127f87db00e8c476f5153b93664368ea78845f3"
+  },
+  "result_hashes": {
+    "results_official_sadl.json": "18cd383265dd5f9f197165cfb1f9946a1fff1eef72157011dd15209c03908e8f",
+    "results_official_sadl_continuation.json": "a21c44deb022895352f544ce859b559781a966d7e40f550141e5033d6009c317"
+  },
+  "note": "Only checkpoint path metadata was updated after relocating this copy; metrics are the original clean-run outputs.",
+  "python": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+  "torch": "2.14.1+cpu",
+  "platform": "Windows-11-10.0.26300-SP0"
+}

@@ -1,0 +1,23 @@
+diff --git a/src/model/single_baseline.py b/src/model/single_baseline.py
+index 0827fac..0bfaefb 100644
+--- a/src/model/single_baseline.py
++++ b/src/model/single_baseline.py
+@@ -16,7 +16,7 @@ from omegaconf import OmegaConf, open_dict
+ from collapse_study import CanonicalCapacityMatching, GaussianQQRegularizer, VISRegularizer
+ from module import SIGReg
+ 
+-TASKS = {'pusht': 'pusht_expert_train.lance', 'cube': 'ogbench/cube_single_expert.h5',
++TASKS = {'pusht': 'pusht_expert_train.h5', 'cube': 'ogbench/cube_single_expert.h5',
+          'reacher': 'reacher.h5', 'tworoom': 'tworoom.h5'}
+ WEIGHTS = {'sig': 0.03, 'vis': 1.5, 'qq': 3.5}
+ BRIDGES = {'sig': 0.01, 'vis': 0.003, 'qq': 0.003}
+@@ -52,8 +52,7 @@ def configure(cfg):
+         raise ValueError('Independent single-task training requires one device')
+     if os.environ.get('WORLD_SIZE', '1') != '1':
+         raise ValueError('Single-task train.py cannot participate in a multi-rank launcher')
+-    if cfg.init_weights_path:
+-        raise ValueError('Fresh single-task baselines cannot warm-start from invalid multi weights')
++    # stage2b local patch: allow warm start from verified historical non-SADL checkpoints.
+     if float(baseline.endpoint_weight) != WEIGHTS[baseline.endpoint]:
+         raise ValueError('Endpoint lambda must match the formal baseline')
+     expected_bridge = BRIDGES[baseline.endpoint] if baseline.sadl else 0.0

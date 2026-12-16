@@ -1,0 +1,549 @@
+23:10:41 | INFO  | __init__.py | JAX version 0.12.1 available.
+23:10:43 | INFO  | atomic_chec~| [atomic_save] installed crash-safe checkpoint plugin (write to sibling .tmp + fsync + atomic rename)
+Seed set to 42
+[2026-12-15 23:10:43,750][root][INFO] - Cached 'action' from '/workspace/stage2b/data/datasets/pusht_expert_train.h5'
+[2026-12-15 23:10:43,784][root][INFO] - Cached 'proprio' from '/workspace/stage2b/data/datasets/pusht_expert_train.h5'
+[2026-12-15 23:10:43,831][root][INFO] - Cached 'state' from '/workspace/stage2b/data/datasets/pusht_expert_train.h5'
+23:10:44 | INFO  | utils.py    | Created ViT-tiny from scratch with config: {'hidden_size': 192, 'num_hidden_layers': 12, 'num_attention_heads': 3, 'intermediate_size': 768, 'image_size': 224, 'patch_size': 14}
+23:10:45 | INFO  | utils.py    | ── Module ────────────────────────────────────────
+23:10:45 | WARN  | module.py   | ! No hyperparameters provided - hyperparameter logging is disabled.
+23:10:45 | INFO  | module.py   |   Setting custom forward method.
+23:10:45 | INFO  | module.py   |   Setting attribute: self.model = <class 'jepa.JEPA'>
+23:10:45 | INFO  | module.py   |   Setting attribute: self.sigreg = <class 'module.SIGReg'>
+23:10:45 | INFO  | module.py   |   Setting attribute: self.optim = <class 'dict'>
+23:10:45 | INFO  | module.py   |   No metrics configuration provided - automatic metric tracking is disabled.
+23:10:45 | INFO  | module.py   | Setting up DataModule
+/usr/local/lib/python3.12/dist-packages/lightning/fabric/plugins/environments/slurm.py:204: The `srun` command is available on your system but is not used. HINT: If your intention is to run Lightning on SLURM, prepend your python command with `srun` like so: srun python train.py --config-name stage2b_intact output_model_n ...
+Using bfloat16 Automatic Mixed Precision (AMP)
+23:10:45 | INFO  | env_info.py |   EnvironmentDumpCallback initialized (filename=environment.json, async=True)
+23:10:45 | INFO  | utils.py    | ── HuggingFaceCheckpoint ─────────────────────────
+23:10:45 | INFO  | hf_models.py|   save_dir: <cyan>hf_exports</cyan>
+23:10:45 | INFO  | hf_models.py|   per_step: <cyan>False</cyan>  (False ⇒ overwrite single 'last/' subdir; True ⇒ keep step_N/)
+Adding 14 callbacks from entry point 'stablepretraining_callbacks': PrintProgressBar, ModuleRegistryCallback, LoggingCallback, EnvironmentDumpCallback, TrainerInfo, SklearnCheckpoint, WandbCheckpoint, TrackioCheckpoint, SwanLabCheckpoint, ModuleSummary, SLURMInfo, LogUnusedParametersOnce, HuggingFaceCheckpointCallback, HardwareMonitor
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+/usr/local/lib/python3.12/dist-packages/lightning/pytorch/trainer/connectors/logger_connector/logger_connector.py:76: Starting from v1.9.0, `tensorboardX` has been removed as a dependency of the `lightning.pytorch` package, due to potential conflicts with other packages in the ML ecosystem. For this reason, `logger=True` will use `CSVLogger` as the default logger, unless the `tensorboard` or `tensorboardX` packages are found. Please `pip install lightning[extra]` or one of them to enable TensorBoard support by default
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+[2026-12-15 23:10:46,711][gcsfs][INFO] - gcsfs experimental features enabled via GCSFS_EXPERIMENTAL_ZB_HNS_SUPPORT.
+23:10:46 | OK    | module.py   | ✓ dataset for TrainerFn.FITTING loaded
+23:10:46 | INFO  | module.py   |   setup was done by user
+23:10:46 | INFO  | utils.py    | ── EnvironmentDump ───────────────────────────────
+23:10:46 | INFO  | env_info.py |   log_dir: /root/.cache/stable-pretraining
+23:10:46 | INFO  | env_info.py |   Running environment dump in background thread (non-blocking)
+23:10:46 | INFO  | env_info.py |   Collecting environment information...
+23:10:46 | OK    | env_info.py | ✓ Background thread started successfully
+23:10:46 | OK    | env_info.py | ✓ Python 3.12.3
+23:10:46 | INFO  | trainer_inf~|   linking trainer to DataModule
+23:10:46 | OK    | env_info.py | ✓ System: Linux 6.8.0-149-generic (x86_64)
+23:10:46 | INFO  | utils.py    | ── Callbacks (in order) ──────────────────────────
+23:10:46 | INFO  | env_info.py |   Hostname: 73f7b0031358
+23:10:46 | INFO  | utils.py    |     [ 0] RichProgressBar
+23:10:46 | INFO  | utils.py    |     [ 1] RichModelSummary
+23:10:46 | INFO  | utils.py    |     [ 2] PrintProgressBar
+23:10:46 | INFO  | utils.py    |     [ 3] ModuleRegistryCallback
+23:10:46 | INFO  | utils.py    |     [ 4] LoggingCallback
+23:10:46 | INFO  | utils.py    |     [ 5] EnvironmentDumpCallback
+23:10:46 | INFO  | utils.py    |     [ 6] TrainerInfo
+23:10:46 | INFO  | utils.py    |     [ 7] SklearnCheckpoint
+23:10:46 | INFO  | utils.py    |     [ 8] WandbCheckpoint
+23:10:46 | INFO  | utils.py    |     [ 9] TrackioCheckpoint
+23:10:46 | INFO  | utils.py    |     [10] SwanLabCheckpoint
+23:10:46 | INFO  | utils.py    |     [11] ModuleSummary
+23:10:46 | INFO  | utils.py    |     [12] SLURMInfo
+23:10:46 | INFO  | utils.py    |     [13] LogUnusedParametersOnce
+23:10:46 | INFO  | utils.py    |     [14] HuggingFaceCheckpointCallback
+23:10:46 | INFO  | utils.py    |     [15] HardwareMonitor
+23:10:46 | INFO  | utils.py    |     [16] SingleBaselineCheckpoint
+23:10:46 | INFO  | utils.py    |   ⚑ marks order-sensitive callbacks; see AGENTS.md → Callback ordering for the full rules.
+23:10:46 | INFO  | utils.py    | ── SklearnCheckpoint ─────────────────────────────
+23:10:46 | INFO  | checkpoint_~|   Sklearn Modules:
+23:10:46 | INFO  | checkpoint_~| 
+┏━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━┓
+┃ Module   ┃ Name   ┃ Type   ┃
+┣━━━━━━━━━━╋━━━━━━━━╋━━━━━━━━┫
+┗━━━━━━━━━━┻━━━━━━━━┻━━━━━━━━┛
+23:10:46 | INFO  | utils.py    | ── WandbCheckpoint ───────────────────────────────
+23:10:46 | INFO  | utils.py    | ── TrackioCheckpoint ─────────────────────────────
+23:10:46 | INFO  | utils.py    | ── SwanLabCheckpoint ─────────────────────────────
+23:10:46 | INFO  | utils.py    | ── PyTorch Modules ───────────────────────────────
+23:10:46 | WARN  | module.py   | ! You are calling self.parameters which also gives callbacks parameters, to remove them, pass `with_callbacks=False`
+23:10:46 | INFO  | trainer_inf~| \n+------------------------------------------------------+----------------------+--------------------------+--------------------------+---------+
+| Module                                               | Trainable parameters | Non Trainable parameters | Uninitialized parameters | Buffers |
++------------------------------------------------------+----------------------+--------------------------+--------------------------+---------+
+|                                                      |             20947778 |                        0 |                        0 |    8245 |
+| callbacks_modules                                    |                    0 |                        0 |                        0 |       0 |
+| callbacks_metrics                                    |                    0 |                        0 |                        0 |       0 |
+| model                                                |             20947778 |                        0 |                        0 |    8194 |
+| model.encoder                                        |              5501376 |                        0 |                        0 |       0 |
+| model.encoder.embeddings                             |               162624 |                        0 |                        0 |       0 |
+| model.encoder.embeddings.patch_embeddings            |               113088 |                        0 |                        0 |       0 |
+| model.encoder.embeddings.patch_embeddings.projection |               113088 |                        0 |                        0 |       0 |
+| model.encoder.embeddings.dropout                     |                    0 |                        0 |                        0 |       0 |
+| model.encoder.layers                                 |              5338368 |                        0 |                        0 |       0 |
+| model.encoder.layers.0                               |               444864 |                        0 |                        0 |       0 |
+| model.encoder.layers.0.attention                     |               148224 |                        0 |                        0 |       0 |
+| model.encoder.layers.0.attention.q_proj              |                37056 |                        0 |                        0 |       0 |
+| model.encoder.layers.0.attention.k_proj              |                37056 |                        0 |                        0 |       0 |
+| model.encoder.layers.0.attention.v_proj              |                37056 |                        0 |                        0 |       0 |
+| model.encoder.layers.0.attention.o_proj              |                37056 |                        0 |                        0 |       0 |
+| model.encoder.layers.0.layernorm_before              |                  384 |                        0 |                        0 |       0 |
+| model.encoder.layers.0.layernorm_after               |                  384 |                        0 |                        0 |       0 |
+| model.encoder.layers.0.mlp                           |               295872 |                        0 |                        0 |       0 |
+| model.encoder.layers.0.mlp.activation_fn             |                    0 |                        0 |                        0 |       0 |
+| model.encoder.layers.0.mlp.fc1                       |               148224 |                        0 |                        0 |       0 |
+| model.encoder.layers.0.mlp.fc2                       |               147648 |                        0 |                        0 |       0 |
+| model.encoder.layers.0.dropout                       |                    0 |                        0 |                        0 |       0 |
+| model.encoder.layers.1                               |               444864 |                        0 |                        0 |       0 |
+| model.encoder.layers.1.attention                     |               148224 |                        0 |                        0 |       0 |
+| model.encoder.layers.1.attention.q_proj              |                37056 |                        0 |                        0 |       0 |
+| model.encoder.layers.1.attention.k_proj              |                37056 |                        0 |                        0 |       0 |
+| model.encoder.layers.1.attention.v_proj              |                37056 |                        0 |                        0 |       0 |
+| model.encoder.layers.1.attention.o_proj              |                37056 |                        0 |                        0 |       0 |
+| model.encoder.layers.1.layernorm_before              |                  384 |                        0 |                        0 |       0 |
+| model.encoder.layers.1.layernorm_after               |                  384 |                        0 |                        0 |       0 |
+| model.encoder.layers.1.mlp                           |               295872 |                        0 |                        0 |       0 |
+| model.encoder.layers.1.mlp.activation_fn             |                    0 |                        0 |                        0 |       0 |
+| model.encoder.layers.1.mlp.fc1                       |               148224 |                        0 |                        0 |       0 |
+| model.encoder.layers.1.mlp.fc2                       |               147648 |                        0 |                        0 |       0 |
+| model.encoder.layers.1.dropout                       |                    0 |                        0 |                        0 |       0 |
+| model.encoder.layers.2                               |               444864 |                        0 |                        0 |       0 |
+| model.encoder.layers.2.attention                     |               148224 |                        0 |                        0 |       0 |
+| model.encoder.layers.2.attention.q_proj              |                37056 |                        0 |                        0 |       0 |
+| model.encoder.layers.2.attention.k_proj              |                37056 |                        0 |                        0 |       0 |
+| model.encoder.layers.2.attention.v_proj              |                37056 |                        0 |                        0 |       0 |
+| model.encoder.layers.2.attention.o_proj              |                37056 |                        0 |                        0 |       0 |
+| model.encoder.layers.2.layernorm_before              |                  384 |                        0 |                        0 |       0 |
+| model.encoder.layers.2.layernorm_after               |                  384 |                        0 |                        0 |       0 |
+| model.encoder.layers.2.mlp                           |               295872 |                        0 |                        0 |       0 |
+| model.encoder.layers.2.mlp.activation_fn             |                    0 |                        0 |                        0 |       0 |
+| model.encoder.layers.2.mlp.fc1                       |               148224 |                        0 |                        0 |       0 |
+| model.encoder.layers.2.mlp.fc2                       |               147648 |                        0 |                        0 |       0 |
+| model.encoder.layers.2.dropout                       |                    0 |                        0 |                        0 |       0 |
+| model.encoder.layers.3                               |               444864 |                        0 |                        0 |       0 |
+| model.encoder.layers.3.attention                     |               148224 |                        0 |                        0 |       0 |
+| model.encoder.layers.3.attention.q_proj              |                37056 |                        0 |                        0 |       0 |
+| model.encoder.layers.3.attention.k_proj              |                37056 |                        0 |                        0 |       0 |
+| model.encoder.layers.3.attention.v_proj              |                37056 |                        0 |                        0 |       0 |
+| model.encoder.layers.3.attention.o_proj              |                37056 |                        0 |                        0 |       0 |
+| model.encoder.layers.3.layernorm_before              |                  384 |                        0 |                        0 |       0 |
+| model.encoder.layers.3.layernorm_after               |                  384 |                        0 |                        0 |       0 |
+| model.encoder.layers.3.mlp                           |               295872 |                        0 |                        0 |       0 |
+| model.encoder.layers.3.mlp.activation_fn             |                    0 |                        0 |                        0 |       0 |
+| model.encoder.layers.3.mlp.fc1                       |               148224 |                        0 |                        0 |       0 |
+| model.encoder.layers.3.mlp.fc2                       |               147648 |                        0 |                        0 |       0 |
+| model.encoder.layers.3.dropout                       |                    0 |                        0 |                        0 |       0 |
+| model.encoder.layers.4                               |               444864 |                        0 |                        0 |       0 |
+| model.encoder.layers.4.attention                     |               148224 |                        0 |                        0 |       0 |
+| model.encoder.layers.4.attention.q_proj              |                37056 |                        0 |                        0 |       0 |
+| model.encoder.layers.4.attention.k_proj              |                37056 |                        0 |                        0 |       0 |
+| model.encoder.layers.4.attention.v_proj              |                37056 |                        0 |                        0 |       0 |
+| model.encoder.layers.4.attention.o_proj              |                37056 |                        0 |                        0 |       0 |
+| model.encoder.layers.4.layernorm_before              |                  384 |                        0 |                        0 |       0 |
+| model.encoder.layers.4.layernorm_after               |                  384 |                        0 |                        0 |       0 |
+| model.encoder.layers.4.mlp                           |               295872 |                        0 |                        0 |       0 |
+| model.encoder.layers.4.mlp.activation_fn             |                    0 |                        0 |                        0 |       0 |
+| model.encoder.layers.4.mlp.fc1                       |               148224 |                        0 |                        0 |       0 |
+| model.encoder.layers.4.mlp.fc2                       |               147648 |                        0 |                        0 |       0 |
+| model.encoder.layers.4.dropout                       |                    0 |                        0 |                        0 |       0 |
+| model.encoder.layers.5                               |               444864 |                        0 |                        0 |       0 |
+| model.encoder.layers.5.attention                     |               148224 |                        0 |                        0 |       0 |
+| model.encoder.layers.5.attention.q_proj              |                37056 |                        0 |                        0 |       0 |
+| model.encoder.layers.5.attention.k_proj              |                37056 |                        0 |                        0 |       0 |
+| model.encoder.layers.5.attention.v_proj              |                37056 |                        0 |                        0 |       0 |
+| model.encoder.layers.5.attention.o_proj              |                37056 |                        0 |                        0 |       0 |
+| model.encoder.layers.5.layernorm_before              |                  384 |                        0 |                        0 |       0 |
+| model.encoder.layers.5.layernorm_after               |                  384 |                        0 |                        0 |       0 |
+| model.encoder.layers.5.mlp                           |               295872 |                        0 |                        0 |       0 |
+| model.encoder.layers.5.mlp.activation_fn             |                    0 |                        0 |                        0 |       0 |
+| model.encoder.layers.5.mlp.fc1                       |               148224 |                        0 |                        0 |       0 |
+| model.encoder.layers.5.mlp.fc2                       |               147648 |                        0 |                        0 |       0 |
+| model.encoder.layers.5.dropout                       |                    0 |                        0 |                        0 |       0 |
+| model.encoder.layers.6                               |               444864 |                        0 |                        0 |       0 |
+| model.encoder.layers.6.attention                     |               148224 |                        0 |                        0 |       0 |
+| model.encoder.layers.6.attention.q_proj              |                37056 |                        0 |                        0 |       0 |
+| model.encoder.layers.6.attention.k_proj              |                37056 |                        0 |                        0 |       0 |
+| model.encoder.layers.6.attention.v_proj              |                37056 |                        0 |                        0 |       0 |
+| model.encoder.layers.6.attention.o_proj              |                37056 |                        0 |                        0 |       0 |
+| model.encoder.layers.6.layernorm_before              |                  384 |                        0 |                        0 |       0 |
+| model.encoder.layers.6.layernorm_after               |                  384 |                        0 |                        0 |       0 |
+| model.encoder.layers.6.mlp                           |               295872 |                        0 |                        0 |       0 |
+| model.encoder.layers.6.mlp.activation_fn             |                    0 |                        0 |                        0 |       0 |
+| model.encoder.layers.6.mlp.fc1                       |               148224 |                        0 |                        0 |       0 |
+| model.encoder.layers.6.mlp.fc2                       |               147648 |                        0 |                        0 |       0 |
+| model.encoder.layers.6.dropout                       |                    0 |                        0 |                        0 |       0 |
+| model.encoder.layers.7                               |               444864 |                        0 |                        0 |       0 |
+| model.encoder.layers.7.attention                     |               148224 |                        0 |                        0 |       0 |
+| model.encoder.layers.7.attention.q_proj              |                37056 |                        0 |                        0 |       0 |
+| model.encoder.layers.7.attention.k_proj              |                37056 |                        0 |                        0 |       0 |
+| model.encoder.layers.7.attention.v_proj              |                37056 |                        0 |                        0 |       0 |
+| model.encoder.layers.7.attention.o_proj              |                37056 |                        0 |                        0 |       0 |
+| model.encoder.layers.7.layernorm_before              |                  384 |                        0 |                        0 |       0 |
+| model.encoder.layers.7.layernorm_after               |                  384 |                        0 |                        0 |       0 |
+| model.encoder.layers.7.mlp                           |               295872 |                        0 |                        0 |       0 |
+| model.encoder.layers.7.mlp.activation_fn             |                    0 |                        0 |                        0 |       0 |
+| model.encoder.layers.7.mlp.fc1                       |               148224 |                        0 |                        0 |       0 |
+| model.encoder.layers.7.mlp.fc2                       |               147648 |                        0 |                        0 |       0 |
+| model.encoder.layers.7.dropout                       |                    0 |                        0 |                        0 |       0 |
+| model.encoder.layers.8                               |               444864 |                        0 |                        0 |       0 |
+| model.encoder.layers.8.attention                     |               148224 |                        0 |                        0 |       0 |
+| model.encoder.layers.8.attention.q_proj              |                37056 |                        0 |                        0 |       0 |
+| model.encoder.layers.8.attention.k_proj              |                37056 |                        0 |                        0 |       0 |
+| model.encoder.layers.8.attention.v_proj              |                37056 |                        0 |                        0 |       0 |
+| model.encoder.layers.8.attention.o_proj              |                37056 |                        0 |                        0 |       0 |
+| model.encoder.layers.8.layernorm_before              |                  384 |                        0 |                        0 |       0 |
+| model.encoder.layers.8.layernorm_after               |                  384 |                        0 |                        0 |       0 |
+| model.encoder.layers.8.mlp                           |               295872 |                        0 |                        0 |       0 |
+| model.encoder.layers.8.mlp.activation_fn             |                    0 |                        0 |                        0 |       0 |
+| model.encoder.layers.8.mlp.fc1                       |               148224 |                        0 |                        0 |       0 |
+| model.encoder.layers.8.mlp.fc2                       |               147648 |                        0 |                        0 |       0 |
+| model.encoder.layers.8.dropout                       |                    0 |                        0 |                        0 |       0 |
+| model.encoder.layers.9                               |               444864 |                        0 |                        0 |       0 |
+| model.encoder.layers.9.attention                     |               148224 |                        0 |                        0 |       0 |
+| model.encoder.layers.9.attention.q_proj              |                37056 |                        0 |                        0 |       0 |
+| model.encoder.layers.9.attention.k_proj              |                37056 |                        0 |                        0 |       0 |
+| model.encoder.layers.9.attention.v_proj              |                37056 |                        0 |                        0 |       0 |
+| model.encoder.layers.9.attention.o_proj              |                37056 |                        0 |                        0 |       0 |
+| model.encoder.layers.9.layernorm_before              |                  384 |                        0 |                        0 |       0 |
+| model.encoder.layers.9.layernorm_after               |                  384 |                        0 |                        0 |       0 |
+| model.encoder.layers.9.mlp                           |               295872 |                        0 |                        0 |       0 |
+| model.encoder.layers.9.mlp.activation_fn             |                    0 |                        0 |                        0 |       0 |
+| model.encoder.layers.9.mlp.fc1                       |               148224 |                        0 |                        0 |       0 |
+| model.encoder.layers.9.mlp.fc2                       |               147648 |                        0 |                        0 |       0 |
+| model.encoder.layers.9.dropout                       |                    0 |                        0 |                        0 |       0 |
+| model.encoder.layers.10                              |               444864 |                        0 |                        0 |       0 |
+| model.encoder.layers.10.attention                    |               148224 |                        0 |                        0 |       0 |
+| model.encoder.layers.10.attention.q_proj             |                37056 |                        0 |                        0 |       0 |
+| model.encoder.layers.10.attention.k_proj             |                37056 |                        0 |                        0 |       0 |
+| model.encoder.layers.10.attention.v_proj             |                37056 |                        0 |                        0 |       0 |
+| model.encoder.layers.10.attention.o_proj             |                37056 |                        0 |                        0 |       0 |
+| model.encoder.layers.10.layernorm_before             |                  384 |                        0 |                        0 |       0 |
+| model.encoder.layers.10.layernorm_after              |                  384 |                        0 |                        0 |       0 |
+| model.encoder.layers.10.mlp                          |               295872 |                        0 |                        0 |       0 |
+| model.encoder.layers.10.mlp.activation_fn            |                    0 |                        0 |                        0 |       0 |
+| model.encoder.layers.10.mlp.fc1                      |               148224 |                        0 |                        0 |       0 |
+| model.encoder.layers.10.mlp.fc2                      |               147648 |                        0 |                        0 |       0 |
+| model.encoder.layers.10.dropout                      |                    0 |                        0 |                        0 |       0 |
+| model.encoder.layers.11                              |               444864 |                        0 |                        0 |       0 |
+| model.encoder.layers.11.attention                    |               148224 |                        0 |                        0 |       0 |
+| model.encoder.layers.11.attention.q_proj             |                37056 |                        0 |                        0 |       0 |
+| model.encoder.layers.11.attention.k_proj             |                37056 |                        0 |                        0 |       0 |
+| model.encoder.layers.11.attention.v_proj             |                37056 |                        0 |                        0 |       0 |
+| model.encoder.layers.11.attention.o_proj             |                37056 |                        0 |                        0 |       0 |
+| model.encoder.layers.11.layernorm_before             |                  384 |                        0 |                        0 |       0 |
+| model.encoder.layers.11.layernorm_after              |                  384 |                        0 |                        0 |       0 |
+| model.encoder.layers.11.mlp                          |               295872 |                        0 |                        0 |       0 |
+| model.encoder.layers.11.mlp.activation_fn            |                    0 |                        0 |                        0 |       0 |
+| model.encoder.layers.11.mlp.fc1                      |               148224 |                        0 |                        0 |       0 |
+| model.encoder.layers.11.mlp.fc2                      |               147648 |                        0 |                        0 |       0 |
+| model.encoder.layers.11.dropout                      |                    0 |                        0 |                        0 |       0 |
+| model.encoder.layernorm                              |                  384 |                        0 |                        0 |       0 |
+| model.predictor                                      |             10791360 |                        0 |                        0 |       0 |
+| model.predictor.dropout                              |                    0 |                        0 |                        0 |       0 |
+| model.predictor.transformer                          |             10790784 |                        0 |                        0 |       0 |
+| model.predictor.transformer.input_proj               |                    0 |                        0 |                        0 |       0 |
+| model.predictor.transformer.condition_proj           |                    0 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers                   |             10790400 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.0                 |              1798400 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.0.attn            |               787008 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.0.attn.norm       |                  384 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.0.attn.to_qkv     |               589824 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.0.attn.to_out     |               196800 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.0.attn.to_out.0   |               196800 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.0.attn.to_out.1   |                    0 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.0.mlp             |               789056 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.0.mlp.net         |               789056 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.0.mlp.net.0       |                  384 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.0.mlp.net.1       |               395264 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.0.mlp.net.2       |                    0 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.0.mlp.net.3       |                    0 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.0.mlp.net.4       |               393408 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.0.mlp.net.5       |                    0 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.0.norm1           |                    0 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.0.norm2           |                    0 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.0.modulation      |               222336 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.0.modulation.0    |                    0 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.0.modulation.1    |               222336 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.1                 |              1798400 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.1.attn            |               787008 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.1.attn.norm       |                  384 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.1.attn.to_qkv     |               589824 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.1.attn.to_out     |               196800 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.1.attn.to_out.0   |               196800 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.1.attn.to_out.1   |                    0 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.1.mlp             |               789056 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.1.mlp.net         |               789056 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.1.mlp.net.0       |                  384 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.1.mlp.net.1       |               395264 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.1.mlp.net.2       |                    0 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.1.mlp.net.3       |                    0 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.1.mlp.net.4       |               393408 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.1.mlp.net.5       |                    0 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.1.norm1           |                    0 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.1.norm2           |                    0 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.1.modulation      |               222336 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.1.modulation.0    |                    0 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.1.modulation.1    |               222336 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.2                 |              1798400 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.2.attn            |               787008 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.2.attn.norm       |                  384 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.2.attn.to_qkv     |               589824 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.2.attn.to_out     |               196800 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.2.attn.to_out.0   |               196800 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.2.attn.to_out.1   |                    0 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.2.mlp             |               789056 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.2.mlp.net         |               789056 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.2.mlp.net.0       |                  384 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.2.mlp.net.1       |               395264 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.2.mlp.net.2       |                    0 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.2.mlp.net.3       |                    0 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.2.mlp.net.4       |               393408 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.2.mlp.net.5       |                    0 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.2.norm1           |                    0 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.2.norm2           |                    0 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.2.modulation      |               222336 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.2.modulation.0    |                    0 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.2.modulation.1    |               222336 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.3                 |              1798400 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.3.attn            |               787008 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.3.attn.norm       |                  384 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.3.attn.to_qkv     |               589824 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.3.attn.to_out     |               196800 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.3.attn.to_out.0   |               196800 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.3.attn.to_out.1   |                    0 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.3.mlp             |               789056 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.3.mlp.net         |               789056 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.3.mlp.net.0       |                  384 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.3.mlp.net.1       |               395264 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.3.mlp.net.2       |                    0 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.3.mlp.net.3       |                    0 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.3.mlp.net.4       |               393408 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.3.mlp.net.5       |                    0 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.3.norm1           |                    0 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.3.norm2           |                    0 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.3.modulation      |               222336 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.3.modulation.0    |                    0 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.3.modulation.1    |               222336 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.4                 |              1798400 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.4.attn            |               787008 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.4.attn.norm       |                  384 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.4.attn.to_qkv     |               589824 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.4.attn.to_out     |               196800 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.4.attn.to_out.0   |               196800 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.4.attn.to_out.1   |                    0 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.4.mlp             |               789056 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.4.mlp.net         |               789056 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.4.mlp.net.0       |                  384 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.4.mlp.net.1       |               395264 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.4.mlp.net.2       |                    0 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.4.mlp.net.3       |                    0 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.4.mlp.net.4       |               393408 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.4.mlp.net.5       |                    0 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.4.norm1           |                    0 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.4.norm2           |                    0 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.4.modulation      |               222336 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.4.modulation.0    |                    0 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.4.modulation.1    |               222336 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.5                 |              1798400 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.5.attn            |               787008 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.5.attn.norm       |                  384 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.5.attn.to_qkv     |               589824 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.5.attn.to_out     |               196800 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.5.attn.to_out.0   |               196800 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.5.attn.to_out.1   |                    0 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.5.mlp             |               789056 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.5.mlp.net         |               789056 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.5.mlp.net.0       |                  384 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.5.mlp.net.1       |               395264 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.5.mlp.net.2       |                    0 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.5.mlp.net.3       |                    0 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.5.mlp.net.4       |               393408 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.5.mlp.net.5       |                    0 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.5.norm1           |                    0 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.5.norm2           |                    0 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.5.modulation      |               222336 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.5.modulation.0    |                    0 |                        0 |                        0 |       0 |
+| model.predictor.transformer.layers.5.modulation.1    |               222336 |                        0 |                        0 |       0 |
+| model.predictor.transformer.norm                     |                  384 |                        0 |                        0 |       0 |
+| model.predictor.transformer.output_proj              |                    0 |                        0 |                        0 |       0 |
+| model.action_encoder                                 |               156206 |                        0 |                        0 |       0 |
+| model.action_encoder.patch_embed                     |                  110 |                        0 |                        0 |       0 |
+| model.action_encoder.embed                           |               156096 |                        0 |                        0 |       0 |
+| model.action_encoder.embed.0                         |                 8448 |                        0 |                        0 |       0 |
+| model.action_encoder.embed.1                         |                    0 |                        0 |                        0 |       0 |
+| model.action_encoder.embed.2                         |               147648 |                        0 |                        0 |       0 |
+| model.projector                                      |               792768 |                        0 |                        0 |    4097 |
+| model.projector.net                                  |               792768 |                        0 |                        0 |    4097 |
+| model.projector.net.0                                |               395264 |                        0 |                        0 |       0 |
+| model.projector.net.1                                |                 4096 |                        0 |                        0 |    4097 |
+| model.projector.net.2                                |                    0 |                        0 |                        0 |       0 |
+| model.projector.net.3                                |               393408 |                        0 |                        0 |       0 |
+| model.pred_proj                                      |               792768 |                        0 |                        0 |    4097 |
+| model.pred_proj.net                                  |               792768 |                        0 |                        0 |    4097 |
+| model.pred_proj.net.0                                |               395264 |                        0 |                        0 |       0 |
+| model.pred_proj.net.1                                |                 4096 |                        0 |                        0 |    4097 |
+| model.pred_proj.net.2                                |                    0 |                        0 |                        0 |       0 |
+| model.pred_proj.net.3                                |               393408 |                        0 |                        0 |       0 |
+| model.intent_actor                                   |              2913300 |                        0 |                        0 |       0 |
+| model.intent_actor.net                               |              2913300 |                        0 |                        0 |       0 |
+| model.intent_actor.net.0                             |               787456 |                        0 |                        0 |       0 |
+| model.intent_actor.net.1                             |                 2048 |                        0 |                        0 |       0 |
+| model.intent_actor.net.2                             |                    0 |                        0 |                        0 |       0 |
+| model.intent_actor.net.3                             |                    0 |                        0 |                        0 |       0 |
+| model.intent_actor.net.4                             |              1049600 |                        0 |                        0 |       0 |
+| model.intent_actor.net.5                             |                 2048 |                        0 |                        0 |       0 |
+| model.intent_actor.net.6                             |                    0 |                        0 |                        0 |       0 |
+| model.intent_actor.net.7                             |                    0 |                        0 |                        0 |       0 |
+| model.intent_actor.net.8                             |              1049600 |                        0 |                        0 |       0 |
+| model.intent_actor.net.9                             |                 2048 |                        0 |                        0 |       0 |
+| model.intent_actor.net.10                            |                    0 |                        0 |                        0 |       0 |
+| model.intent_actor.net.11                            |                20500 |                        0 |                        0 |       0 |
+| sigreg                                               |                    0 |                        0 |                        0 |      51 |
++------------------------------------------------------+----------------------+--------------------------+--------------------------+---------+
+23:10:46 | INFO  | utils.py    | ── SLURM ─────────────────────────────────────────
+23:10:46 | INFO  | trainer_inf~|   Job ID: N/A
+23:10:46 | INFO  | trainer_inf~|   Task ID: N/A
+23:10:46 | INFO  | trainer_inf~|   Job Name: N/A
+23:10:46 | INFO  | trainer_inf~|   Nodes: N/A
+23:10:46 | INFO  | trainer_inf~|   Tasks: N/A
+23:10:46 | INFO  | trainer_inf~|   CPUs per node: N/A
+23:10:46 | INFO  | trainer_inf~|   CPUs per task: N/A
+23:10:46 | INFO  | trainer_inf~|   Memory per node: N/A
+23:10:46 | INFO  | trainer_inf~|   Memory per CPU: N/A
+23:10:46 | INFO  | trainer_inf~|   Time limit: N/A
+23:10:46 | INFO  | trainer_inf~|   Partition: N/A
+23:10:46 | INFO  | trainer_inf~|   Node List: N/A
+23:10:46 | INFO  | trainer_inf~|   Submit Directory: N/A
+23:10:46 | INFO  | utils.py    | ── HardwareMonitor ───────────────────────────────
+23:10:46 | INFO  | hardware_mo~|   interval: 10.0s
+23:10:46 | INFO  | hardware_mo~|   prefix:   'hardware/'
+23:10:46 | INFO  | hardware_mo~|   metrics:  cpu=True ram=True disk=True net=True gpu=True
+23:10:46 | INFO  | hardware_mo~|   per-rank: rank 0 only
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+23:10:46 | WARN  | hardware_mo~| HardwareMonitor: pynvml unavailable (ModuleNotFoundError("No module named 'pynvml'")); GPU metrics disabled.
+23:10:46 | INFO  | utils.py    | ── Optimizers ────────────────────────────────────
+23:10:46 | INFO  | module.py   |   Optimizer specified by Dict with keys ['model_opt']
+23:10:46 | INFO  | module.py   | 
+┏━━━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Optimizer   ┃ Pattern   ┃   Matched Modules ┃   Param Tensors ┃   Total Params ┃   RequiresGrad Tensors ┃
+┣━━━━━━━━━━━━━╋━━━━━━━━━━━╋━━━━━━━━━━━━━━━━━━━╋━━━━━━━━━━━━━━━━━╋━━━━━━━━━━━━━━━━╋━━━━━━━━━━━━━━━━━━━━━━━━┫
+┃ model_opt   ┃ model     ┃               324 ┃             311 ┃       20947778 ┃                    311 ┃
+┗━━━━━━━━━━━━━┻━━━━━━━━━━━┻━━━━━━━━━━━━━━━━━━━┻━━━━━━━━━━━━━━━━━┻━━━━━━━━━━━━━━━━┻━━━━━━━━━━━━━━━━━━━━━━━━┛
+23:10:46 | INFO  | lr_schedule~| 	User provided a dict
+Loading `train_dataloader` to estimate number of stepping batches.
+23:10:47 | OK    | env_info.py | ✓ Packages: 283 packages collected in 0.53s
+23:10:47 | OK    | env_info.py | ✓ NVIDIA Driver: 595.112.07
+23:10:47 | OK    | env_info.py | ✓ Git: HEAD @ dc19e236
+23:10:47 | WARN  | env_info.py | ! Working directory has uncommitted changes
+23:10:47 | OK    | env_info.py | ✓ Environment: 5 relevant variables captured
+23:10:47 | INFO  | env_info.py |   Serializing environment data...
+23:10:47 | INFO  | env_info.py |   File exists, using version 3: environment_v3.json
+23:10:47 | INFO  | env_info.py |   File exists, using version 3: requirements_frozen_v3.txt
+23:10:47 | INFO  | env_info.py |   Save directory: /root/.cache/stable-pretraining
+23:10:47 | INFO  | env_info.py |   Writing environment to temp file...
+23:10:47 | INFO  | env_info.py |   Moving to: environment_v3.json
+23:10:47 | OK    | env_info.py | ✓ Environment file saved (15.5 KB)
+23:10:47 | OK    | env_info.py | ✓ Requirements file saved (5.3 KB)
+23:10:53 | INFO  | __init__.py | JAX version 0.12.1 available.
+23:10:56 | INFO  | atomic_chec~| [atomic_save] installed crash-safe checkpoint plugin (write to sibling .tmp + fsync + atomic rename)
+23:11:04 | INFO  | __init__.py | JAX version 0.12.1 available.
+23:11:06 | INFO  | atomic_chec~| [atomic_save] installed crash-safe checkpoint plugin (write to sibling .tmp + fsync + atomic rename)
+23:11:14 | INFO  | __init__.py | JAX version 0.12.1 available.
+23:11:16 | INFO  | atomic_chec~| [atomic_save] installed crash-safe checkpoint plugin (write to sibling .tmp + fsync + atomic rename)
+23:11:24 | INFO  | __init__.py | JAX version 0.12.1 available.
+23:11:26 | INFO  | atomic_chec~| [atomic_save] installed crash-safe checkpoint plugin (write to sibling .tmp + fsync + atomic rename)
+23:11:26 | INFO  | module.py   |   Configured optimizer 'model_opt' (modules=324, param_tensors=311, total_params=20947778) with LinearWarmupCosineAnnealingLR scheduler.
+/usr/local/lib/python3.12/dist-packages/lightning/pytorch/utilities/model_summary/model_summary.py:242: Precision bf16-mixed is not supported by the model summary.  Estimated model size in MB will not be accurate. Using 32 bits instead.
+┏━━━┳━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━┳━━━━━━━┓
+┃   ┃ Name              ┃ Type       ┃ Params ┃ Mode  ┃ FLOPs ┃
+┡━━━╇━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━━╇━━━━━━━┩
+│ 0 │ callbacks_modules │ ModuleDict │      0 │ train │     0 │
+│ 1 │ callbacks_metrics │ ModuleDict │      0 │ train │     0 │
+│ 2 │ model             │ JEPA       │ 20.9 M │ train │     0 │
+│ 3 │ sigreg            │ SIGReg     │      0 │ train │     0 │
+└───┴───────────────────┴────────────┴────────┴───────┴───────┘
+Trainable params: 20.9 M                                                        
+Non-trainable params: 0                                                         
+Total params: 20.9 M                                                            
+Total estimated model params size (MB): 83.791                                  
+Modules in train mode: 327                                                      
+Modules in eval mode: 0                                                         
+Total FLOPs: 0                                                                  
+23:11:27 | WARN  | hf_models.py| ! No Hugging Face (PreTrainedModel) submodules found in LightningModule.
+23:11:27 | INFO  | utils.py    | ── Optimizers ────────────────────────────────────
+23:11:27 | INFO  | module.py   |   self.optimizers() gave us 1 optimizers
+23:11:27 | WARN  | module.py   | ! No clip val found for optimizer default_0
+23:11:27 | WARN  | module.py   | ! Will use the Trainer's value of 1.0
+23:11:27 | WARN  | module.py   | ! No clip algorithm found for optimizer default_0
+23:11:27 | WARN  | module.py   | ! Will use the Trainer's value of None
+23:11:27 | OK    | module.py   | ✓ Optimizer check complete:
++------------+-----------+----------------+-----------+-----------+
+| Opt. Index | Opt. name |      opt       | clip val. | clip alg. |
++------------+-----------+----------------+-----------+-----------+
+|     0      | default_0 | LightningAdamW |    1.0    |    None   |
++------------+-----------+----------------+-----------+-----------+
+23:11:30 | INFO  | utils.py    | ── LogUnusedParametersOnce ───────────────────────
+23:11:30 | INFO  | unused_para~|   registered hooks on 311 leaf parameters
+/usr/local/lib/python3.12/dist-packages/lightning/pytorch/utilities/data.py:79: Trying to infer the `batch_size` from an ambiguous collection. The batch size we found is 128. To avoid any miscalculations, use `self.log(..., batch_size=batch_size)`.
+23:11:34 | OK    | unused_para~| ✓ all tracked parameters received gradients on the first backward pass
+23:11:34 | INFO  | unused_para~|   hooks removed, callback disabled
+[Epoch 0/1] step 50/256 (0.6 it/s)
+[Epoch 0/1] step 100/256 (0.6 it/s)
+[Epoch 0/1] step 150/256 (0.7 it/s)
+[Epoch 0/1] step 200/256 (0.7 it/s)
+[Epoch 0/1] step 250/256 (0.7 it/s)
+[Epoch 0/1] done in 382.4s | fit/loss: -0.0572 | fit/pred_loss: 0.03287 | fit/sigreg_loss: 1.815 | fit/sigreg_potential: 1.029 | fit/h_collapse_loss: 0 | fit/joint_representation_loss: 0 | fit/joint_representation_health: 0 | fit/layer_flow_loss: 0 | fit/layer_flow_radial_loss: 0 | fit/layer_flow_directional_loss: 0 | fit/layer_flow_radial_active_fraction: 0 | fit/layer_flow_directional_active_fraction: 0 | fit/layer_flow_max_radial_drop: 0 | fit/layer_flow_max_directional_drop: 0 | fit/h_mean_std: 0 | fit/h_top_eigen_share: 0 | fit/action_loss: -0.1445 | fit/local_nll: -1.053 | fit/goal_nll: -0.7854 | fit/local_mae: 0.2142 | fit/goal_mae: 0.2801 | fit/local_mean_rms: 0.871 | fit/goal_mean_rms: 0.8683 | fit/local_log_std: -1.571 | fit/goal_log_std: -1.318
+23:17:49 | INFO  | checkpoint_~|   Checking for non PyTorch modules to save
+23:17:49 | INFO  | atomic_chec~| [atomic_save] → /workspace/stage2b/runs/intact_baseline/run/epochs/epoch_1/training_state.ckpt.tmp
+23:17:50 | INFO  | atomic_chec~| [atomic_save] ✓ training_state.ckpt.tmp saved (240.2 MiB, serialise=0.51s write=0.11s rename=0.1ms)
+{"event": "single_epoch_complete", "epoch": 1, "task": "pusht", "endpoint": "sig", "sadl": false}
+`Trainer.fit` stopped: `max_epochs=1` reached.
+Epoch 0/0  ━━━━━━━━━━━━━━━━ 256/256 0:06:22 • 0:00:00 0.68it/s v_num: 3.000     
+                                                               fit/loss: -0.057 
+                                                               fit/pred_loss:   
+                                                               0.033            
+                                                               fit/sigreg_loss: 
+                                                               1.815            
+                                                               fit/sigreg_poten…
+                                                               1.029            
+                                                               fit/h_collapse_l…
+                                                               0.000            
+                                                               fit/joint_repres…
+                                                               0.000            
+                                                               fit/joint_repres…
+                                                               0.000            
+                                                               fit/layer_flow_l…
+                                                               0.000            
+                                                               fit/layer_flow_r…
+                                                               0.000            
+                                                               fit/layer_flow_d…
+                                                               0.000            
+                                                               fit/layer_flow_r…
+                                                               0.000            
+                                                               fit/layer_flow_d…
+                                                               0.000            
+                                                               fit/layer_flow_m…
+                                                               0.000            
+                                                               fit/layer_flow_m…
+                                                               0.000            
+                                                               fit/h_mean_std:  
+                                                               0.000            
+                                                               fit/h_top_eigen_…
+                                                               0.000            
+                                                               fit/action_loss: 
+                                                               -0.145           
+                                                               fit/local_nll:   
+                                                               -1.053           
+                                                               fit/goal_nll:    
+                                                               -0.785           
+                                                               fit/local_mae:   
+                                                               0.214            
+                                                               fit/goal_mae:    
+                                                               0.280            
+                                                               fit/local_mean_r…
+                                                               0.871            
+                                                               fit/goal_mean_rm…
+                                                               0.868            
+                                                               fit/local_log_st…
+                                                               -1.571           
+                                                               fit/goal_log_std:
+                                                               -1.318           

@@ -1,0 +1,79 @@
+{
+  "stage": "stage-2b-intact-lewm",
+  "status": "pilot complete; negative SADL add-on result; n=1 historical checkpoint per model",
+  "official_sadl_commit": "dc19e23622091251d84ce31cf69b6f8c9e5c493c",
+  "protocol": {
+    "path": "PROTOCOL.md",
+    "sha256": "13492abb850a57aed11b3ff594fdd2d505a9e580a3fb326ff39b706a325cb03a"
+  },
+  "results": {
+    "path": "RESULTS.md",
+    "sha256": "e07660da165550c74201213de2b8327272e77e3c30c3762906303dd00a8a5eb3"
+  },
+  "summary": {
+    "path": "stage2b_summary.json",
+    "sha256": "1f80f521200a9b75d47dee61578ec21b1a26daf9e17fce258f7acedc61257f88"
+  },
+  "artifact_archive": {
+    "path": "stage2b_artifacts.tar.gz",
+    "sha256": "3adae1d60e438e20f319d386d891af47a4ba70f58e54ac816dd84869440b30e9"
+  },
+  "patch": {
+    "path": "patches/stage2b_local.patch",
+    "sha256": "27961811fa53eaaf486082d439f6fe0a895488895278cb6620ffd015717c2c62"
+  },
+  "prepare_script": {
+    "path": "prepare_historical.py",
+    "sha256": "5e7d89dbb588d02a3cb10e43e3042c077f75bbd9e5e05d19b4219c3594896ae4"
+  },
+  "configs": [
+    {
+      "path": "config/stage2b_intact.yaml",
+      "sha256": "355cc2a16dd479b598563627e326dd74b0ba6a20fb4139974e6993a1867fcdd9"
+    },
+    {
+      "path": "config/stage2b_lewm.yaml",
+      "sha256": "d834b317bf4094ffe5e77f5114d980ef77d6a888ad09c7f959fa9feab893f4e0"
+    }
+  ],
+  "historical_checkpoints": {
+    "lewm": {
+      "repo": "quentinll/lewm-pusht",
+      "path": "hf_pretrained/lewm-pusht-weights.pt",
+      "sha256": "48938400ae3464c9680731287f583a9cb516f55a8ec64ea13a91be47fb15b607"
+    },
+    "intact": {
+      "repo": "INTACT-JEPA/INTACT",
+      "archive": "hf_pretrained/intact-goal-e1-single-seed42.tar.gz",
+      "sha256": "b5535232e79e7672832dc824c4b19111c18f4fd43f692f3db49aff0fb562343c"
+    }
+  },
+  "trained_weights": {
+    "intact_baseline": "83557c928e42211a1730b8daee65e54ec23e93443aa36e5564f0f61b2c8b9492",
+    "intact_sadl": "75f2a6b397e04931fce11a0f15e3a951a9711a6da6fd3d1bbf40971028d61573",
+    "lewm_baseline": "07b0e0d1ff0026e6573e419175fc094d32bf24076f1dba4293bb5ad55e7f4337",
+    "lewm_sadl": "99c9edd5d7ac3bfa6314bc48329ab855e9d0acfd832bd92fb8c41ea187fdeeae"
+  },
+  "runpod": {
+    "pod_id": "5ypezlyfkvvr5t",
+    "gpu": "NVIDIA A40 48GB",
+    "datacenter": "CA-MTL-1",
+    "disk_gb": 100,
+    "cost_per_hr_usd": 0.59,
+    "status": "deleted"
+  },
+  "primary_result": {
+    "intact": {
+      "old": 90.0,
+      "baseline": 83.33333333333333,
+      "sadl": 80.0
+    },
+    "lewm": {
+      "old": 83.33333333333333,
+      "baseline": 86.66666666666667,
+      "sadl": 73.33333333333333
+    },
+    "evaluation": "PushT, seeds 0/1/42, 10 episodes each"
+  },
+  "notes": "Trained arm weights were not copied off the ephemeral pod; configs/logs/eval sidecars and weight hashes are archived."
+}

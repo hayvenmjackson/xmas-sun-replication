@@ -1,0 +1,136 @@
+wandb:
+  enabled: false
+  config:
+    entity: lewm
+    project: lewm
+    name: ${output_model_name}
+    id: ${subdir}
+    resume: allow
+    log_model: false
+data:
+  dataset:
+    num_steps: ${num_frames}
+    frameskip: 5
+    name: pusht_expert_train.h5
+    keys_to_load:
+    - pixels
+    - action
+    - proprio
+    - state
+    keys_to_cache:
+    - action
+    - proprio
+    - state
+model:
+  _target_: jepa.JEPA
+  intent_mode: goal_displacement
+  predict_residual: false
+  actor_warmstart: true
+  encoder_sdpa_layers: all_math
+  predictor_sdpa_backend: math
+  encoder:
+    _target_: stable_pretraining.backbone.utils.vit_hf
+    size: tiny
+    patch_size: 14
+    image_size: ${img_size}
+    pretrained: false
+    use_mask_token: false
+  predictor:
+    _target_: module.ARPredictor
+    num_frames: ${history_size}
+    input_dim: ${embed_dim}
+    hidden_dim: ${embed_dim}
+    output_dim: ${embed_dim}
+    depth: 6
+    heads: 16
+    mlp_dim: 2048
+    dim_head: 64
+    dropout: 0.1
+    emb_dropout: 0.0
+  action_encoder:
+    _target_: module.Embedder
+    input_dim: 10
+    emb_dim: ${embed_dim}
+  intent_actor:
+    _target_: module.IntentActionActor
+    feature_layout: four_slot
+    embed_dim: ${embed_dim}
+    action_emb_dim: ${embed_dim}
+    action_dim: 10
+    hidden_dim: 1024
+    depth: 3
+    dropout: 0.0
+    min_log_std: -5.0
+    max_log_std: 2.0
+  projector:
+    _target_: module.MLP
+    input_dim: ${embed_dim}
+    output_dim: ${embed_dim}
+    hidden_dim: 2048
+    norm_fn:
+      _target_: torch.nn.BatchNorm1d
+      _partial_: true
+  pred_proj:
+    _target_: module.MLP
+    input_dim: ${embed_dim}
+    output_dim: ${embed_dim}
+    hidden_dim: 2048
+    norm_fn:
+      _target_: torch.nn.BatchNorm1d
+      _partial_: true
+output_model_name: stage2b_intact_e1_s42_sadl
+variant: displacement
+seed: 42
+img_size: 224
+embed_dim: 192
+history_size: 3
+num_frames: 8
+train_split: 0.9
+init_weights_path: /workspace/stage2b/work/old_intact_e1_pusht.pt
+loss:
+  forward_weight: 1.0
+  sigreg:
+    weight: 0.0
+    kwargs:
+      knots: 17
+      num_proj: 1024
+  intent:
+    local_weight: 0.1
+    goal_weight: 0.05
+    local_start: 0
+    goal_start: 0
+optimizer:
+  type: AdamW
+  lr: 0.0005
+  weight_decay: 0.001
+baseline:
+  enabled: true
+  task: pusht
+  endpoint: sig
+  endpoint_weight: 0.03
+  sadl: true
+  bridge_weight: 0.01
+  num_proj: 1024
+  output_cache: /workspace/stage2b/runs
+  run_dir: /workspace/stage2b/runs/intact_sadl/run
+  resume_checkpoint: null
+  encoder_sdpa: all_math
+  gradient_checkpointing: false
+  prefetch_factor: 4
+  smoke: false
+trainer:
+  max_epochs: 1
+  devices: 1
+  accelerator: gpu
+  precision: bf16-mixed
+  gradient_clip_val: 1.0
+  limit_val_batches: 0
+  limit_train_batches: 256
+  accumulate_grad_batches: 2
+loader:
+  batch_size: 128
+  num_workers: 4
+  persistent_workers: true
+  prefetch_factor: 4
+  pin_memory: true
+  multiprocessing_context: spawn

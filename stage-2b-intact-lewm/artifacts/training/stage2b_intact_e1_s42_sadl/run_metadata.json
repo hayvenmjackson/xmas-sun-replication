@@ -1,0 +1,20 @@
+{
+  "dataset": "pusht_expert_train.h5",
+  "feature_layout": "four_slot",
+  "goal_start": 0,
+  "initial_previous_action": "raw_zero_then_zscore",
+  "intent_mode": "goal_displacement",
+  "local_start": 0,
+  "loss_weights": {
+    "forward": 1.0,
+    "goal": 0.05,
+    "local": 0.1,
+    "sigreg": 0.0
+  },
+  "method": "INTACT",
+  "objective": "displacement_objective",
+  "previous_action_contract": "boundary_aware_raw_zero_left_pad_v1",
+  "sdpa": "all_math",
+  "seed": 42,
+  "variant": "displacement"
+}

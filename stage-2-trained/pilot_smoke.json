@@ -1,0 +1,205 @@
+{
+  "experiment": "Stage 2 pilot: SADL continuation from TI-JEPA CartPole checkpoint",
+  "pilot": true,
+  "n_pairs": 1,
+  "protocol": "PROTOCOL.md",
+  "checkpoint": "C:\\Users\\hayve\\OneDrive\\Documents\\deepseek-harness\\default-workspace\\Xmas 2026 SADL Replication Experiment\\stage-2-trained\\checkpoint\\ti-jepa-vit-tiny-cartpole.pt",
+  "checkpoint_sha256": "62717a29698f588d7d10013f95b96a3f80ec5df68043d64d2a793eaeed377392",
+  "checkpoint_args": {
+    "env": "cartpole",
+    "model": "tijepa",
+    "steps": 5000,
+    "k": 3,
+    "batch_size": 128,
+    "lr": 5e-05,
+    "weight_decay": 0.001,
+    "grad_clip": 1.0,
+    "q_dim": 96,
+    "v_dim": 96,
+    "feat_dim": 192,
+    "backbone": "vit",
+    "predictor": "adaln",
+    "image_size": 224,
+    "lambda_reg": 5.0,
+    "lambda_v": 1.0,
+    "seed": 0
+  },
+  "official_sadl_commit": "dc19e23622091251d84ce31cf69b6f8c9e5c493c",
+  "official_sadl_files": {
+    "module.py_sha256": "827c254ddd9e22e3ff2e72807567c500296af1c53065bf273f2d266dd77cbfa8",
+    "regularizers.py_sha256": "6d6879f3043ed4f746831e75be38d9c8c7ae130c2960bcd92e6b11a31c254ac8"
+  },
+  "sadl_settings": {
+    "output_weight": 5.0,
+    "bridge_weight": 0.01,
+    "ridge": 0.001,
+    "snr": 9.0,
+    "mode": "reference_excitation_free_energy",
+    "demand_alpha": 0.5,
+    "sadl_bridge_weight": 0.01
+  },
+  "native_sigreg_directions": 64,
+  "data": {
+    "fit_seed": 910731,
+    "fit_episodes": 4,
+    "test_seed": 812017,
+    "test_episodes": 4,
+    "continuation_seed": 501003,
+    "continuation_episodes": 8,
+    "k": 3,
+    "image_size": 224,
+    "episode_steps": 40
+  },
+  "training": {
+    "updates": 1,
+    "batch_size": 8,
+    "optimizer": "AdamW",
+    "lr": 5e-05,
+    "weight_decay": 0.001,
+    "grad_clip": 1.0,
+    "lambda_reg": 5.0,
+    "lambda_v": 1.0
+  },
+  "before": {
+    "velocity_probe_v_t": {
+      "mse": 0.0808115365399208,
+      "mean_r": 0.8831977513985615
+    },
+    "velocity_probe_q_t": {
+      "mse": 0.6890174627550487,
+      "mean_r": -0.005713690443529237
+    },
+    "velocity_probe_h_t": {
+      "mse": 0.730583772911278,
+      "mean_r": 0.0366207867902666
+    },
+    "latent_mse_fit": 0.6125520944595337,
+    "latent_mse_test": 0.6419103026390076,
+    "rank": {
+      "h_t": 4.919113725090962,
+      "q_t": 7.30142073887152,
+      "v_t": 1.4132517964397755
+    },
+    "energy": {
+      "h_t": 0.00022233240206846275,
+      "q_t": 0.7788962879980706,
+      "v_t": 0.9814505799862356
+    }
+  },
+  "rows": [
+    {
+      "arm": "baseline",
+      "after": {
+        "velocity_probe_v_t": {
+          "mse": 0.09121707950497558,
+          "mean_r": 0.8655673448756697
+        },
+        "velocity_probe_q_t": {
+          "mse": 0.6775637710554689,
+          "mean_r": -0.02492664806831875
+        },
+        "velocity_probe_h_t": {
+          "mse": 0.7309343625889567,
+          "mean_r": 0.037301572524931874
+        },
+        "latent_mse_fit": 0.8678129076957702,
+        "latent_mse_test": 0.8271952509880066,
+        "rank": {
+          "h_t": 4.93205529661703,
+          "q_t": 5.460851382874113,
+          "v_t": 1.429231352864638
+        },
+        "energy": {
+          "h_t": 0.00023029611701646838,
+          "q_t": 0.594579849096814,
+          "v_t": 0.9783503690530193
+        }
+      },
+      "steps": [
+        {
+          "step": 0,
+          "loss": 0.35923290252685547,
+          "l_q": 0.11246028542518616,
+          "l_v": 0.01734371855854988,
+          "l_var": 0.0,
+          "bridge_active": 0.0,
+          "bridge_loss": 0.0,
+          "capacity_gap": 0.0,
+          "canonical_capacity": 0.0,
+          "input_capacity": 0.0,
+          "mincut_capacity": 0.0,
+          "grad_norm_preclip": 5.498049259185791
+        }
+      ],
+      "updates": 1,
+      "train_seconds": 4.8855122000022675,
+      "checkpoint": null,
+      "bridge_active_steps": 0,
+      "mean_bridge_loss": 0.0,
+      "mean_capacity_gap": 0.0,
+      "mean_grad_norm_preclip": 5.498049259185791
+    },
+    {
+      "arm": "sadl",
+      "after": {
+        "velocity_probe_v_t": {
+          "mse": 0.08879359201117797,
+          "mean_r": 0.8691175704216834
+        },
+        "velocity_probe_q_t": {
+          "mse": 0.6928400037374143,
+          "mean_r": -0.02198538931999733
+        },
+        "velocity_probe_h_t": {
+          "mse": 0.7295998566133769,
+          "mean_r": 0.03508851477815406
+        },
+        "latent_mse_fit": 0.637197208404541,
+        "latent_mse_test": 0.6369519710540772,
+        "rank": {
+          "h_t": 4.818408408387947,
+          "q_t": 6.8228217085592915,
+          "v_t": 1.3890566612306479
+        },
+        "energy": {
+          "h_t": 0.00030818037165482304,
+          "q_t": 0.7663327502064097,
+          "v_t": 0.9811073005561045
+        }
+      },
+      "steps": [
+        {
+          "step": 0,
+          "loss": 0.7629098892211914,
+          "l_q": 0.11246028542518616,
+          "l_v": 0.01734371855854988,
+          "l_var": 0.0,
+          "bridge_active": 1.0,
+          "bridge_loss": 40.367698669433594,
+          "capacity_gap": 6.35355806350708,
+          "canonical_capacity": 0.2914629280567169,
+          "input_capacity": 0.0007412550621666014,
+          "mincut_capacity": 0.0007412550621666014,
+          "grad_norm_preclip": 5.941886901855469
+        }
+      ],
+      "updates": 1,
+      "train_seconds": 4.200654100000975,
+      "checkpoint": null,
+      "bridge_active_steps": 1,
+      "mean_bridge_loss": 40.367698669433594,
+      "mean_capacity_gap": 6.35355806350708,
+      "mean_grad_norm_preclip": 5.941886901855469
+    }
+  ],
+  "primary": {
+    "metric": "velocity_probe_v_t_mse",
+    "baseline_after": 0.09121707950497558,
+    "sadl_after": 0.08879359201117797,
+    "gain_baseline_minus_sadl": 0.002423487493797616,
+    "relative_gain": 0.026568352187436816
+  },
+  "python": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+  "torch": "2.14.1+cpu",
+  "platform": "Windows-11-10.0.26300-SP0"
+}

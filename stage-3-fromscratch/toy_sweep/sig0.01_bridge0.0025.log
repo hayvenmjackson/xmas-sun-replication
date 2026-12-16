@@ -1,0 +1,29 @@
+seed=   0 arm=baseline probe=0.232590998 rank=5.134 energy=0.029
+seed=   0 arm=sadl     probe=0.229315200 rank=4.469 energy=0.262
+seed=  42 arm=baseline probe=0.232974899 rank=7.262 energy=0.006
+seed=  42 arm=sadl     probe=0.218474654 rank=6.458 energy=0.083
+seed=3072 arm=baseline probe=0.220742509 rank=6.141 energy=0.038
+seed=3072 arm=sadl     probe=0.215882506 rank=5.671 energy=0.614
+seed= 101 arm=baseline probe=0.238819509 rank=7.706 energy=0.013
+seed= 101 arm=sadl     probe=0.234620295 rank=5.982 energy=0.210
+seed= 223 arm=baseline probe=0.253731301 rank=6.759 energy=0.010
+seed= 223 arm=sadl     probe=0.238502283 rank=5.494 energy=0.154
+seed= 509 arm=baseline probe=0.262463070 rank=4.453 energy=0.014
+seed= 509 arm=sadl     probe=0.254562126 rank=4.149 energy=0.178
+seed= 719 arm=baseline probe=0.247824806 rank=6.174 energy=0.024
+seed= 719 arm=sadl     probe=0.241071500 rank=5.703 energy=0.214
+seed=1009 arm=baseline probe=0.228546781 rank=7.114 energy=0.012
+seed=1009 arm=sadl     probe=0.225036339 rank=6.118 energy=0.285
+seed=2027 arm=baseline probe=0.266947649 rank=14.311 energy=0.003
+seed=2027 arm=sadl     probe=0.242958576 rank=9.121 energy=0.072
+seed=4093 arm=baseline probe=0.232397127 rank=3.395 energy=0.019
+seed=4093 arm=sadl     probe=0.223931606 rank=3.417 energy=0.516
+{
+  "output_weight": 0.01,
+  "bridge_weight": 0.0025,
+  "mean_baseline_probe_mse": 0.2417038648007881,
+  "mean_sadl_probe_mse": 0.2324355083061594,
+  "relative_reduction": 0.038345917647066456,
+  "n_seeds_improved": 10,
+  "paired_signflip_p": 0.001953125
+}

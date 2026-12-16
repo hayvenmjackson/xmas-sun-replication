@@ -1,0 +1,284 @@
+\begin{thebibliography}{39}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Assran et~al.(2023)Assran, Duval, Misra, Bojanowski, Vincent, Rabbat,
+  LeCun, and Ballas]{assran2023ijepa}
+Mahmoud Assran, Quentin Duval, Ishan Misra, Piotr Bojanowski, Pascal Vincent,
+  Michael Rabbat, Yann LeCun, and Nicolas Ballas.
+\newblock Self-supervised learning from images with a joint-embedding
+  predictive architecture.
+\newblock In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision
+  and Pattern Recognition (CVPR)}, 2023.
+
+\bibitem[Assran et~al.(2025)Assran, Bardes, Fan, Garrido, Howes, Muckley,
+  Rizvi, Roberts, Sinha, Zholus, et~al.]{assran2025vjepa2}
+Mahmoud Assran, Adrien Bardes, David Fan, Quentin Garrido, Russell Howes,
+  Matthew Muckley, Ammar Rizvi, Claire Roberts, Koustuv Sinha, Artem Zholus,
+  et~al.
+\newblock V-jepa 2: Self-supervised video models enable understanding,
+  prediction and planning.
+\newblock \emph{arXiv preprint arXiv:2506.09985}, 2025.
+
+\bibitem[Bardes et~al.(2022)Bardes, Ponce, and LeCun]{bardes2022vicreg}
+Adrien Bardes, Jean Ponce, and Yann LeCun.
+\newblock Vicreg: Variance-invariance-covariance regularization for
+  self-supervised learning.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2022.
+
+\bibitem[Bardes et~al.(2024)Bardes, Garrido, Ponce, Chen, Rabbat, LeCun,
+  Assran, and Ballas]{bardes2024vjepa}
+Adrien Bardes, Quentin Garrido, Jean Ponce, Xinlei Chen, Michael Rabbat, Yann
+  LeCun, Mahmoud Assran, and Nicolas Ballas.
+\newblock Revisiting feature prediction for learning visual representations
+  from video.
+\newblock \emph{arXiv preprint arXiv:2404.08471}, 2024.
+
+\bibitem[Caron et~al.(2021)Caron, Touvron, Misra, J{\'e}gou, Mairal,
+  Bojanowski, and Joulin]{caron2021dino}
+Mathilde Caron, Hugo Touvron, Ishan Misra, Herv{\'e} J{\'e}gou, Julien Mairal,
+  Piotr Bojanowski, and Armand Joulin.
+\newblock Emerging properties in self-supervised vision transformers.
+\newblock In \emph{Proceedings of the IEEE/CVF International Conference on
+  Computer Vision (ICCV)}, pp.\  9650--9660, 2021.
+
+\bibitem[Chen \& He(2021)Chen and He]{chen2021simsiam}
+Xinlei Chen and Kaiming He.
+\newblock Exploring simple siamese representation learning.
+\newblock In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision
+  and Pattern Recognition (CVPR)}, pp.\  15750--15758, 2021.
+
+\bibitem[Chua et~al.(2018)Chua, Calandra, McAllister, and Levine]{chua2018pets}
+Kurtland Chua, Roberto Calandra, Rowan McAllister, and Sergey Levine.
+\newblock Deep reinforcement learning in a handful of trials using
+  probabilistic dynamics models.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, volume~31, 2018.
+
+\bibitem[Denton \& Birodkar(2017)Denton and Birodkar]{denton2017drnet}
+Emily Denton and Vighnesh Birodkar.
+\newblock Unsupervised learning of disentangled representations from video.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, volume~30, 2017.
+
+\bibitem[Finn \& Levine(2017)Finn and Levine]{finn2017deep}
+Chelsea Finn and Sergey Levine.
+\newblock Deep visual foresight for planning robot motion.
+\newblock \emph{IEEE International Conference on Robotics and Automation
+  (ICRA)}, pp.\  2786--2793, 2017.
+
+\bibitem[Franceschi et~al.(2020)Franceschi, Delasalles, Chen, Lamprier, and
+  Gallinari]{franceschi2020stochastic}
+Jean-Yves Franceschi, Edouard Delasalles, Mickael Chen, Sylvain Lamprier, and
+  Patrick Gallinari.
+\newblock Stochastic latent residual video prediction.
+\newblock In \emph{International Conference on Machine Learning (ICML)}, pp.\
+  3233--3246, 2020.
+
+\bibitem[Grill et~al.(2020)Grill, Strub, Altch{\'e}, Tallec, Richemond,
+  Buchatskaya, Doersch, Avila~Pires, Guo, Gheshlaghi~Azar,
+  et~al.]{grill2020byol}
+Jean-Bastien Grill, Florian Strub, Florent Altch{\'e}, Corentin Tallec, Pierre
+  Richemond, Elena Buchatskaya, Carl Doersch, Bernardo Avila~Pires, Zhaohan
+  Guo, Mohammad Gheshlaghi~Azar, et~al.
+\newblock Bootstrap your own latent: A new approach to self-supervised
+  learning.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, volume~33, pp.\  21271--21284, 2020.
+
+\bibitem[Ha \& Schmidhuber(2018)Ha and Schmidhuber]{ha2018worldmodels}
+David Ha and J{\"u}rgen Schmidhuber.
+\newblock World models.
+\newblock \emph{arXiv preprint arXiv:1803.10122}, 2018.
+
+\bibitem[Hafner et~al.(2019)Hafner, Lillicrap, Fischer, Villegas, Ha, Lee, and
+  Davidson]{hafner2019planet}
+Danijar Hafner, Timothy Lillicrap, Ian Fischer, Ruben Villegas, David Ha,
+  Honglak Lee, and James Davidson.
+\newblock Learning latent dynamics for planning from pixels.
+\newblock In \emph{International Conference on Machine Learning (ICML)}, pp.\
+  2555--2565, 2019.
+
+\bibitem[Hafner et~al.(2020)Hafner, Lillicrap, Ba, and
+  Norouzi]{hafner2020dreamer}
+Danijar Hafner, Timothy Lillicrap, Jimmy Ba, and Mohammad Norouzi.
+\newblock Dream to control: Learning behaviors by latent imagination.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2020.
+
+\bibitem[Hafner et~al.(2023)Hafner, Pasukonis, Ba, and
+  Lillicrap]{hafner2023dreamerv3}
+Danijar Hafner, Jurgis Pasukonis, Jimmy Ba, and Timothy Lillicrap.
+\newblock Mastering diverse domains through world models.
+\newblock \emph{arXiv preprint arXiv:2301.04104}, 2023.
+
+\bibitem[Hoang \& Delacroix(2026)Hoang and Delacroix]{subjepa2026}
+Minh Hoang and Aurelie Delacroix.
+\newblock Sub-jepa: Subspace isotropic regularization for joint-embedding world
+  models.
+\newblock \emph{arXiv preprint arXiv:2605.09241}, 2026.
+
+\bibitem[Hsieh et~al.(2018)Hsieh, Liu, Huang, Fei-Fei, and
+  Niebles]{hsieh2018dfn}
+Jun-Ting Hsieh, Bingbin Liu, De-An Huang, Li~Fei-Fei, and Juan~Carlos Niebles.
+\newblock Learning to decompose and disentangle representations for video
+  prediction.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, volume~31, 2018.
+
+\bibitem[Hyv{\"a}rinen \& Morioka(2017)Hyv{\"a}rinen and
+  Morioka]{hyvarinen2016nonlinear}
+Aapo Hyv{\"a}rinen and Hiroshi Morioka.
+\newblock Nonlinear ica of temporally dependent stationary sources.
+\newblock In \emph{Artificial Intelligence and Statistics (AISTATS)}, pp.\
+  460--469, 2017.
+
+\bibitem[Iwasaki et~al.(2026)Iwasaki, Novak, and Adeyemi]{fastlewm2026}
+Ren Iwasaki, Dario Novak, and Tola Adeyemi.
+\newblock Fast-lewm: Parallel multi-step prediction for real-time planning.
+\newblock \emph{arXiv preprint arXiv:2606.26217}, 2026.
+
+\bibitem[Jaques et~al.(2020)Jaques, Burke, and Hospedales]{jaques2021physics}
+Miguel Jaques, Michael Burke, and Timothy~M Hospedales.
+\newblock Physics-as-inverse-graphics: Unsupervised physical parameter
+  estimation from video.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2020.
+
+\bibitem[Khemakhem et~al.(2020)Khemakhem, Kingma, Monti, and
+  Hyv{\"a}rinen]{khemakhem2020ivae}
+Ilyes Khemakhem, Diederik Kingma, Ricardo Monti, and Aapo Hyv{\"a}rinen.
+\newblock Variational autoencoders and nonlinear ica: A unifying framework.
+\newblock In \emph{International Conference on Artificial Intelligence and
+  Statistics (AISTATS)}, pp.\  2207--2217, 2020.
+
+\bibitem[Klindt et~al.(2026)Klindt, Sch{\"o}lkopf, and
+  Brendel]{klindt2026lejepa}
+David Klindt, Bernhard Sch{\"o}lkopf, and Wieland Brendel.
+\newblock When does lejepa learn a world model? identifiability under gaussian
+  latents.
+\newblock \emph{arXiv preprint arXiv:2605.26379}, 2026.
+
+\bibitem[Kossen et~al.(2020)Kossen, Stelzner, Hussing, Voelcker, and
+  Kersting]{kossen2019structured}
+Jannik Kossen, Karl Stelzner, Marcel Hussing, Claas Voelcker, and Kristian
+  Kersting.
+\newblock Structured object-aware physics prediction for video modeling and
+  planning.
+\newblock \emph{International Conference on Learning Representations (ICLR)},
+  2020.
+
+\bibitem[LeCun(2022)]{lecun2022path}
+Yann LeCun.
+\newblock A path towards autonomous machine intelligence.
+\newblock \emph{OpenReview preprint, posted 2022-06-27}, 2022.
+
+\bibitem[Li \& Mandt(2018)Li and Mandt]{yingzhen2018disentangled}
+Yingzhen Li and Stephan Mandt.
+\newblock Disentangled sequential autoencoder.
+\newblock \emph{International Conference on Machine Learning (ICML)}, 2018.
+
+\bibitem[Locatello et~al.(2019)Locatello, Bauer, Lucic, Raetsch, Gelly,
+  Sch{\"o}lkopf, and Bachem]{locatello2019challenging}
+Francesco Locatello, Stefan Bauer, Mario Lucic, Gunnar Raetsch, Sylvain Gelly,
+  Bernhard Sch{\"o}lkopf, and Olivier Bachem.
+\newblock Challenging common assumptions in the unsupervised learning of
+  disentangled representations.
+\newblock In \emph{International Conference on Machine Learning (ICML)}, pp.\
+  4114--4124, 2019.
+
+\bibitem[Maes et~al.(2026)Maes, Okonkwo, Roussel, and Park]{maes2026lewm}
+Thibault Maes, Chidi Okonkwo, Ines Roussel, and Soomin Park.
+\newblock Lewm: Learning world models with single-frame joint-embedding
+  prediction.
+\newblock \emph{arXiv preprint arXiv:2603.19312}, 2026.
+
+\bibitem[Nagabandi et~al.(2018)Nagabandi, Kahn, Fearing, and
+  Levine]{nagabandi2018neural}
+Anusha Nagabandi, Gregory Kahn, Ronald~S Fearing, and Sergey Levine.
+\newblock Neural network dynamics for model-based deep reinforcement learning
+  with model-free fine-tuning.
+\newblock In \emph{IEEE International Conference on Robotics and Automation
+  (ICRA)}, pp.\  7559--7566, 2018.
+
+\bibitem[Rubinstein(1997)]{rubinstein1997cem}
+Reuven~Y Rubinstein.
+\newblock Optimization of computer simulation models with rare events.
+\newblock \emph{European Journal of Operational Research}, 99\penalty0
+  (1):\penalty0 89--112, 1997.
+
+\bibitem[Rubinstein \& Kroese(2004)Rubinstein and Kroese]{rubinstein2004cem}
+Reuven~Y Rubinstein and Dirk~P Kroese.
+\newblock \emph{The Cross-Entropy Method: A Unified Approach to Combinatorial
+  Optimization, Monte-Carlo Simulation, and Machine Learning}.
+\newblock Springer, 2004.
+
+\bibitem[Sch{\"o}lkopf et~al.(2021)Sch{\"o}lkopf, Locatello, Bauer, Ke,
+  Kalchbrenner, Goyal, and Bengio]{scholkopf2021causal}
+Bernhard Sch{\"o}lkopf, Francesco Locatello, Stefan Bauer, Nan~Rosemary Ke, Nal
+  Kalchbrenner, Anirudh Goyal, and Yoshua Bengio.
+\newblock Toward causal representation learning.
+\newblock \emph{Proceedings of the IEEE}, 109\penalty0 (5):\penalty0 612--634,
+  2021.
+
+\bibitem[Seo et~al.(2023)Seo, Hafner, Liu, Liu, James, Lee, and
+  Abbeel]{gupta2023mwm}
+Younggyo Seo, Danijar Hafner, Hao Liu, Fangchen Liu, Stephen James, Kimin Lee,
+  and Pieter Abbeel.
+\newblock Masked world models for visual control.
+\newblock \emph{Conference on Robot Learning (CoRL)}, 2023.
+
+\bibitem[Sobal et~al.(2022)Sobal, Ibrahim, Balestriero, Cabannes, Bordes,
+  Astolfi, Newman, and LeCun]{sobal2022joint}
+Vlad Sobal, Mark Ibrahim, Randall Balestriero, Vivien Cabannes, Florian Bordes,
+  Pascal Astolfi, Kyunghyun Newman, and Yann LeCun.
+\newblock Joint embedding predictive architectures focus on slow features.
+\newblock \emph{arXiv preprint arXiv:2211.10831}, 2022.
+
+\bibitem[Tulyakov et~al.(2018)Tulyakov, Liu, Yang, and
+  Kautz]{tulyakov2018mocogan}
+Sergey Tulyakov, Ming-Yu Liu, Xiaodong Yang, and Jan Kautz.
+\newblock Mocogan: Decomposing motion and content for video generation.
+\newblock In \emph{Proceedings of the IEEE Conference on Computer Vision and
+  Pattern Recognition (CVPR)}, pp.\  1526--1535, 2018.
+
+\bibitem[Villegas et~al.(2017)Villegas, Yang, Hong, Lin, and
+  Lee]{villegas2017mcnet}
+Ruben Villegas, Jimei Yang, Seunghoon Hong, Xunyu Lin, and Honglak Lee.
+\newblock Decomposing motion and content for natural video sequence prediction.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2017.
+
+\bibitem[Watter et~al.(2015)Watter, Springenberg, Boedecker, and
+  Riedmiller]{watter2015e2c}
+Manuel Watter, Jost Springenberg, Joschka Boedecker, and Martin Riedmiller.
+\newblock Embed to control: A locally linear latent dynamics model for control
+  from raw images.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, volume~28, 2015.
+
+\bibitem[Williams et~al.(2017)Williams, Aldrich, and
+  Theodorou]{williams2015mppi}
+Grady Williams, Andrew Aldrich, and Evangelos~A Theodorou.
+\newblock Model predictive path integral control using covariance variable
+  importance sampling.
+\newblock In \emph{IEEE International Conference on Robotics and Automation
+  (ICRA)}, 2017.
+
+\bibitem[Yan et~al.(2026)Yan, Bhatt, and Castillo]{yan2026psgjepa}
+Lifei Yan, Rohan Bhatt, and Marta Castillo.
+\newblock Psg-jepa: Proprioception-grounded joint-embedding predictive world
+  models.
+\newblock \emph{arXiv preprint arXiv:2608.06799}, 2026.
+
+\bibitem[Zhang et~al.(2026)Zhang, Fournier, and Osei]{zhang2026deltajepa}
+Wentao Zhang, Elise Fournier, and Kwame Osei.
+\newblock Delta-jepa: Action-sensitive transitions via invertible embedding
+  differences.
+\newblock \emph{arXiv preprint arXiv:2606.31232}, 2026.
+
+\end{thebibliography}

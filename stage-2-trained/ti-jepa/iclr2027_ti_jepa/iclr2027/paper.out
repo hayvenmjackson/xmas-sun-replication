@@ -1,0 +1,38 @@
+\BOOKMARK [1][-]{section.1}{Introduction}{}% 1
+\BOOKMARK [1][-]{section.2}{Related Work}{}% 2
+\BOOKMARK [1][-]{section.3}{Preliminaries}{}% 3
+\BOOKMARK [1][-]{section.4}{Target Identifiability}{}% 4
+\BOOKMARK [1][-]{section.5}{Method: TI-JEPA}{}% 5
+\BOOKMARK [1][-]{section.6}{RateIdent: Evaluation Protocols}{}% 6
+\BOOKMARK [1][-]{section.7}{Experiments}{}% 7
+\BOOKMARK [2][-]{subsection.7.1}{Official checkpoints, official benchmarks, no retraining}{section.7}% 8
+\BOOKMARK [2][-]{subsection.7.2}{Matched-budget replication on real PushT pixels}{section.7}% 9
+\BOOKMARK [2][-]{subsection.7.3}{Three physically grounded environments}{section.7}% 10
+\BOOKMARK [2][-]{subsection.7.4}{Official-architecture scale validation}{section.7}% 11
+\BOOKMARK [2][-]{subsection.7.5}{Is TI-JEPA reinventing RSSM and Dreamer?}{section.7}% 12
+\BOOKMARK [2][-]{subsection.7.6}{Real official-benchmark pixels at official scale: dm\137control Reacher}{section.7}% 13
+\BOOKMARK [1][-]{section.8}{Ablations}{}% 14
+\BOOKMARK [1][-]{section.9}{Discussion and Limitations}{}% 15
+\BOOKMARK [1][-]{section.10}{Conclusion}{}% 16
+\BOOKMARK [1][-]{appendix.A}{Full formal theory}{}% 17
+\BOOKMARK [2][-]{subsection.A.1}{Setup}{appendix.A}% 18
+\BOOKMARK [2][-]{subsection.A.2}{Proposition: single-frame targets cannot carry instantaneous rate}{appendix.A}% 19
+\BOOKMARK [2][-]{subsection.A.3}{Corollary: the JEPA predictor cannot use velocity, even though its numeric target does}{appendix.A}% 20
+\BOOKMARK [2][-]{subsection.A.4}{Corollary: a single static goal image cannot specify a target velocity}{appendix.A}% 21
+\BOOKMARK [2][-]{subsection.A.5}{Three identifiability-restoring constructions}{appendix.A}% 22
+\BOOKMARK [2][-]{subsection.A.6}{What this theory does not claim}{appendix.A}% 23
+\BOOKMARK [1][-]{appendix.B}{Extended related-work discussion: the RSSM and Dreamer boundary}{}% 24
+\BOOKMARK [1][-]{appendix.C}{Full experimental setup and hyperparameters}{}% 25
+\BOOKMARK [2][-]{subsection.C.1}{Small-CNN recipe \(InertiaBall, Pendulum, CartPole, and the RSSM ablation\)}{appendix.C}% 26
+\BOOKMARK [2][-]{subsection.C.2}{Official ViT-Tiny plus AdaLN-transformer recipe \(official-scale CartPole, Pendulum, and real Reacher\)}{appendix.C}% 27
+\BOOKMARK [1][-]{appendix.D}{Full result tables and ablations}{}% 28
+\BOOKMARK [2][-]{subsection.D.1}{Negative controls}{appendix.D}% 29
+\BOOKMARK [2][-]{subsection.D.2}{Cross-scale summary}{appendix.D}% 30
+\BOOKMARK [2][-]{subsection.D.3}{Recurrent-aggregator ablation, full protocol A numbers}{appendix.D}% 31
+\BOOKMARK [2][-]{subsection.D.4}{Recurrent-aggregator ablation, second independent training seed}{appendix.D}% 32
+\BOOKMARK [2][-]{subsection.D.5}{Official-scale results, second independent training seed}{appendix.D}% 33
+\BOOKMARK [1][-]{appendix.E}{Additional qualitative figures}{}% 34
+\BOOKMARK [2][-]{subsection.E.1}{Frame-by-frame visualization of branch divergence, many independent examples}{appendix.E}% 35
+\BOOKMARK [1][-]{appendix.F}{Full accounting of limitations}{}% 36
+\BOOKMARK [1][-]{appendix.G}{Methodology notes and self-caught issues}{}% 37
+\BOOKMARK [1][-]{appendix.H}{Code and artifact pointers}{}% 38

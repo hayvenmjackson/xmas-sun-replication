@@ -1,0 +1,62 @@
+{
+  "project": "Xmas 2026 SADL Replication Experiment",
+  "created": "2026-12-15",
+  "official_sadl_commit": "dc19e23622091251d84ce31cf69b6f8c9e5c493c",
+  "stage1": {
+    "status": "clean official-SADL tiny rerun complete",
+    "manifest": "stage-1-tiny/MANIFEST.json",
+    "manifest_sha256": "438640a6b145c4b85cb23339ba88401c416a260a592e067fa6020451cfcb5b54",
+    "protocol": "stage-1-tiny/PROTOCOL.md",
+    "results": "stage-1-tiny/RESULTS.md",
+    "results_sha256": "0881368a88250ab8b4e8b630f127f87db00e8c476f5153b93664368ea78845f3",
+    "primary_gain": 0.02327837844325354,
+    "primary_p": 0.02734375,
+    "n_improved": "7/10"
+  },
+  "stage2": {
+    "status": "trained TI-JEPA checkpoint pilot complete; primary negative; n=1",
+    "manifest": "stage-2-trained/MANIFEST.json",
+    "manifest_sha256": "953f8ce37627117e0fdac8da124d837429d2d9f8a15e3968676a8e6a23e4f676",
+    "protocol": "stage-2-trained/PROTOCOL.md",
+    "results": "stage-2-trained/RESULTS.md",
+    "results_sha256": "317640fefbed9d805d48a0318f94c5dde492c239c9345de3cc0740b76ca84644",
+    "checkpoint_sha256": "62717a29698f588d7d10013f95b96a3f80ec5df68043d64d2a793eaeed377392"
+  },
+  "readme_sha256": "37a8785a90b19decfef620c5ff3f66223f94dbfd7f672063fd5d686f2efd05da",
+  "old_void_readme_sha256": "26e75bb30ea7619de31937e15edcbd985424a23b2872e5a1f59414983561f971",
+  "runpod_resources": "one A40 pod (5ypezlyfkvvr5t) for Stage 2b, deleted; no active Runpod resources",
+  "publication": "none; no arXiv, website, or X post",
+  "stage2b": {
+    "status": "pilot complete; negative SADL add-on result; n=1 historical checkpoint per model",
+    "manifest": "stage-2b-intact-lewm/MANIFEST.json",
+    "manifest_sha256": "b259f0c926cc02bd803ac27d1c96af6cc1c240055249e949ab57113d2413aac1",
+    "protocol": "stage-2b-intact-lewm/PROTOCOL.md",
+    "protocol_sha256": "13492abb850a57aed11b3ff594fdd2d505a9e580a3fb326ff39b706a325cb03a",
+    "results": "stage-2b-intact-lewm/RESULTS.md",
+    "results_sha256": "e07660da165550c74201213de2b8327272e77e3c30c3762906303dd00a8a5eb3",
+    "summary": "stage-2b-intact-lewm/stage2b_summary.json",
+    "summary_sha256": "1f80f521200a9b75d47dee61578ec21b1a26daf9e17fce258f7acedc61257f88",
+    "artifact_archive": "stage-2b-intact-lewm/stage2b_artifacts.tar.gz",
+    "artifact_archive_sha256": "3adae1d60e438e20f319d386d891af47a4ba70f58e54ac816dd84869440b30e9",
+    "primary_result": {
+      "intact": {
+        "old": 90.0,
+        "baseline": 83.33333333333333,
+        "sadl": 80.0
+      },
+      "lewm": {
+        "old": 83.33333333333333,
+        "baseline": 86.66666666666667,
+        "sadl": 73.33333333333333
+      },
+      "evaluation": "PushT, seeds 0/1/42, 10 episodes each"
+    },
+    "trained_weights": {
+      "intact_baseline": "83557c928e42211a1730b8daee65e54ec23e93443aa36e5564f0f61b2c8b9492",
+      "intact_sadl": "75f2a6b397e04931fce11a0f15e3a951a9711a6da6fd3d1bbf40971028d61573",
+      "lewm_baseline": "07b0e0d1ff0026e6573e419175fc094d32bf24076f1dba4293bb5ad55e7f4337",
+      "lewm_sadl": "99c9edd5d7ac3bfa6314bc48329ab855e9d0acfd832bd92fb8c41ea187fdeeae"
+    },
+    "notes": "Trained arm weights were not copied off the ephemeral pod; configs/logs/eval sidecars and weight hashes are archived."
+  }
+}

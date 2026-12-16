@@ -1,0 +1,113 @@
+{
+  "format": "f32le-v1",
+  "layout": [
+    [
+      "encoder.0.weight",
+      800,
+      50
+    ],
+    [
+      "encoder.0.bias",
+      16,
+      50
+    ],
+    [
+      "encoder.2.weight",
+      3456,
+      144
+    ],
+    [
+      "encoder.2.bias",
+      24,
+      144
+    ],
+    [
+      "encoder.4.weight",
+      6912,
+      216
+    ],
+    [
+      "encoder.4.bias",
+      32,
+      216
+    ],
+    [
+      "encoder.7.weight",
+      16384,
+      512
+    ],
+    [
+      "encoder.7.bias",
+      32,
+      512
+    ],
+    [
+      "projector.0.weight",
+      32,
+      0,
+      1
+    ],
+    [
+      "projector.0.bias",
+      32,
+      0,
+      0
+    ],
+    [
+      "projector.1.weight",
+      1536,
+      32
+    ],
+    [
+      "projector.1.bias",
+      48,
+      32
+    ],
+    [
+      "projector.3.weight",
+      768,
+      48
+    ],
+    [
+      "projector.3.bias",
+      16,
+      48
+    ],
+    [
+      "predictor.0.weight",
+      768,
+      16
+    ],
+    [
+      "predictor.0.bias",
+      48,
+      16
+    ],
+    [
+      "predictor.2.weight",
+      768,
+      48
+    ],
+    [
+      "predictor.2.bias",
+      16,
+      48
+    ]
+  ],
+  "parameters": 31688,
+  "hashes": {
+    "0": "b6867d172ff1eb1a9c18db1f64337c9370ea89f8a53912d0c497d2091f922399",
+    "42": "b39e9a993035d1e4688d4c6c97d9a020b1564feb46fa205829134bda36e15f9d",
+    "101": "45f36c34374dcc3effcca48bcb1efa300d8b06c8b17de17643b259953987d0e6",
+    "223": "95f08b8cf1a0f4cc3b31507c25ddec8cf19d86b28a99ff32ad7e96ec400e3c71",
+    "509": "c2f3d7d67be36674730099d3befd14b786df08c504823c8499d1c49ee279dbc0",
+    "719": "0d86e79ce02fcb53a9688b7a12ac58a1bc2880141de2d1073d6af81c7866c57a",
+    "1009": "0a1d20a654e090d3f534f565df3e713c54eaf170ba6b01863c1be9b2c1877780",
+    "2027": "6a2c3e0460574ecc3edc98a7dc4c3476befc06f86d976e6037e2c3e97a7f308e",
+    "3072": "46873dcb74dbc2dd22a6f1e050e11942a145dae71ae3bfa6af9db45d33eb69e0",
+    "4093": "757178c6cc938a1a2881ffeb36082a3983d274c0ab657f6d51c2089265c25bc1"
+  },
+  "node": "v26.13.1",
+  "platform": "win32",
+  "architecture": "x64"
+}

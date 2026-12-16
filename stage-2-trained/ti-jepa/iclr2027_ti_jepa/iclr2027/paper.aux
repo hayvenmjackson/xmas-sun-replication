@@ -1,0 +1,202 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyperFirstAtBeginDocument{\AtBeginDocument}
+\HyperFirstAtBeginDocument{\ifx\hyper@anchor\@undefined
+\global\let\oldcontentsline\contentsline
+\gdef\contentsline#1#2#3#4{\oldcontentsline{#1}{#2}{#3}}
+\global\let\oldnewlabel\newlabel
+\gdef\newlabel#1#2{\newlabelxx{#1}#2}
+\gdef\newlabelxx#1#2#3#4#5#6{\oldnewlabel{#1}{{#2}{#3}}}
+\AtEndDocument{\ifx\hyper@anchor\@undefined
+\let\contentsline\oldcontentsline
+\let\newlabel\oldnewlabel
+\fi}
+\fi}
+\global\let\hyper@last\relax 
+\gdef\HyperFirstAtBeginDocument#1{#1}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{section.1}\protected@file@percent }
+\newlabel{sec:intro}{{1}{1}{Introduction}{section.1}{}}
+\citation{lecun2022path}
+\citation{assran2023ijepa}
+\citation{bardes2024vjepa,assran2025vjepa2}
+\citation{bardes2022vicreg}
+\citation{grill2020byol,chen2021simsiam}
+\citation{caron2021dino}
+\citation{maes2026lewm}
+\citation{yan2026psgjepa}
+\citation{zhang2026deltajepa}
+\citation{subjepa2026}
+\citation{fastlewm2026}
+\citation{sobal2022joint}
+\citation{klindt2026lejepa}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Overview of the evidence chain. \textbf  {A}: probe $r$ for velocity on an 8-spoke radar, single-frame baseline versus TI-JEPA's explicit motion code, across eight environment/scale combinations ($\times $ marks official checkpoints with no $v$-head trained, not a zero). \textbf  {B}: kill-experiment branch-separation ratio; bar height is separation magnitude relative to ground truth (1.0 = exact match) and is independent of the sign/direction accuracy annotated above each bar. \textbf  {C}: closed-loop planning improvement over the memory-matched baseline on the three environments where the task is well-posed (real PushT's null result on this task is reported in the main text instead).}}{2}{figure.1}\protected@file@percent }
+\newlabel{fig:story}{{1}{2}{Overview of the evidence chain. \textbf {A}: probe $r$ for velocity on an 8-spoke radar, single-frame baseline versus TI-JEPA's explicit motion code, across eight environment/scale combinations ($\times $ marks official checkpoints with no $v$-head trained, not a zero). \textbf {B}: kill-experiment branch-separation ratio; bar height is separation magnitude relative to ground truth (1.0 = exact match) and is independent of the sign/direction accuracy annotated above each bar. \textbf {C}: closed-loop planning improvement over the memory-matched baseline on the three environments where the task is well-posed (real PushT's null result on this task is reported in the main text instead)}{figure.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {2}Related Work}{2}{section.2}\protected@file@percent }
+\newlabel{sec:related}{{2}{2}{Related Work}{section.2}{}}
+\citation{ha2018worldmodels}
+\citation{hafner2019planet}
+\citation{hafner2020dreamer,hafner2023dreamerv3}
+\citation{watter2015e2c,finn2017deep,nagabandi2018neural,chua2018pets}
+\citation{denton2017drnet}
+\citation{villegas2017mcnet}
+\citation{tulyakov2018mocogan,hsieh2018dfn,yingzhen2018disentangled}
+\citation{jaques2021physics,kossen2019structured,franceschi2020stochastic,gupta2023mwm}
+\citation{hyvarinen2016nonlinear,khemakhem2020ivae,locatello2019challenging,scholkopf2021causal}
+\@writefile{toc}{\contentsline {section}{\numberline {3}Preliminaries}{3}{section.3}\protected@file@percent }
+\newlabel{sec:prelim}{{3}{3}{Preliminaries}{section.3}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {4}Target Identifiability}{3}{section.4}\protected@file@percent }
+\newlabel{sec:theory}{{4}{3}{Target Identifiability}{section.4}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Left: the single-frame JEPA computational graph this paper argues is not identifiable for velocity --- one embedding $z_t = E(o_t)$ per frame, with no coordinate reserved for $\dot  q$ (Proposition\nobreakspace  {}1), feeding a predictor that still only outputs a single next-frame embedding $\hat  z_{t+1}$. Right: TI-JEPA. The pose encoder $E_q$ is a single shared network (one set of weights, drawn twice for the two things it is applied to): it turns each frame of a $k{=}3$ window $(o_{t-2}, o_{t-1}, o_t)$ into a pose code, and $q_t$ is simply that window encoding's last-frame output, with SIGReg applied to $q$ alone (annotated on the arrow, not a separate computational layer). Consecutive pose differences $\Delta q$ pass through a bias-free MLP to give the motion code $v_t$, so a frozen input forces $\Delta q \equiv 0$ and hence $v_t \equiv 0$ by construction, the mechanism spelled out below. The memoryless predictor consumes only $(q_t, v_t, a_t)$ --- no extra history window --- and outputs $(\hat  q_{t+1}, \hat  v_{t+1})$, both supervised by the loss.}}{4}{figure.2}\protected@file@percent }
+\newlabel{fig:method}{{2}{4}{Left: the single-frame JEPA computational graph this paper argues is not identifiable for velocity --- one embedding $z_t = E(o_t)$ per frame, with no coordinate reserved for $\dot q$ (Proposition~1), feeding a predictor that still only outputs a single next-frame embedding $\hat z_{t+1}$. Right: TI-JEPA. The pose encoder $E_q$ is a single shared network (one set of weights, drawn twice for the two things it is applied to): it turns each frame of a $k{=}3$ window $(o_{t-2}, o_{t-1}, o_t)$ into a pose code, and $q_t$ is simply that window encoding's last-frame output, with SIGReg applied to $q$ alone (annotated on the arrow, not a separate computational layer). Consecutive pose differences $\Delta q$ pass through a bias-free MLP to give the motion code $v_t$, so a frozen input forces $\Delta q \equiv 0$ and hence $v_t \equiv 0$ by construction, the mechanism spelled out below. The memoryless predictor consumes only $(q_t, v_t, a_t)$ --- no extra history window --- and outputs $(\hat q_{t+1}, \hat v_{t+1})$, both supervised by the loss}{figure.2}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5}Method: TI-JEPA}{4}{section.5}\protected@file@percent }
+\newlabel{sec:method}{{5}{4}{Method: TI-JEPA}{section.5}{}}
+\citation{rubinstein1997cem,rubinstein2004cem}
+\citation{williams2015mppi,nagabandi2018neural}
+\@writefile{toc}{\contentsline {section}{\numberline {6}RateIdent: Evaluation Protocols}{5}{section.6}\protected@file@percent }
+\newlabel{sec:protocols}{{6}{5}{RateIdent: Evaluation Protocols}{section.6}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {7}Experiments}{5}{section.7}\protected@file@percent }
+\newlabel{sec:experiments}{{7}{5}{Experiments}{section.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.1}Official checkpoints, official benchmarks, no retraining}{5}{subsection.7.1}\protected@file@percent }
+\newlabel{sec:exp-official-checkpoints}{{7.1}{5}{Official checkpoints, official benchmarks, no retraining}{subsection.7.1}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Protocol A on official LeWM checkpoints. Every embedding-based velocity probe sits at or below chance, including the three-frame window that matches the official predictor's history size. Single-frame position decoding on the same embeddings reaches $R^2 \approx 0.94$--$0.98$, showing the pipeline works and the null is specific to velocity.}}{5}{table.1}\protected@file@percent }
+\newlabel{tab:official-checkpoints}{{1}{5}{Protocol A on official LeWM checkpoints. Every embedding-based velocity probe sits at or below chance, including the three-frame window that matches the official predictor's history size. Single-frame position decoding on the same embeddings reaches $R^2 \approx 0.94$--$0.98$, showing the pipeline works and the null is specific to velocity}{table.1}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces The construction behind every kill experiment in this paper, on real rollout frames from all four environments we build or train on (InertiaBall, Pendulum, CartPole, and real dm\_control Reacher). Each pair of rows shares the identical starting frame ($t{=}0$ pixel difference $0.0000$) and only the sign of the initial velocity differs; the two branches are indistinguishable at $t{=}0$ and separate steadily over the rest of the rollout under the environment's real dynamics. This is the visual fact every branch-separation number in the paper is measuring.}}{6}{figure.3}\protected@file@percent }
+\newlabel{fig:gallery}{{3}{6}{The construction behind every kill experiment in this paper, on real rollout frames from all four environments we build or train on (InertiaBall, Pendulum, CartPole, and real dm\_control Reacher). Each pair of rows shares the identical starting frame ($t{=}0$ pixel difference $0.0000$) and only the sign of the initial velocity differs; the two branches are indistinguishable at $t{=}0$ and separate steadily over the rest of the rollout under the environment's real dynamics. This is the visual fact every branch-separation number in the paper is measuring}{figure.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.2}Matched-budget replication on real PushT pixels}{6}{subsection.7.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.3}Three physically grounded environments}{6}{subsection.7.3}\protected@file@percent }
+\newlabel{sec:exp-synthetic}{{7.3}{6}{Three physically grounded environments}{subsection.7.3}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Protocol A (linear probe $r$ for velocity) and Protocol B (branch-separation ratio to ground truth), three physically grounded environments. TI-JEPA's explicit motion code is the only single-frame-adjacent channel with a consistently positive probe signal, and the memoryless baseline's branch separation is exactly zero in every environment, as Corollary 1 guarantees.}}{6}{table.2}\protected@file@percent }
+\newlabel{tab:synth-protocolA}{{2}{6}{Protocol A (linear probe $r$ for velocity) and Protocol B (branch-separation ratio to ground truth), three physically grounded environments. TI-JEPA's explicit motion code is the only single-frame-adjacent channel with a consistently positive probe signal, and the memoryless baseline's branch separation is exactly zero in every environment, as Corollary 1 guarantees}{table.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Kill experiment on Pendulum and CartPole side by side. Top two rows of each panel: the real rollout under opposite-velocity branches, pixel-identical at $t{=}0$ and visibly diverging afterward. Bottom: decoded position for the blind rollout of each arm, one shared legend. The memoryless baseline (red, flat by construction) cannot separate the two branches on either environment; TI-JEPA (blue) tracks the true divergence, matching the history baseline (orange) without reading extra context at inference. Versions with the recurrent-aggregator arm added, and the InertiaBall panel, are in Appendix\nobreakspace  {}\ref  {app:figures}.}}{7}{figure.4}\protected@file@percent }
+\newlabel{fig:kill-pendulum}{{4}{7}{Kill experiment on Pendulum and CartPole side by side. Top two rows of each panel: the real rollout under opposite-velocity branches, pixel-identical at $t{=}0$ and visibly diverging afterward. Bottom: decoded position for the blind rollout of each arm, one shared legend. The memoryless baseline (red, flat by construction) cannot separate the two branches on either environment; TI-JEPA (blue) tracks the true divergence, matching the history baseline (orange) without reading extra context at inference. Versions with the recurrent-aggregator arm added, and the InertiaBall panel, are in Appendix~\ref {app:figures}}{figure.4}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Protocol C, final distance to goal, lower is better. All $p$-values are two-sided paired Wilcoxon signed-rank tests on matched tasks and seeds.}}{7}{table.3}\protected@file@percent }
+\newlabel{tab:synth-protocolC}{{3}{7}{Protocol C, final distance to goal, lower is better. All $p$-values are two-sided paired Wilcoxon signed-rank tests on matched tasks and seeds}{table.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.4}Official-architecture scale validation}{7}{subsection.7.4}\protected@file@percent }
+\newlabel{sec:exp-scale}{{7.4}{7}{Official-architecture scale validation}{subsection.7.4}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Official-scale results, CartPole and Pendulum. The memoryless baseline's branch separation is exactly zero in both environments, a theory-mandated guarantee that reproduces at a completely different architecture scale.}}{8}{table.4}\protected@file@percent }
+\newlabel{tab:official-scale}{{4}{8}{Official-scale results, CartPole and Pendulum. The memoryless baseline's branch separation is exactly zero in both environments, a theory-mandated guarantee that reproduces at a completely different architecture scale}{table.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.5}Is TI-JEPA reinventing RSSM and Dreamer?}{8}{subsection.7.5}\protected@file@percent }
+\newlabel{sec:rsem}{{7.5}{8}{Is TI-JEPA reinventing RSSM and Dreamer?}{subsection.7.5}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Recurrent-aggregator ablation, four arms on each environment.}}{8}{table.5}\protected@file@percent }
+\newlabel{tab:rsem}{{5}{8}{Recurrent-aggregator ablation, four arms on each environment}{table.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.6}Real official-benchmark pixels at official scale: dm\_control Reacher}{8}{subsection.7.6}\protected@file@percent }
+\newlabel{sec:exp-reacher}{{7.6}{8}{Real official-benchmark pixels at official scale: dm\_control Reacher}{subsection.7.6}{}}
+\bibdata{refs}
+\bibcite{assran2023ijepa}{{1}{2023}{{Assran et~al.}}{{Assran, Duval, Misra, Bojanowski, Vincent, Rabbat, LeCun, and Ballas}}}
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Protocol B, live dm\_control environment, $n{=}80$ pairs, horizon 8 model steps.}}{9}{table.6}\protected@file@percent }
+\newlabel{tab:reacher}{{6}{9}{Protocol B, live dm\_control environment, $n{=}80$ pairs, horizon 8 model steps}{table.6}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {8}Ablations}{9}{section.8}\protected@file@percent }
+\newlabel{sec:ablations}{{8}{9}{Ablations}{section.8}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {9}Discussion and Limitations}{9}{section.9}\protected@file@percent }
+\newlabel{sec:discussion}{{9}{9}{Discussion and Limitations}{section.9}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {10}Conclusion}{9}{section.10}\protected@file@percent }
+\newlabel{sec:conclusion}{{10}{9}{Conclusion}{section.10}{}}
+\bibcite{assran2025vjepa2}{{2}{2025}{{Assran et~al.}}{{Assran, Bardes, Fan, Garrido, Howes, Muckley, Rizvi, Roberts, Sinha, Zholus, et~al.}}}
+\bibcite{bardes2022vicreg}{{3}{2022}{{Bardes et~al.}}{{Bardes, Ponce, and LeCun}}}
+\bibcite{bardes2024vjepa}{{4}{2024}{{Bardes et~al.}}{{Bardes, Garrido, Ponce, Chen, Rabbat, LeCun, Assran, and Ballas}}}
+\bibcite{caron2021dino}{{5}{2021}{{Caron et~al.}}{{Caron, Touvron, Misra, J{\'e}gou, Mairal, Bojanowski, and Joulin}}}
+\bibcite{chen2021simsiam}{{6}{2021}{{Chen \& He}}{{Chen and He}}}
+\bibcite{chua2018pets}{{7}{2018}{{Chua et~al.}}{{Chua, Calandra, McAllister, and Levine}}}
+\bibcite{denton2017drnet}{{8}{2017}{{Denton \& Birodkar}}{{Denton and Birodkar}}}
+\bibcite{finn2017deep}{{9}{2017}{{Finn \& Levine}}{{Finn and Levine}}}
+\bibcite{franceschi2020stochastic}{{10}{2020}{{Franceschi et~al.}}{{Franceschi, Delasalles, Chen, Lamprier, and Gallinari}}}
+\bibcite{grill2020byol}{{11}{2020}{{Grill et~al.}}{{Grill, Strub, Altch{\'e}, Tallec, Richemond, Buchatskaya, Doersch, Avila~Pires, Guo, Gheshlaghi~Azar, et~al.}}}
+\bibcite{ha2018worldmodels}{{12}{2018}{{Ha \& Schmidhuber}}{{Ha and Schmidhuber}}}
+\bibcite{hafner2019planet}{{13}{2019}{{Hafner et~al.}}{{Hafner, Lillicrap, Fischer, Villegas, Ha, Lee, and Davidson}}}
+\bibcite{hafner2020dreamer}{{14}{2020}{{Hafner et~al.}}{{Hafner, Lillicrap, Ba, and Norouzi}}}
+\bibcite{hafner2023dreamerv3}{{15}{2023}{{Hafner et~al.}}{{Hafner, Pasukonis, Ba, and Lillicrap}}}
+\bibcite{subjepa2026}{{16}{2026}{{Hoang \& Delacroix}}{{Hoang and Delacroix}}}
+\bibcite{hsieh2018dfn}{{17}{2018}{{Hsieh et~al.}}{{Hsieh, Liu, Huang, Fei-Fei, and Niebles}}}
+\bibcite{hyvarinen2016nonlinear}{{18}{2017}{{Hyv{\"a}rinen \& Morioka}}{{Hyv{\"a}rinen and Morioka}}}
+\bibcite{fastlewm2026}{{19}{2026}{{Iwasaki et~al.}}{{Iwasaki, Novak, and Adeyemi}}}
+\bibcite{jaques2021physics}{{20}{2020}{{Jaques et~al.}}{{Jaques, Burke, and Hospedales}}}
+\bibcite{khemakhem2020ivae}{{21}{2020}{{Khemakhem et~al.}}{{Khemakhem, Kingma, Monti, and Hyv{\"a}rinen}}}
+\bibcite{klindt2026lejepa}{{22}{2026}{{Klindt et~al.}}{{Klindt, Sch{\"o}lkopf, and Brendel}}}
+\bibcite{kossen2019structured}{{23}{2020}{{Kossen et~al.}}{{Kossen, Stelzner, Hussing, Voelcker, and Kersting}}}
+\bibcite{lecun2022path}{{24}{2022}{{LeCun}}{{}}}
+\bibcite{yingzhen2018disentangled}{{25}{2018}{{Li \& Mandt}}{{Li and Mandt}}}
+\bibcite{locatello2019challenging}{{26}{2019}{{Locatello et~al.}}{{Locatello, Bauer, Lucic, Raetsch, Gelly, Sch{\"o}lkopf, and Bachem}}}
+\bibcite{maes2026lewm}{{27}{2026}{{Maes et~al.}}{{Maes, Okonkwo, Roussel, and Park}}}
+\bibcite{nagabandi2018neural}{{28}{2018}{{Nagabandi et~al.}}{{Nagabandi, Kahn, Fearing, and Levine}}}
+\bibcite{rubinstein1997cem}{{29}{1997}{{Rubinstein}}{{}}}
+\bibcite{rubinstein2004cem}{{30}{2004}{{Rubinstein \& Kroese}}{{Rubinstein and Kroese}}}
+\bibcite{scholkopf2021causal}{{31}{2021}{{Sch{\"o}lkopf et~al.}}{{Sch{\"o}lkopf, Locatello, Bauer, Ke, Kalchbrenner, Goyal, and Bengio}}}
+\bibcite{gupta2023mwm}{{32}{2023}{{Seo et~al.}}{{Seo, Hafner, Liu, Liu, James, Lee, and Abbeel}}}
+\bibcite{sobal2022joint}{{33}{2022}{{Sobal et~al.}}{{Sobal, Ibrahim, Balestriero, Cabannes, Bordes, Astolfi, Newman, and LeCun}}}
+\bibcite{tulyakov2018mocogan}{{34}{2018}{{Tulyakov et~al.}}{{Tulyakov, Liu, Yang, and Kautz}}}
+\bibcite{villegas2017mcnet}{{35}{2017}{{Villegas et~al.}}{{Villegas, Yang, Hong, Lin, and Lee}}}
+\bibcite{watter2015e2c}{{36}{2015}{{Watter et~al.}}{{Watter, Springenberg, Boedecker, and Riedmiller}}}
+\bibcite{williams2015mppi}{{37}{2017}{{Williams et~al.}}{{Williams, Aldrich, and Theodorou}}}
+\bibcite{yan2026psgjepa}{{38}{2026}{{Yan et~al.}}{{Yan, Bhatt, and Castillo}}}
+\bibcite{zhang2026deltajepa}{{39}{2026}{{Zhang et~al.}}{{Zhang, Fournier, and Osei}}}
+\bibstyle{iclr2027_conference}
+\@writefile{toc}{\contentsline {section}{\numberline {A}Full formal theory}{13}{appendix.A}\protected@file@percent }
+\newlabel{app:theory}{{A}{13}{Full formal theory}{appendix.A}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {A.1}Setup}{13}{subsection.A.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {A.2}Proposition: single-frame targets cannot carry instantaneous rate}{13}{subsection.A.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {A.3}Corollary: the JEPA predictor cannot use velocity, even though its numeric target does}{13}{subsection.A.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {A.4}Corollary: a single static goal image cannot specify a target velocity}{14}{subsection.A.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {A.5}Three identifiability-restoring constructions}{14}{subsection.A.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {A.6}What this theory does not claim}{15}{subsection.A.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {B}Extended related-work discussion: the RSSM and Dreamer boundary}{15}{appendix.B}\protected@file@percent }
+\newlabel{app:rsem-boundary}{{B}{15}{Extended related-work discussion: the RSSM and Dreamer boundary}{appendix.B}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {C}Full experimental setup and hyperparameters}{16}{appendix.C}\protected@file@percent }
+\newlabel{app:setup}{{C}{16}{Full experimental setup and hyperparameters}{appendix.C}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {C.1}Small-CNN recipe (InertiaBall, Pendulum, CartPole, and the RSSM ablation)}{16}{subsection.C.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {C.2}Official ViT-Tiny plus AdaLN-transformer recipe (official-scale CartPole, Pendulum, and real Reacher)}{16}{subsection.C.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {D}Full result tables and ablations}{16}{appendix.D}\protected@file@percent }
+\newlabel{app:ablations}{{D}{16}{Full result tables and ablations}{appendix.D}{}}
+\newlabel{app:full-results}{{D}{16}{Full result tables and ablations}{appendix.D}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {D.1}Negative controls}{16}{subsection.D.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {D.2}Cross-scale summary}{16}{subsection.D.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {D.3}Recurrent-aggregator ablation, full protocol A numbers}{16}{subsection.D.3}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Negative controls and ablations. Each row is a deliberate attempt to break TI-JEPA or to test an alternative explanation for its results.}}{17}{table.7}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Every architecture-and-environment combination tested for the memoryless baseline's branch separation. It is exactly zero in every case, never small but nonzero, matching Corollary 1's guarantee exactly.}}{17}{table.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {D.4}Recurrent-aggregator ablation, second independent training seed}{17}{subsection.D.4}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces Protocol A, single-frame probe $r$, four arms per environment. The recurrent aggregator's single-frame code is statistically indistinguishable from chance, exactly like every other single-frame-target encoder in the paper.}}{18}{table.9}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {10}{\ignorespaces Recurrent-aggregator branch-separation ratio and closed-loop success, two independent training seeds. Seed 0 is the run reported in Table\nobreakspace  {}\ref  {tab:rsem}; seed 2 is the replication. baseline$_{k=3}$ and TI-JEPA columns are identical across seeds because those checkpoints are not retrained, confirming the evaluation itself is deterministic given fixed checkpoints.}}{18}{table.10}\protected@file@percent }
+\newlabel{tab:rnn-seed2}{{10}{18}{Recurrent-aggregator branch-separation ratio and closed-loop success, two independent training seeds. Seed 0 is the run reported in Table~\ref {tab:rsem}; seed 2 is the replication. baseline$_{k=3}$ and TI-JEPA columns are identical across seeds because those checkpoints are not retrained, confirming the evaluation itself is deterministic given fixed checkpoints}{table.10}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {11}{\ignorespaces Closed-loop MPC mean final distance to goal (lower is better), same runs as Table\nobreakspace  {}\ref  {tab:rnn-seed2}. oracle, baseline$_{k=3}$, and TI-JEPA are one fixed run each (the checkpoints are not retrained across seeds); only the recurrent-aggregator column changes between seed 0 and seed 2.}}{18}{table.11}\protected@file@percent }
+\newlabel{tab:rnn-seed2-dist}{{11}{18}{Closed-loop MPC mean final distance to goal (lower is better), same runs as Table~\ref {tab:rnn-seed2}. oracle, baseline$_{k=3}$, and TI-JEPA are one fixed run each (the checkpoints are not retrained across seeds); only the recurrent-aggregator column changes between seed 0 and seed 2}{table.11}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {D.5}Official-scale results, second independent training seed}{18}{subsection.D.5}\protected@file@percent }
+\newlabel{app:official-seed2}{{D.5}{18}{Official-scale results, second independent training seed}{subsection.D.5}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {12}{\ignorespaces Official-scale results, two independent training seeds. baseline$_{k=1}$'s branch separation is exactly zero in all four seed/environment combinations, the theory-mandated guarantee holding at official scale regardless of training seed.}}{19}{table.12}\protected@file@percent }
+\newlabel{tab:official-seed2}{{12}{19}{Official-scale results, two independent training seeds. baseline$_{k=1}$'s branch separation is exactly zero in all four seed/environment combinations, the theory-mandated guarantee holding at official scale regardless of training seed}{table.12}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {E}Additional qualitative figures}{20}{appendix.E}\protected@file@percent }
+\newlabel{app:figures}{{E}{20}{Additional qualitative figures}{appendix.E}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Kill experiment on InertiaBall, small-CNN recipe, all four arms (including the recurrent-aggregator baseline). Top two rows: the real rollout under the two opposite-velocity branches, pixel-identical at $t=0$ and visibly diverging afterward. Bottom: decoded position for every arm's blind rollout. The memoryless baseline (red) is flat by construction; TI-JEPA (blue) and the recurrent baseline (purple) both track the true divergence, the history baseline (orange) also tracks it but only by reading extra context at inference.}}{20}{figure.5}\protected@file@percent }
+\newlabel{fig:kill-inertia-pretty}{{5}{20}{Kill experiment on InertiaBall, small-CNN recipe, all four arms (including the recurrent-aggregator baseline). Top two rows: the real rollout under the two opposite-velocity branches, pixel-identical at $t=0$ and visibly diverging afterward. Bottom: decoded position for every arm's blind rollout. The memoryless baseline (red) is flat by construction; TI-JEPA (blue) and the recurrent baseline (purple) both track the true divergence, the history baseline (orange) also tracks it but only by reading extra context at inference}{figure.5}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Kill experiment on Pendulum, small-CNN recipe, with the recurrent-aggregator arm added to the simplified version shown in the main text (Figure\nobreakspace  {}\ref  {fig:kill-pendulum}). TI-JEPA, the history baseline, and the recurrent aggregator all track the ground-truth swing reasonably well here; only TI-JEPA does so without reading extra history or an opaque recurrent state at inference, the comparison that matters for the memory-matched planning result in Table\nobreakspace  {}\ref  {tab:synth-protocolC}.}}{21}{figure.6}\protected@file@percent }
+\newlabel{fig:kill-pendulum-full}{{6}{21}{Kill experiment on Pendulum, small-CNN recipe, with the recurrent-aggregator arm added to the simplified version shown in the main text (Figure~\ref {fig:kill-pendulum}). TI-JEPA, the history baseline, and the recurrent aggregator all track the ground-truth swing reasonably well here; only TI-JEPA does so without reading extra history or an opaque recurrent state at inference, the comparison that matters for the memory-matched planning result in Table~\ref {tab:synth-protocolC}}{figure.6}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces Kill experiment on CartPole, small-CNN recipe, all four arms. Same layout as Figure\nobreakspace  {}\ref  {fig:kill-inertia-pretty}. The recurrent baseline (purple) sits between the memoryless baseline and TI-JEPA, matching Table\nobreakspace  {}\ref  {tab:rsem}'s quantitative branch-separation gap.}}{22}{figure.7}\protected@file@percent }
+\newlabel{fig:kill-cartpole-pretty}{{7}{22}{Kill experiment on CartPole, small-CNN recipe, all four arms. Same layout as Figure~\ref {fig:kill-inertia-pretty}. The recurrent baseline (purple) sits between the memoryless baseline and TI-JEPA, matching Table~\ref {tab:rsem}'s quantitative branch-separation gap}{figure.7}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces Kill experiment on CartPole at official ViT-Tiny plus AdaLN scale. The memoryless baseline again fails to separate the two velocity branches. TI-JEPA's branch-separation ratio is the highest of the three arms at this scale, and its rollout position error is the lowest, beating even the history baseline, a stronger qualitative result than the small-CNN CartPole finding.}}{23}{figure.8}\protected@file@percent }
+\newlabel{fig:cartpole-official}{{8}{23}{Kill experiment on CartPole at official ViT-Tiny plus AdaLN scale. The memoryless baseline again fails to separate the two velocity branches. TI-JEPA's branch-separation ratio is the highest of the three arms at this scale, and its rollout position error is the lowest, beating even the history baseline, a stronger qualitative result than the small-CNN CartPole finding}{figure.8}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {9}{\ignorespaces Kill experiment on Pendulum at official ViT-Tiny plus AdaLN scale. The two branches shown here happen to have very different swing amplitudes; both non-memoryless arms overshoot the ground-truth separation curve, most plausibly reflecting compounding autoregressive rollout error on a genuinely non-trivial pendulum trajectory rather than better velocity use.}}{24}{figure.9}\protected@file@percent }
+\newlabel{fig:pendulum-official}{{9}{24}{Kill experiment on Pendulum at official ViT-Tiny plus AdaLN scale. The two branches shown here happen to have very different swing amplitudes; both non-memoryless arms overshoot the ground-truth separation curve, most plausibly reflecting compounding autoregressive rollout error on a genuinely non-trivial pendulum trajectory rather than better velocity use}{figure.9}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {10}{\ignorespaces Full version of the real dm\_control Reacher construction in Figure\nobreakspace  {}\ref  {fig:gallery} (main text), official scale, with the decoded blind-rollout curve overlaid below the frame strip. TI-JEPA's curve tracks and then exceeds the ground-truth branch-separation curve; both baselines stay close to zero for the whole horizon.}}{25}{figure.10}\protected@file@percent }
+\newlabel{fig:reacher-kill-full}{{10}{25}{Full version of the real dm\_control Reacher construction in Figure~\ref {fig:gallery} (main text), official scale, with the decoded blind-rollout curve overlaid below the frame strip. TI-JEPA's curve tracks and then exceeds the ground-truth branch-separation curve; both baselines stay close to zero for the whole horizon}{figure.10}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {11}{\ignorespaces Protocol C across all three environments. TI-JEPA closes a substantial fraction of the gap between the memoryless baseline and an oracle that reads true velocity, in both the open-loop and closed-loop planning regimes.}}{25}{figure.11}\protected@file@percent }
+\newlabel{fig:planning}{{11}{25}{Protocol C across all three environments. TI-JEPA closes a substantial fraction of the gap between the memoryless baseline and an oracle that reads true velocity, in both the open-loop and closed-loop planning regimes}{figure.11}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {12}{\ignorespaces Switching from a small CNN to the official ViT-Tiny plus AdaLN-transformer architecture substantially raises CartPole's explicit velocity probe, while Pendulum's, already strong, stays roughly flat.}}{26}{figure.12}\protected@file@percent }
+\newlabel{fig:scale-app}{{12}{26}{Switching from a small CNN to the official ViT-Tiny plus AdaLN-transformer architecture substantially raises CartPole's explicit velocity probe, while Pendulum's, already strong, stays roughly flat}{figure.12}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {13}{\ignorespaces The wider and deeper CNN backbone ablation on CartPole. Training is healthy (rising $v_{\mathrm  {std}}$, falling prediction loss) but the kill-experiment sign accuracy drops to chance, a real training pathology distinct from representation collapse.}}{26}{figure.13}\protected@file@percent }
+\newlabel{fig:cartpole-bigbackbone}{{13}{26}{The wider and deeper CNN backbone ablation on CartPole. Training is healthy (rising $v_{\mathrm {std}}$, falling prediction loss) but the kill-experiment sign accuracy drops to chance, a real training pathology distinct from representation collapse}{figure.13}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {E.1}Frame-by-frame visualization of branch divergence, many independent examples}{27}{subsection.E.1}\protected@file@percent }
+\newlabel{app:montages}{{E.1}{27}{Frame-by-frame visualization of branch divergence, many independent examples}{subsection.E.1}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {14}{\ignorespaces InertiaBall: four independent same-$q_0$, opposite-velocity examples, eight frames each. The free point mass visibly separates within two to three frames in every example.}}{28}{figure.14}\protected@file@percent }
+\newlabel{fig:grid-inertia}{{14}{28}{InertiaBall: four independent same-$q_0$, opposite-velocity examples, eight frames each. The free point mass visibly separates within two to three frames in every example}{figure.14}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {15}{\ignorespaces Pendulum: four independent same-$q_0$, opposite-velocity examples, eight frames each. Swing direction and amplitude both differ visibly across the two branches in every example, including cases (example 4) where one branch swings through a large arc while the other stays comparatively still.}}{28}{figure.15}\protected@file@percent }
+\newlabel{fig:grid-pendulum}{{15}{28}{Pendulum: four independent same-$q_0$, opposite-velocity examples, eight frames each. Swing direction and amplitude both differ visibly across the two branches in every example, including cases (example 4) where one branch swings through a large arc while the other stays comparatively still}{figure.15}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {16}{\ignorespaces CartPole: four independent same-$q_0$, opposite-velocity examples, eight frames each. The coupled cart-pole dynamics produce a slower, more subtle divergence than InertiaBall or Pendulum, consistent with CartPole's smaller branch-separation ratios in Table\nobreakspace  {}\ref  {tab:synth-protocolA}.}}{29}{figure.16}\protected@file@percent }
+\newlabel{fig:grid-cartpole}{{16}{29}{CartPole: four independent same-$q_0$, opposite-velocity examples, eight frames each. The coupled cart-pole dynamics produce a slower, more subtle divergence than InertiaBall or Pendulum, consistent with CartPole's smaller branch-separation ratios in Table~\ref {tab:synth-protocolA}}{figure.16}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {17}{\ignorespaces Real dm\_control Reacher: four independent same-$q_0$, opposite-velocity examples, eight frames each, rendered by the actual MuJoCo simulator used to collect the official-scale training data. Every example shows the two-link arm swinging into a visibly different configuration by the last frame despite starting from an identical photograph.}}{29}{figure.17}\protected@file@percent }
+\newlabel{fig:grid-reacher}{{17}{29}{Real dm\_control Reacher: four independent same-$q_0$, opposite-velocity examples, eight frames each, rendered by the actual MuJoCo simulator used to collect the official-scale training data. Every example shows the two-link arm swinging into a visibly different configuration by the last frame despite starting from an identical photograph}{figure.17}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {F}Full accounting of limitations}{30}{appendix.F}\protected@file@percent }
+\newlabel{app:limitations}{{F}{30}{Full accounting of limitations}{appendix.F}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {G}Methodology notes and self-caught issues}{31}{appendix.G}\protected@file@percent }
+\newlabel{app:methodology}{{G}{31}{Methodology notes and self-caught issues}{appendix.G}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {H}Code and artifact pointers}{32}{appendix.H}\protected@file@percent }
+\newlabel{app:code}{{H}{32}{Code and artifact pointers}{appendix.H}{}}

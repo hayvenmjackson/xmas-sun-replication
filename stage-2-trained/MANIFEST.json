@@ -1,0 +1,70 @@
+{
+  "stage": "stage-2-trained pilot",
+  "checkpoint": {
+    "path": "checkpoint/ti-jepa-vit-tiny-cartpole.pt",
+    "sha256": "62717a29698f588d7d10013f95b96a3f80ec5df68043d64d2a793eaeed377392",
+    "bytes": 69265092,
+    "source": "https://huggingface.co/TingheOliver/TI-JEPA-checkpoints/tree/main/official_scale",
+    "remote_lfs_sha256": "62717a29698f588d7d10013f95b96a3f80ec5df68043d64d2a793eaeed377392",
+    "non_sadl": true,
+    "ti_jepa_commit": "147db381a6d46897fb82ba50d641c96f6c9ff4af"
+  },
+  "official_sadl": {
+    "commit": "dc19e23622091251d84ce31cf69b6f8c9e5c493c",
+    "module.py_sha256": "827c254ddd9e22e3ff2e72807567c500296af1c53065bf273f2d266dd77cbfa8",
+    "regularizers.py_sha256": "6d6879f3043ed4f746831e75be38d9c8c7ae130c2960bcd92e6b11a31c254ac8"
+  },
+  "native_demand": "TI-JEPA SIGReg(num_directions=64), lambda_reg=5.0 + v variance lambda_v=1.0",
+  "sadl_settings": {
+    "output_weight": 5.0,
+    "bridge_weight": 0.01,
+    "ridge": 0.001,
+    "snr": 9.0,
+    "mode": "reference_excitation_free_energy",
+    "demand_alpha": 0.5,
+    "sadl_bridge_weight": 0.01
+  },
+  "data": {
+    "fit_910731": {
+      "seed": 910731,
+      "episodes": 4,
+      "frames_sha256": "1f02c7f10a8d86de769ff37556aa332cb64c181ab37135a5ad780ec3bcd33268",
+      "actions_sha256": "7e0ef029673e6427b724f026a847fcdc7f2da7273c99195907d41e1ff06918a3",
+      "positions_sha256": "14078c46cd2a91e8b9c9267ef626387ed92b3fba67af9c7899d20f289e4e03d3",
+      "velocities_sha256": "10ad3730e83b44cfc70eba8823aae9038e83a811f08617cc9fdcd7b99ec73fd5"
+    },
+    "test_812017": {
+      "seed": 812017,
+      "episodes": 4,
+      "frames_sha256": "1b6921b3f97d17077de0395857aca15425b0f51895eac07bdd646e40fdbfd8f4",
+      "actions_sha256": "c6fbacbfe3fe77c1641c4d40d025aefa3497de5fe9d1d6998489d51d319e79fa",
+      "positions_sha256": "df0e76873f71a6c851792f846c84d1520bee545d657bfaabaf86509a11d6b96a",
+      "velocities_sha256": "4c35842e399ef273c940dac88e4663e30b51edaee6d75de21adaf871101390bf"
+    },
+    "continuation_501003": {
+      "seed": 501003,
+      "episodes": 8,
+      "frames_sha256": "c052eeedb5aa00246fd2918369293ba4c6c373ed3d6d8f0612f178f659539fbe",
+      "actions_sha256": "9ee82a3abe29c51da643605acd0d75a57785a0c547886d5bef70ac12439955f9",
+      "positions_sha256": "e41010f3b8e641783d7099bb4cc129c8f288df5063cde25b432a52249cd57c6c",
+      "velocities_sha256": "1c0374aa2640e5d2580140ecc36105afbff1d2e3849b69c6f8ffa5a0432e2ba7"
+    }
+  },
+  "code_hashes": {
+    "stage2_common.py": "593efa622dbdc28d14cbbcb02e112ea52429ff9fb0c3f6a736e0d9e8f7e63660",
+    "preflight_tijepa_sadl.py": "6a5a19b81f320e4cdc2cb9d6f189030fe22510d0a996f295ef748fec8ed18366",
+    "run_tijepa_sadl_pilot.py": "02ea5a9d12ef5dfac5995e5c41cf61be6007a12d6eb4ef073f4c0dba3982db04",
+    "PROTOCOL.md": "7a39586f33b9338317def7b38eb53e22797e9f13f2a05729410cae7bd20d3e78",
+    "RESULTS.md": "317640fefbed9d805d48a0318f94c5dde492c239c9345de3cc0740b76ca84644"
+  },
+  "result_hashes": {
+    "preflight_results.json": "007bd2c849fca558538cd2de6dfc39e3ad30470031c8233b45b387a7a4eb5b3d",
+    "pilot_results.json": "794b7bf43e14885314cf08bdcd8bdf04d81b567145e611964c0077b05a9fecdb",
+    "pilot_smoke.json": "8cea5bfbf9deecf7f039cdc33f7df84c00c18a3b2615aeedffed28772c4f063f"
+  },
+  "pilot_n_pairs": 1,
+  "note": "Pilot only; no p-value. TI-JEPA checkpoint is a released non-SADL model.",
+  "python": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+  "torch": "2.14.1+cpu",
+  "platform": "Windows-11-10.0.26300-SP0"
+}

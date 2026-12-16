@@ -1,0 +1,29 @@
+{
+  "checkpoint": "/workspace/stage2b/runs/checkpoints/stage2b_lewm_old_s42_sadl",
+  "task": "pusht",
+  "planner": "cem",
+  "seeds": [
+    {
+      "seed": 0,
+      "successes": 8,
+      "episodes": 10,
+      "success_rate": 80.0,
+      "gpu": "NVIDIA A40"
+    },
+    {
+      "seed": 1,
+      "successes": 8,
+      "episodes": 10,
+      "success_rate": 80.0,
+      "gpu": "NVIDIA A40"
+    },
+    {
+      "seed": 42,
+      "successes": 6,
+      "episodes": 10,
+      "success_rate": 60.0,
+      "gpu": "NVIDIA A40"
+    }
+  ],
+  "success_rate": 73.33333333333333
+}
