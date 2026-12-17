@@ -386,7 +386,7 @@ L'affirmation sur l'entraînement initial à quatre tâches est donc soutenue di
 
 **Conflits d'intérêts.** L'auteur est le fondateur de Krummholz AI. L'auteur n'a aucun intérêt financier dans SADL, LeWM, INTACT ni dans les établissements des auteurs de SADL.
 
-**Contributions de l'auteur.** Hayven Jackson a conçu la réplication, dirigé la conduite des expériences, vérifié l'analyse et révisé le manuscrit.
+**Contributions de l'auteur.** Hayven Jackson a conçu la réplication, dirigé le déroulement des expériences, vérifié l'analyse et révisé le manuscrit.
 
 **Recours à l'assistance par IA.** J'ai utilisé un assistant de programmation et de rédaction fondé sur l'IA pour l'orchestration des expériences, le calcul statistique, la préparation des figures et une première ébauche. J'ai examiné l'analyse et j'assume la responsabilité de toutes les affirmations.
 

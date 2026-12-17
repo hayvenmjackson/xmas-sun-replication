@@ -22,7 +22,7 @@
     "results_sha256": "317640fefbed9d805d48a0318f94c5dde492c239c9345de3cc0740b76ca84644",
     "checkpoint_sha256": "62717a29698f588d7d10013f95b96a3f80ec5df68043d64d2a793eaeed377392"
   },
-  "readme_sha256": "7175488f5b90e3f14ff93857eb9250a9b4d087e8bdd233745d1e5147e1f88ea7",
+  "readme_sha256": "1206ea11dae40718520815741515311c0aaac501e59adb874df219d1c9d44c74",
   "toy_separate_project": {
     "boundary": "TOY_SEPARATE_PROJECT.md",
     "sha256": "eddb3aff5d9ad665b4094bf9d1ed83f4c791dead693ecb29bd6ca4434d45b1c1",
@@ -107,7 +107,7 @@
       "INTACT": {"baseline": 92.5, "sadl": 93.33333333333333, "difference_pp": 0.8333333333333357, "exact_mcnemar_p": 0.7283324808813632, "baseline_successes": 333, "sadl_successes": 336, "episodes": 360},
       "LEWM": {"baseline": 54.166666666666664, "sadl": 72.22222222222223, "difference_pp": 18.055555555555557, "exact_mcnemar_p": 1.2129874896305885e-09, "baseline_successes": 195, "sadl_successes": 260, "episodes": 360}
     },
-    "interpretation": "LeWM four-task epoch-1 baseline 54.17 -> SADL 72.22 (+18.06 pp, p~1.2e-9) replicates; INTACT baseline already 92.50 (published 28.2-54.4) so +0.83 pp is null. Model-dependent replication; single-GPU layout and 30/task are deviations.",
+    "interpretation": "Released-code 4T configuration tested: LeWM 54.17 -> 72.22 (+18.06 pp, episode-level p~1.2e-9; all 3 seeds positive; seed-level sign-flip p=0.25) is supported directionally; INTACT baseline already 92.50 (like-for-like SIGReg 28.2) so +0.83 pp is a ceiling null. Paper-vs-release differences: 1,024/5,695/SIGReg 0.03/task-specific/six-block vs 256/22,782/0.015/shared/two-layer; fourfold update budget is leading candidate. Not seed-level significant; paper config untested.",
     "weights_status": "12 four-task weight sets (35 MB each) remain on volume m7r6xwanzb; not yet copied to HF/GitHub; volume is the only copy.",
     "volume": {"id": "m7r6xwanzb", "size_gb": 300, "type": "HIGH_PERFORMANCE", "data_center": "CA-MTL-1", "mount": "/workspace/stage4"},
     "pods": {
@@ -133,5 +133,40 @@
       "note": "all four local SHA-256 values match the Hugging Face LFS sha256 metadata for DavidSunok/SADL; 243 GiB on disk"
     },
     "note": "TI-JEPA has no official four-task training cell; 4T TI-JEPA is deferred and would be exploratory."
+  },
+  "paper": {
+    "status": "English and French draft complete; arXiv-style DOCX on Desktop and in paper/",
+    "en_docx": "paper/SADL_FOUR_TASK_REPLICATION_DRAFT_EN.docx",
+    "en_docx_sha256": "5c81bf6852d2a32c885d1333e0fb74313b0b20198b862e6b742b78c0d00da02d",
+    "fr_docx": "paper/SADL_FOUR_TASK_REPLICATION_DRAFT_FR.docx",
+    "fr_docx_sha256": "d1cf17f377ce01e3777c628ed5cbdff2f519c3ccf8c02da4730e10d125988af2",
+    "desktop_en": "C:/Users/hayve/Desktop/SADL_FOUR_TASK_REPLICATION_DRAFT_EN.docx",
+    "desktop_fr": "C:/Users/hayve/Desktop/SADL_FOUR_TASK_REPLICATION_DRAFT_FR.docx",
+    "source_en": "paper/paper_en_full.md",
+    "source_en_sha256": "cbddcb3a4fe5a0e217e3b09d3f1e9f2c2e46cb47c2128ac978b58373410e7b2e",
+    "source_fr": "paper/paper_fr.md",
+    "source_fr_sha256": "5fc65686fd409fa2fdf801deb53c4f5a3ef979bbc5764026917f00d272f67d02",
+    "meta": "paper/paper_meta.json",
+    "meta_sha256": "9a36b647958803a14f63b23405800dc0754ceb8bcd4bddf0d8a640d44ac798f5",
+    "stats_extra": "paper/stats_extra.json",
+    "stats_extra_sha256": "b72d0f53a1a83adf7d5355be5966367239fa04c54be0ae66f84fa3acf3af9bf4",
+    "author": "Hayven Jackson",
+    "affiliation": "Krummholz AI",
+    "title_en": "When Does SADL Help? A Four-Task Replication on LeWM and INTACT",
+    "title_fr": "Quand SADL aide-t-il? Une réplication à quatre tâches sur LeWM et INTACT",
+    "research_main_commit": "f9cc36d",
+    "website_pr": "https://github.com/hayvenmjackson/krummholz-website/pull/54",
+    "website_main_commit": "2323a1d",
+    "website_deployed": false
+  },
+  "website_update": {
+    "repo": "krummholz-website",
+    "pr": 54,
+    "main_commit": "2323a1d",
+    "pages_en": ["public/investors/index.html", "public/research/index.html"],
+    "pages_fr": ["public/fr/investors/index.html", "public/fr/research/index.html"],
+    "tm": "i18n/fr/20-sadl.tm",
+    "deployed": false,
+    "checked": "check_punctuation passed (652 files, 8 ZIPs after removing dist); test-fr 19/19; SEO/internal/public asset checks passed; npm run build completed. Windows build-fr --check reports unrelated CRLF stale pages; target pages current. No production deploy."
   }
 }

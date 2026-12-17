@@ -4,10 +4,15 @@ Experiments testing SADL (Sun et al., [arXiv:2611.21596](https://arxiv.org/abs/2
 using the official [zju3dv/SADL](https://github.com/zju3dv/SADL) implementation.
 Stages 1 and 2 ran on local CPU. Stages 2b, 3 and 4 ran on RunPod; all training
 pods are stopped. Stage 3 and Stage 4 are complete. Stage 4's joint four-task
-run replicated the SADL LeWM initial-training gain (+18.06 pp, p ≈ 1.2e-9) but
-not INTACT (baseline already 92.5%; SADL +0.83 pp, ns). A 300 GB network volume
-retains the four-task data and checkpoints. No arXiv submission, website update,
-or X post has been made.
+run, under the released-code configuration, replicated the LeWM initial-training
+gain (+18.06 pp, episode-level p ≈ 1.2e-9; seed-level p = 0.25) but not INTACT
+(baseline already 92.5%; SADL +0.83 pp, ns). The released code differs from the
+paper's reported configuration on batch, steps and SIGReg weight; see
+`stage-4-four-task/RESULTS.md` and `paper/`. A 300 GB network volume retains the
+four-task data and checkpoints. Bilingual draft papers are in `paper/` and on
+the Desktop; the public website's Investor Training Results and R&D pages were
+updated (PR #54, main `2323a1d`, not deployed). No arXiv submission or X post has
+been made.
 
 ## Status at a glance
 
@@ -113,29 +118,47 @@ Raw weights were not copied off the pods; all 28 SHA-256 hashes are in
 
 ### Stage 4 — joint four-task headline (complete)
 
-The actual initial-training experiment: from-scratch joint four-task training
-(PushT, Cube, Reacher, TwoRoom), official INTACT_4T/LEWM_4T cells, seeds
+The actual initial-training experiment follows the **released code** defaults:
+from-scratch joint four-task training (PushT, Cube, Reacher, TwoRoom), seeds
 3072–3074, baseline `sadl_weight=0.0` vs SADL `0.01`, SIGReg 0.015, one epoch =
-22,782 optimizer steps per cell (12 cells). All 12 cells completed; 48 task
-evaluations at 30 episodes/task (3 eval seeds ×10), INTACT Direct, LeWM CEM.
+22,782 optimizer steps at global batch 256, shared predictor and actor, global
+capacity statistics (12 cells). All 12 cells completed; 48 task evaluations at
+30 episodes/task (3 eval seeds ×10), INTACT Direct, LeWM CEM.
 
 | Model | Baseline | SADL | Difference | Paired exact McNemar |
 |---|---:|---:|---:|---:|
 | INTACT | 92.50% | 93.33% | +0.83 pp | p = 0.728 |
 | LeWM | 54.17% | 72.22% | **+18.06 pp** | **p = 1.21 × 10⁻⁹** |
 
-**The four-task initial-training result replicates for LeWM, not for INTACT in
-this run.** LeWM's baseline is low (54.17%) and SADL lifts it to 72.22% — inside
-the paper's SADL epoch-1 range (62.8–75.3%) — with every task improving. INTACT's
-baseline is already 92.50% (published epoch-1 baseline 28.2–54.4%), leaving no
-room; SADL's +0.83 pp is non-significant. This is a partial replication: strong
-LeWM support, no INTACT initial gain under our layout.
+**The four-task initial-training result is supported directionally for LeWM
+under the released-code configuration, not for INTACT in this run.** LeWM's
+baseline is 54.17% and SADL lifts it to 72.22%, inside the paper's SADL epoch-1
+range (62.8–75.3%); all three seeds are positive, but the seed-level sign-flip
+test reaches only p = 0.25 with three seeds, and Reacher (+10.00 pp) is not
+individually significant (p = 0.222). INTACT's baseline is already 92.50%
+(like-for-like SIGReg published baseline 28.2%), leaving no room; SADL's
++0.83 pp is non-significant. This is a partial replication, and a ceiling result
+for INTACT, not a refutation.
 
-Deviations: one A40 per cell (`world_size=1`, micro 256, global 256; portable
-fallback, no FA4); 30 episodes/task vs published 300; Cube/Reacher evaluated
-with `MUJOCO_GL=osmesa` because EGL hung. Full per-task/per-seed results and
-interpretation: [stage-4-four-task/RESULTS.md](stage-4-four-task/RESULTS.md).
-Protocol actual state: [stage-4-four-task/PROTOCOL.md](stage-4-four-task/PROTOCOL.md).
+The paper and the release are different protocols. The paper reports 1,024
+clips, 5,695 updates, SIGReg 0.03, task-specific predictor and control modules,
+task-local capacity statistics and a six-block predictor. The release and this
+run use 256 clips, 22,782 updates, SIGReg 0.015, shared modules, global capacity
+statistics and a two-layer predictor. The fourfold update budget is the leading
+candidate for the strong INTACT baseline; the paper-configuration run is still
+the missing test.
+
+Deviations: paper-to-release protocol differences; one A40 per cell
+(`world_size=1`, micro 256, global 256; portable fallback, no FA4); 30
+episodes/task vs published 300; Cube/Reacher evaluated with `MUJOCO_GL=osmesa`
+because EGL hung. Full per-task/per-seed results:
+[stage-4-four-task/RESULTS.md](stage-4-four-task/RESULTS.md). Protocol actual
+state: [stage-4-four-task/PROTOCOL.md](stage-4-four-task/PROTOCOL.md).
+
+Bilingual draft paper: [paper/SADL_FOUR_TASK_REPLICATION_DRAFT_EN.docx](paper/SADL_FOUR_TASK_REPLICATION_DRAFT_EN.docx)
+and [paper/SADL_FOUR_TASK_REPLICATION_DRAFT_FR.docx](paper/SADL_FOUR_TASK_REPLICATION_DRAFT_FR.docx);
+Desktop copies and source are in `paper/`. Research main is at `f9cc36d`; the
+website update is PR #54, merged to main as `2323a1d`, not deployed.
 
 Training/eval pods are stopped; volume `m7r6xwanzb` holds the 243 GiB data and
 the 12 four-task checkpoint sets (35 MB each; hashes in
