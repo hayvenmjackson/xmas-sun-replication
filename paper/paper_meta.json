@@ -1,0 +1,34 @@
+{
+  "EN": {
+    "title": "When Does SADL Help? A Four-Task Replication on LeWM and INTACT",
+    "author": "Hayven Jackson",
+    "affiliation": "Krummholz AI",
+    "address": "[Street Address], [City, State/Province, Postal Code], [Country]",
+    "contact": "[Email]  |  [ORCID]",
+    "kicker": "PREPRINT  |  DRAFT  |  DECEMBER 2026",
+    "date_line": "Draft of December 17, 2026. Not peer reviewed. Comments welcome.",
+    "header_left": "DRAFT",
+    "header_right": "WHEN DOES SADL HELP? A FOUR-TASK REPLICATION",
+    "footer_left": "Draft of December 17, 2026",
+    "abstract_label": "Abstract",
+    "keywords_label": "Keywords",
+    "source": "paper_en_full.md",
+    "output": "SADL_FOUR_TASK_REPLICATION_DRAFT_EN.docx"
+  },
+  "FR": {
+    "title": "Quand SADL aide-t-il? Une réplication à quatre tâches sur LeWM et INTACT",
+    "author": "Hayven Jackson",
+    "affiliation": "Krummholz AI",
+    "address": "[Adresse], [Ville, province ou État, code postal], [Pays]",
+    "contact": "[Courriel]  |  [ORCID]",
+    "kicker": "PRÉTIRAGE  |  ÉBAUCHE  |  DÉCEMBRE 2026",
+    "date_line": "Ébauche du 17 décembre 2026. Non évaluée par les pairs. Commentaires bienvenus.",
+    "header_left": "ÉBAUCHE",
+    "header_right": "QUAND SADL AIDE-T-IL? UNE RÉPLICATION À QUATRE TÂCHES",
+    "footer_left": "Ébauche du 17 décembre 2026",
+    "abstract_label": "Résumé",
+    "keywords_label": "Mots-clés",
+    "source": "paper_fr.md",
+    "output": "SADL_FOUR_TASK_REPLICATION_DRAFT_FR.docx"
+  }
+}
