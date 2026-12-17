@@ -1,0 +1,296 @@
+{
+  "experiment": "Stage 4 joint four-task PushT/Cube/Reacher/TwoRoom, from scratch, INTACT/LEWM baseline vs SADL",
+  "seeds": [
+    3072,
+    3073,
+    3074
+  ],
+  "tasks": [
+    "pusht",
+    "cube",
+    "reacher",
+    "tworoom"
+  ],
+  "training": "official 4T cells, 22,782 steps, global batch 256, single A40, world_size=1",
+  "evaluation": "seeds 0/1/42 x 10 episodes per task; INTACT direct; LEWM cem; macro = mean of four task success rates",
+  "models": {
+    "INTACT": {
+      "tasks": {
+        "pusht": {
+          "a_success": 77,
+          "b_success": 80,
+          "a_only": 5,
+          "b_only": 8,
+          "n_discordant": 13,
+          "exact_mcnemar_p": 0.5810546875
+        },
+        "cube": {
+          "a_success": 90,
+          "b_success": 90,
+          "a_only": 0,
+          "b_only": 0,
+          "n_discordant": 0,
+          "exact_mcnemar_p": 1.0
+        },
+        "reacher": {
+          "a_success": 77,
+          "b_success": 76,
+          "a_only": 10,
+          "b_only": 9,
+          "n_discordant": 19,
+          "exact_mcnemar_p": 1.0
+        },
+        "tworoom": {
+          "a_success": 89,
+          "b_success": 90,
+          "a_only": 0,
+          "b_only": 1,
+          "n_discordant": 1,
+          "exact_mcnemar_p": 1.0
+        }
+      },
+      "per_seed": {
+        "3072": {
+          "baseline": {
+            "pusht": 86.66666666666667,
+            "cube": 100.0,
+            "reacher": 86.66666666666667,
+            "tworoom": 100.0,
+            "macro": 93.33333333333334
+          },
+          "sadl": {
+            "pusht": 86.66666666666667,
+            "cube": 100.0,
+            "reacher": 86.66666666666667,
+            "tworoom": 100.0,
+            "macro": 93.33333333333334
+          }
+        },
+        "3073": {
+          "baseline": {
+            "pusht": 80.0,
+            "cube": 100.0,
+            "reacher": 70.0,
+            "tworoom": 96.66666666666667,
+            "macro": 86.66666666666667
+          },
+          "sadl": {
+            "pusht": 93.33333333333333,
+            "cube": 100.0,
+            "reacher": 86.66666666666667,
+            "tworoom": 100.0,
+            "macro": 95.0
+          }
+        },
+        "3074": {
+          "baseline": {
+            "pusht": 90.0,
+            "cube": 100.0,
+            "reacher": 100.0,
+            "tworoom": 100.0,
+            "macro": 97.5
+          },
+          "sadl": {
+            "pusht": 86.66666666666667,
+            "cube": 100.0,
+            "reacher": 80.0,
+            "tworoom": 100.0,
+            "macro": 91.66666666666667
+          }
+        }
+      },
+      "baseline": {
+        "macro_mean_over_seeds": 92.5,
+        "per_task_mean_over_seeds": {
+          "pusht": 85.55555555555556,
+          "cube": 100.0,
+          "reacher": 85.55555555555556,
+          "tworoom": 98.8888888888889
+        }
+      },
+      "sadl": {
+        "macro_mean_over_seeds": 93.33333333333333,
+        "per_task_mean_over_seeds": {
+          "pusht": 88.8888888888889,
+          "cube": 100.0,
+          "reacher": 84.44444444444444,
+          "tworoom": 100.0
+        }
+      },
+      "macro_difference_pp": 0.8333333333333286,
+      "all_tasks_paired": {
+        "a_success": 333,
+        "b_success": 336,
+        "a_only": 15,
+        "b_only": 18,
+        "n_discordant": 33,
+        "exact_mcnemar_p": 0.7283324808813632,
+        "baseline_rate": 92.5,
+        "sadl_rate": 93.33333333333333
+      },
+      "training_diagnostics": {
+        "baseline": {
+          "task_loss": -0.03517750961085161,
+          "loss": -0.018654598544041317,
+          "sigreg_loss": 1.1015274127324421,
+          "joint_health": 0.9836129943529764,
+          "output_health": 0.9580952922503153,
+          "capacity_gap": 0.8691502809524536,
+          "canonical_capacity": 0.49103301763534546,
+          "bridge_active": 1.0,
+          "peak_allocated_gib": 9.878764152526855
+        },
+        "sadl": {
+          "task_loss": -0.036553483456373215,
+          "loss": -0.020705349122484524,
+          "sigreg_loss": 1.042855143547058,
+          "joint_health": 0.9842768907546997,
+          "output_health": 0.9602819482485453,
+          "capacity_gap": 0.1432244578997294,
+          "canonical_capacity": 0.6494627992312113,
+          "bridge_active": 1.0,
+          "peak_allocated_gib": 9.878207206726074
+        }
+      }
+    },
+    "LEWM": {
+      "tasks": {
+        "pusht": {
+          "a_success": 47,
+          "b_success": 68,
+          "a_only": 8,
+          "b_only": 29,
+          "n_discordant": 37,
+          "exact_mcnemar_p": 0.0007528970600105822
+        },
+        "cube": {
+          "a_success": 37,
+          "b_success": 57,
+          "a_only": 1,
+          "b_only": 21,
+          "n_discordant": 22,
+          "exact_mcnemar_p": 1.0967254638671875e-05
+        },
+        "reacher": {
+          "a_success": 39,
+          "b_success": 48,
+          "a_only": 17,
+          "b_only": 26,
+          "n_discordant": 43,
+          "exact_mcnemar_p": 0.2220528201560228
+        },
+        "tworoom": {
+          "a_success": 72,
+          "b_success": 87,
+          "a_only": 0,
+          "b_only": 15,
+          "n_discordant": 15,
+          "exact_mcnemar_p": 6.103515625e-05
+        }
+      },
+      "per_seed": {
+        "3072": {
+          "baseline": {
+            "pusht": 60.0,
+            "cube": 40.0,
+            "reacher": 46.666666666666664,
+            "tworoom": 96.66666666666667,
+            "macro": 60.833333333333336
+          },
+          "sadl": {
+            "pusht": 56.666666666666664,
+            "cube": 56.666666666666664,
+            "reacher": 40.0,
+            "tworoom": 100.0,
+            "macro": 63.33333333333333
+          }
+        },
+        "3073": {
+          "baseline": {
+            "pusht": 70.0,
+            "cube": 46.666666666666664,
+            "reacher": 33.333333333333336,
+            "tworoom": 53.333333333333336,
+            "macro": 50.833333333333336
+          },
+          "sadl": {
+            "pusht": 80.0,
+            "cube": 66.66666666666667,
+            "reacher": 83.33333333333333,
+            "tworoom": 96.66666666666667,
+            "macro": 81.66666666666667
+          }
+        },
+        "3074": {
+          "baseline": {
+            "pusht": 26.666666666666668,
+            "cube": 36.666666666666664,
+            "reacher": 50.0,
+            "tworoom": 90.0,
+            "macro": 50.833333333333336
+          },
+          "sadl": {
+            "pusht": 90.0,
+            "cube": 66.66666666666667,
+            "reacher": 36.666666666666664,
+            "tworoom": 93.33333333333333,
+            "macro": 71.66666666666667
+          }
+        }
+      },
+      "baseline": {
+        "macro_mean_over_seeds": 54.166666666666664,
+        "per_task_mean_over_seeds": {
+          "pusht": 52.22222222222222,
+          "cube": 41.11111111111111,
+          "reacher": 43.333333333333336,
+          "tworoom": 80.0
+        }
+      },
+      "sadl": {
+        "macro_mean_over_seeds": 72.22222222222223,
+        "per_task_mean_over_seeds": {
+          "pusht": 75.55555555555556,
+          "cube": 63.333333333333336,
+          "reacher": 53.333333333333336,
+          "tworoom": 96.66666666666667
+        }
+      },
+      "macro_difference_pp": 18.055555555555564,
+      "all_tasks_paired": {
+        "a_success": 195,
+        "b_success": 260,
+        "a_only": 26,
+        "b_only": 91,
+        "n_discordant": 117,
+        "exact_mcnemar_p": 1.2129874896305885e-09,
+        "baseline_rate": 54.166666666666664,
+        "sadl_rate": 72.22222222222223
+      },
+      "training_diagnostics": {
+        "baseline": {
+          "task_loss": 0.008113572684427103,
+          "loss": 0.027102095385392506,
+          "sigreg_loss": 1.2659016052881877,
+          "joint_health": 0.9811906615893046,
+          "output_health": 0.9519936045010885,
+          "capacity_gap": 0.8911611636479696,
+          "canonical_capacity": 0.38503405451774597,
+          "bridge_active": 1.0,
+          "peak_allocated_gib": 9.878764152526855
+        },
+        "sadl": {
+          "task_loss": 0.007516516372561455,
+          "loss": 0.023876361548900604,
+          "sigreg_loss": 1.0721641778945923,
+          "joint_health": 0.9837732712427775,
+          "output_health": 0.9591882030169169,
+          "capacity_gap": 0.16638378302256265,
+          "canonical_capacity": 0.6053279439608256,
+          "bridge_active": 1.0,
+          "peak_allocated_gib": 9.878207206726074
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "checkpoint": "/workspace/stage4/runs/INTACT_4T_S3072_1G_BASE/exports/cube",
+  "task": "cube",
+  "planner": "direct",
+  "seeds": [
+    {
+      "seed": 0,
+      "successes": 10,
+      "episodes": 10,
+      "success_rate": 100.0,
+      "gpu": "NVIDIA H100 80GB HBM3"
+    },
+    {
+      "seed": 1,
+      "successes": 10,
+      "episodes": 10,
+      "success_rate": 100.0,
+      "gpu": "NVIDIA H100 80GB HBM3"
+    },
+    {
+      "seed": 42,
+      "successes": 10,
+      "episodes": 10,
+      "success_rate": 100.0,
+      "gpu": "NVIDIA H100 80GB HBM3"
+    }
+  ],
+  "success_rate": 100.0
+}

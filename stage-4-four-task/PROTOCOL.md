@@ -194,3 +194,14 @@ protocol, clearly labeled exploratory. It is not part of Stage 4's primary.
   until the checkpoint/backup decision is made. No pod/volume deletion until
   artifacts are collected; raw checkpoints are not assumed disposable this time.
 
+### Completion (2026-12-17)
+
+All 12 cells completed 22,782 steps. Evaluation recovery took two fixes:
+`libegl1` was installed for MuJoCo, and Cube/Reacher were run with
+`MUJOCO_GL=osmesa` because EGL hung on those tasks. All 48 evals are 30
+episodes/task (3 eval seeds ×10), INTACT Direct, LeWM CEM. Final results:
+[RESULTS.md](RESULTS.md), summary in `stage4_summary.json`, per-episode sidecars
+under `artifacts/evals/`. Training/eval pods were stopped; the temporary H100
+collector was terminated; volume `m7r6xwanzb` retains data and the 12 checkpoint
+sets.
+

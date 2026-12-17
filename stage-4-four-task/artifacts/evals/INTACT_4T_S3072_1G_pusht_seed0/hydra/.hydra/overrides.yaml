@@ -1,0 +1,11 @@
+- policy=model/weights_epoch_1.pt
+- solver=cem
+- solver._target_=prior_only_solver.PriorOnlySolver
+- solver.batch_size=1
+- ++eval.actor_warmstart=true
+- plan_config.receding_horizon=5
+- eval.num_eval=10
+- seed=0
+- cache_dir=/workspace/stage4/evals/INTACT_4T_S3072_1G_pusht_seed0/cache
+- output.filename=/workspace/stage4/evals/INTACT_4T_S3072_1G_pusht_seed0/evaluation.txt
+- ++eval.save_video=false

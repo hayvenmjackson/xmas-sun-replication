@@ -1,0 +1,29 @@
+{
+  "checkpoint": "/workspace/stage4/runs/LEWM_4T_S3072_1G/exports/pusht",
+  "task": "pusht",
+  "planner": "cem",
+  "seeds": [
+    {
+      "seed": 0,
+      "successes": 5,
+      "episodes": 10,
+      "success_rate": 50.0,
+      "gpu": "NVIDIA H100 80GB HBM3"
+    },
+    {
+      "seed": 1,
+      "successes": 6,
+      "episodes": 10,
+      "success_rate": 60.0,
+      "gpu": "NVIDIA H100 80GB HBM3"
+    },
+    {
+      "seed": 42,
+      "successes": 6,
+      "episodes": 10,
+      "success_rate": 60.0,
+      "gpu": "NVIDIA H100 80GB HBM3"
+    }
+  ],
+  "success_rate": 56.666666666666664
+}

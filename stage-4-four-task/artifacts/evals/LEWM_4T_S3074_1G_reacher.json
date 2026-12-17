@@ -1,0 +1,29 @@
+{
+  "checkpoint": "/workspace/stage4/runs/LEWM_4T_S3074_1G/exports/reacher",
+  "task": "reacher",
+  "planner": "cem",
+  "seeds": [
+    {
+      "seed": 0,
+      "successes": 2,
+      "episodes": 10,
+      "success_rate": 20.0,
+      "gpu": "NVIDIA H100 80GB HBM3"
+    },
+    {
+      "seed": 1,
+      "successes": 4,
+      "episodes": 10,
+      "success_rate": 40.0,
+      "gpu": "NVIDIA H100 80GB HBM3"
+    },
+    {
+      "seed": 42,
+      "successes": 5,
+      "episodes": 10,
+      "success_rate": 50.0,
+      "gpu": "NVIDIA H100 80GB HBM3"
+    }
+  ],
+  "success_rate": 36.666666666666664
+}

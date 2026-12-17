@@ -15,8 +15,8 @@ They are not byte-identical, for size reasons:
 | Stage 2b historical INTACT/LeWM checkpoints | no | yes (extracted INTACT weights + LeWM) |
 | Stage 3 results, per-seed artifacts, toy grids, TI-JEPA exploratory results | yes | yes |
 | Stage 3 arm weights (28 checkpoints) | no | no — sha256 only (`weights_sha256.txt`); raw weights were not copied off the ephemeral pods |
-| Stage 4 four-task results, configs, logs, evals | yes (after completion) | yes (after completion) |
-| Stage 4 four-task checkpoints (12 cells) and 243 GiB data | no | no (on network volume `m7r6xwanzb`; not yet copied to HF) |
+| Stage 4 four-task results, configs, logs, evals | yes | yes |
+| Stage 4 four-task checkpoints (12 cells, 35 MB each) and 243 GiB data | no | no (on network volume `m7r6xwanzb`; not yet copied to HF) |
 | Raw `intact-goal-e1-single-seed42.tar.gz` (296 MB) | no | no — duplicate of the extracted INTACT weights; source: `INTACT-JEPA/INTACT` |
 | Local `.git` metadata | n/a | no |
 
@@ -31,9 +31,11 @@ themselves were not copied off the ephemeral training pods; all pods were
 deleted after their artifacts were collected. Re-training is reproducible from
 the archived configs and seeds, with the caveat that raw weights are gone.
 
-**Stage 4:** the 300 GB high-performance network volume `m7r6xwanzb`
-(CA-MTL-1, ~$42/month) holds the 243 GiB four-task data, the training runs and
-the 12 four-task checkpoint sets. The Stage 4 checkpoints are **not yet backed
-up to GitHub/HF**; the volume is being kept until the archive/checkpoint
-decision is made. The Stage 4 results/configs/logs are added to both repos
-after evaluation.
+**Stage 4:** complete. The reports, 48 eval JSONs/sidecars, summary, logs and
+weight hashes are in both repos (GitHub commit and HF dataset commit at
+completion). The 300 GB high-performance volume `m7r6xwanzb` (CA-MTL-1,
+~$42/month) still holds the 243 GiB four-task data, training runs and the 12
+four-task checkpoint sets (35 MB each). Those weights are **not yet copied to
+GitHub/HF**; the volume is the only copy, so preserve it until the checkpoint
+archive decision is made. All training/eval pods and the temporary H100
+collector are stopped/terminated.

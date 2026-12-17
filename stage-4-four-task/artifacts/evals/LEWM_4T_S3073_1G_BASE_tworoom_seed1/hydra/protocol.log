@@ -1,0 +1,3 @@
+[2026-12-17 19:22:58,918][datasets][INFO] - JAX version 0.12.1 available.
+[2026-12-17 19:23:04,007][root][INFO] - Cached 'action' from '/workspace/stage4/evals/LEWM_4T_S3073_1G_BASE_tworoom_seed1/cache/datasets/tworoom.h5'
+[2026-12-17 19:23:06,187][root][INFO] - Cached 'proprio' from '/workspace/stage4/evals/LEWM_4T_S3073_1G_BASE_tworoom_seed1/cache/datasets/tworoom.h5'

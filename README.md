@@ -2,11 +2,12 @@
 
 Experiments testing SADL (Sun et al., [arXiv:2611.21596](https://arxiv.org/abs/2611.21596))
 using the official [zju3dv/SADL](https://github.com/zju3dv/SADL) implementation.
-Stages 1 and 2 ran on local CPU. Stages 2b (one A40) and 3 (seven A40s plus a
-short TI-JEPA A40) ran on RunPod; those pods have been deleted. Stage 3 is
-complete; Stage 4 (the joint four-task headline) is running on six A40s with a
-300 GB network volume. No arXiv submission, website update, or X post has been
-made.
+Stages 1 and 2 ran on local CPU. Stages 2b, 3 and 4 ran on RunPod; all training
+pods are stopped. Stage 3 and Stage 4 are complete. Stage 4's joint four-task
+run replicated the SADL LeWM initial-training gain (+18.06 pp, p ≈ 1.2e-9) but
+not INTACT (baseline already 92.5%; SADL +0.83 pp, ns). A 300 GB network volume
+retains the four-task data and checkpoints. No arXiv submission, website update,
+or X post has been made.
 
 ## Status at a glance
 
@@ -110,28 +111,38 @@ Details: [stage-3-fromscratch/RESULTS.md](stage-3-fromscratch/RESULTS.md),
 Raw weights were not copied off the pods; all 28 SHA-256 hashes are in
 [stage-3-fromscratch/weights_sha256.txt](stage-3-fromscratch/weights_sha256.txt).
 
-### Stage 4 — joint four-task headline (running)
+### Stage 4 — joint four-task headline (complete)
 
 The actual initial-training experiment: from-scratch joint four-task training
 (PushT, Cube, Reacher, TwoRoom), official INTACT_4T/LEWM_4T cells, seeds
 3072–3074, baseline `sadl_weight=0.0` vs SADL `0.01`, SIGReg 0.015, one epoch =
-22,782 optimizer steps per cell (12 cells total). Four-task data total ~260 GB
-decimal / 243 GiB; `datasets_sha256.txt` records the hashes.
+22,782 optimizer steps per cell (12 cells). All 12 cells completed; 48 task
+evaluations at 30 episodes/task (3 eval seeds ×10), INTACT Direct, LeWM CEM.
 
-Run started 2026-12-16 12:56 UTC on 300 GB high-performance volume
-`m7r6xwanzb` in CA-MTL-1; data downloaded and SHA-256 hashes match the Hugging
-Face LFS metadata. 4T on one A40 is **~1.8–2.0 s/step (~12 h per cell)** because
-four-task data loading is the bottleneck; the earlier ~4.6 h/cell projection
-was wrong. Revised plan (user choice): **12 A40s, one cell each** — six pods run
-the baseline arms, six pods run the SADL arms; all 12 are now training. Wall
-~12–14 h plus evaluation; ~$88–$94 compute. A ~$35 top-up was added (balance
-$93.68 before pod burn); StopAt extended to 2026-12-17 08:00 UTC for margin.
-Protocol/actual state: [stage-4-four-task/PROTOCOL.md](stage-4-four-task/PROTOCOL.md).
-Primary evaluation: all four tasks, INTACT Direct / LeWM CEM, seeds 0/1/42 × 10
-episodes, macro mean; n=3 training seeds.
+| Model | Baseline | SADL | Difference | Paired exact McNemar |
+|---|---:|---:|---:|---:|
+| INTACT | 92.50% | 93.33% | +0.83 pp | p = 0.728 |
+| LeWM | 54.17% | 72.22% | **+18.06 pp** | **p = 1.21 × 10⁻⁹** |
 
-The toy sweep is a separate project and is not evidence for Stage 4:
-[TOY_SEPARATE_PROJECT.md](TOY_SEPARATE_PROJECT.md).
+**The four-task initial-training result replicates for LeWM, not for INTACT in
+this run.** LeWM's baseline is low (54.17%) and SADL lifts it to 72.22% — inside
+the paper's SADL epoch-1 range (62.8–75.3%) — with every task improving. INTACT's
+baseline is already 92.50% (published epoch-1 baseline 28.2–54.4%), leaving no
+room; SADL's +0.83 pp is non-significant. This is a partial replication: strong
+LeWM support, no INTACT initial gain under our layout.
+
+Deviations: one A40 per cell (`world_size=1`, micro 256, global 256; portable
+fallback, no FA4); 30 episodes/task vs published 300; Cube/Reacher evaluated
+with `MUJOCO_GL=osmesa` because EGL hung. Full per-task/per-seed results and
+interpretation: [stage-4-four-task/RESULTS.md](stage-4-four-task/RESULTS.md).
+Protocol actual state: [stage-4-four-task/PROTOCOL.md](stage-4-four-task/PROTOCOL.md).
+
+Training/eval pods are stopped; volume `m7r6xwanzb` holds the 243 GiB data and
+the 12 four-task checkpoint sets (35 MB each; hashes in
+[stage-4-four-task/weights_sha256.txt](stage-4-four-task/weights_sha256.txt)).
+The 4T weights are not yet copied to HF/GitHub; volume retention is the current
+preservation mechanism. The toy sweep is a separate project and is not evidence
+for Stage 4: [TOY_SEPARATE_PROJECT.md](TOY_SEPARATE_PROJECT.md).
 
 ## Directory map
 
@@ -216,24 +227,25 @@ The toy sweep is a separate project and is not evidence for Stage 4:
 
 ## Immediate next step
 
-**Stage 4 (running): the joint four-task headline.** Protocol:
-[stage-4-four-task/PROTOCOL.md](stage-4-four-task/PROTOCOL.md). 12 cells:
-INTACT/LeWM × baseline/SADL × seeds 3072–3074, official 4T settings, 22,782
-steps per cell, four datasets (~260 GB) on a 300 GB network volume. User chose
-the 6 × A40 plan with a ~$40 top-up; six A40s started 2026-12-16 12:56 UTC;
-expected ~10 h plus evaluation. Current state is in the Stage 4 section above
-and in the protocol's "Actual execution" section.
+Stage 4 is complete and **LeWM's joint four-task initial-training gain
+replicated**; INTACT's baseline did not match the published low baseline in our
+one-GPU layout. The cleanest follow-ups, in order:
 
-TI-JEPA has no official four-task training cell; its 4T "results" are
-evaluations of official LeWM checkpoints, not a TI-JEPA 4T model. A 4T TI-JEPA
-with SADL would be a new exploratory adaptation and is deferred until the
-INTACT/LeWM 4T headline is done (Stage 4b, if budget remains).
+1. **Repeat INTACT 4T with the official 4-GPU layout** (or a 4-GPU H100/A40
+   node) to check whether the high INTACT baseline is a layout effect. The LeWM
+   result does not depend on this.
+2. **Preserve/archive the 12 four-task checkpoint sets** from volume
+   `m7r6xwanzb` (420 MB total) before deleting the volume. They are currently
+   the only copy.
+3. **TI-JEPA 4T** remains a separate exploratory adaptation: no official
+   TI-JEPA four-task cell exists, and its repo only trains PushT/Reacher. Not
+   part of the Sun et al. replication.
+4. Longer continuation / pre-collapse checkpoint for SADL as an add-on (the
+   remaining add-on lever).
 
-Earlier-stage next steps if needed: a longer continuation and/or a pre-collapse
-checkpoint for SADL as an add-on. Do not mix single-task Stage 3a, the toy, or
-Stage 2b into the 4T primary.
-
-For a write-up after Stage 4: report Stage 2b, Stage 3a, Stage 4 (4T), and the
-separate toy project separately. The toy is not evidence for or against Sun et
-al.'s four-task claim.
+For a write-up: report Stage 2b, Stage 3a, Stage 4 (4T), and the separate toy
+project separately. The defensible Stage 4 claim is **model-dependent**:
+LeWM's from-scratch four-task gain replicates; INTACT's baseline is already high
+in this layout, so no initial gain is observable. Do not say "SADL replicated"
+or "SADL failed" without the model/layout qualifier.
 

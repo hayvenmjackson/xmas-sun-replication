@@ -1,0 +1,7 @@
+[2026-12-17 19:24:40,284][OpenGL.platform.ctypesloader][INFO] - Failed to load library ( 'libOpenGL.so.0' ): libOpenGL.so.0: cannot open shared object file: No such file or directory
+[2026-12-17 19:24:40,299][OpenGL.acceleratesupport][INFO] - No OpenGL_accelerate module loaded: No module named 'OpenGL_accelerate'
+[2026-12-17 19:24:40,416][absl][INFO] - MUJOCO_GL=egl, attempting to import specified OpenGL backend.
+[2026-12-17 19:24:40,419][OpenGL.platform.ctypesloader][INFO] - Failed to load library ( 'libOpenGL.so.0' ): libOpenGL.so.0: cannot open shared object file: No such file or directory
+[2026-12-17 19:24:40,653][absl][INFO] - MuJoCo library version is: 3.8.1
+[2026-12-17 19:24:51,132][datasets][INFO] - JAX version 0.12.1 available.
+[2026-12-17 19:24:58,798][root][INFO] - Cached 'action' from '/workspace/stage4/evals/LEWM_4T_S3074_1G_cube_seed0/cache/datasets/ogbench/cube_single_expert.h5'

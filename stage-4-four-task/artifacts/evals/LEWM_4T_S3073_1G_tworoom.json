@@ -1,0 +1,29 @@
+{
+  "checkpoint": "/workspace/stage4/runs/LEWM_4T_S3073_1G/exports/tworoom",
+  "task": "tworoom",
+  "planner": "cem",
+  "seeds": [
+    {
+      "seed": 0,
+      "successes": 9,
+      "episodes": 10,
+      "success_rate": 90.0,
+      "gpu": "NVIDIA H100 80GB HBM3"
+    },
+    {
+      "seed": 1,
+      "successes": 10,
+      "episodes": 10,
+      "success_rate": 100.0,
+      "gpu": "NVIDIA H100 80GB HBM3"
+    },
+    {
+      "seed": 42,
+      "successes": 10,
+      "episodes": 10,
+      "success_rate": 100.0,
+      "gpu": "NVIDIA H100 80GB HBM3"
+    }
+  ],
+  "success_rate": 96.66666666666667
+}

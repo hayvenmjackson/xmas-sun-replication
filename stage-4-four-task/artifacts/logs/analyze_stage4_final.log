@@ -1,0 +1,8 @@
+INTACT macro baseline=92.50 SADL=93.33 diff=+0.83 pp
+  per-task baseline: {'pusht': 85.56, 'cube': 100.0, 'reacher': 85.56, 'tworoom': 98.89}
+  per-task SADL:     {'pusht': 88.89, 'cube': 100.0, 'reacher': 84.44, 'tworoom': 100.0}
+  paired all tasks: {'a_success': 333, 'b_success': 336, 'a_only': 15, 'b_only': 18, 'n_discordant': 33, 'exact_mcnemar_p': 0.7283324808813632, 'baseline_rate': 92.5, 'sadl_rate': 93.33333333333333}
+LEWM macro baseline=54.17 SADL=72.22 diff=+18.06 pp
+  per-task baseline: {'pusht': 52.22, 'cube': 41.11, 'reacher': 43.33, 'tworoom': 80.0}
+  per-task SADL:     {'pusht': 75.56, 'cube': 63.33, 'reacher': 53.33, 'tworoom': 96.67}
+  paired all tasks: {'a_success': 195, 'b_success': 260, 'a_only': 26, 'b_only': 91, 'n_discordant': 117, 'exact_mcnemar_p': 1.2129874896305885e-09, 'baseline_rate': 54.166666666666664, 'sadl_rate': 72.22222222222223}

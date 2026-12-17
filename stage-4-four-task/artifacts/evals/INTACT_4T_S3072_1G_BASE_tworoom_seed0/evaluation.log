@@ -1,0 +1,18 @@
+[2026-12-17 19:18:02,958][datasets][INFO] - JAX version 0.12.1 available.
+19:18:05 | INFO  | atomic_chec~| [atomic_save] installed crash-safe checkpoint plugin (write to sibling .tmp + fsync + atomic rename)
+[2026-12-17 19:18:07,101][root][INFO] - Cached 'action' from '/workspace/stage4/evals/INTACT_4T_S3072_1G_BASE_tworoom_seed0/cache/datasets/tworoom.h5'
+[2026-12-17 19:18:08,450][root][INFO] - Cached 'proprio' from '/workspace/stage4/evals/INTACT_4T_S3072_1G_BASE_tworoom_seed0/cache/datasets/tworoom.h5'
+19:18:10 | INFO  | utils.py    | Created ViT-tiny from scratch with config: {'hidden_size': 192, 'num_hidden_layers': 12, 'num_attention_heads': 3, 'intermediate_size': 768, 'image_size': 224, 'patch_size': 14}
+670809 valid starting points found for evaluation.
+[ 15311  37785  69496 161570 248523 283542 470870 586598 749198 783622]
+EVAL_ACTION_HISTORY={"block_size": 5, "current_dataset_row_action_used": false, "initial_rows": "rows[t-slots:t]", "mode": "expert_continuation", "module": "action_history", "n_blocks": 1, "online_update": "shift in executed primitive actions", "padding": "raw-zero left padding only before episode start", "slots": 5, "target_action_visible": false}
+/usr/local/lib/python3.12/dist-packages/gymnasium/utils/passive_env_checker.py:130: UserWarning: [33mWARN: The obs returned by the `reset()` method was expecting a numpy array, actual type: <class 'torch.Tensor'>[0m
+  logger.warn(
+/usr/local/lib/python3.12/dist-packages/gymnasium/spaces/box.py:424: UserWarning: [33mWARN: Casting input x to numpy array.[0m
+  gym.logger.warn("Casting input x to numpy array.")
+/usr/local/lib/python3.12/dist-packages/gymnasium/utils/passive_env_checker.py:130: UserWarning: [33mWARN: The obs returned by the `step()` method was expecting a numpy array, actual type: <class 'torch.Tensor'>[0m
+  logger.warn(
+/usr/local/lib/python3.12/dist-packages/gymnasium/spaces/box.py:424: UserWarning: [33mWARN: Casting input x to numpy array.[0m
+  gym.logger.warn("Casting input x to numpy array.")
+{'success_rate': 100.0, 'episode_successes': array([ True,  True,  True,  True,  True,  True,  True,  True,  True,
+        True]), 'seeds': None, 'solver_timing': {'candidate_action_steps_sum': 0.0, 'candidate_action_steps_mean': 0.0, 'configured_rollout_budget_sum': 0.0, 'configured_rollout_budget_mean': 0.0, 'get_cost_calls_sum': 0.0, 'get_cost_calls_mean': 0.0, 'solve_time_sum': 0.5106728947721422, 'solve_time_mean': 0.5106728947721422, 'num_solves': 1.0}, 'eval_total_time': 1.3802967071533203, 'cem_time_per_step': 0.5106728947721422, 'cem_time_per_episode': 0.051067289477214214, 'get_cost_calls': 0.0, 'rollout_candidates': 0.0, 'configured_rollout_candidates_per_solve': 0.0}

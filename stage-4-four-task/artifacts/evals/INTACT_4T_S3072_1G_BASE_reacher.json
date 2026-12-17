@@ -1,0 +1,29 @@
+{
+  "checkpoint": "/workspace/stage4/runs/INTACT_4T_S3072_1G_BASE/exports/reacher",
+  "task": "reacher",
+  "planner": "direct",
+  "seeds": [
+    {
+      "seed": 0,
+      "successes": 9,
+      "episodes": 10,
+      "success_rate": 90.0,
+      "gpu": "NVIDIA H100 80GB HBM3"
+    },
+    {
+      "seed": 1,
+      "successes": 9,
+      "episodes": 10,
+      "success_rate": 90.0,
+      "gpu": "NVIDIA H100 80GB HBM3"
+    },
+    {
+      "seed": 42,
+      "successes": 8,
+      "episodes": 10,
+      "success_rate": 80.0,
+      "gpu": "NVIDIA H100 80GB HBM3"
+    }
+  ],
+  "success_rate": 86.66666666666667
+}

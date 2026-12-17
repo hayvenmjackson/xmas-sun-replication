@@ -22,14 +22,14 @@
     "results_sha256": "317640fefbed9d805d48a0318f94c5dde492c239c9345de3cc0740b76ca84644",
     "checkpoint_sha256": "62717a29698f588d7d10013f95b96a3f80ec5df68043d64d2a793eaeed377392"
   },
-  "readme_sha256": "c9a64f725cae7fa87b6f41ff73849e644a26f1275d776b2f2516bdc4939011e1",
+  "readme_sha256": "7175488f5b90e3f14ff93857eb9250a9b4d087e8bdd233745d1e5147e1f88ea7",
   "toy_separate_project": {
     "boundary": "TOY_SEPARATE_PROJECT.md",
     "sha256": "eddb3aff5d9ad665b4094bf9d1ed83f4c791dead693ecb29bd6ca4434d45b1c1",
     "note": "Stage 1/3b toy sweep is a separate research project/paper; not evidence for the SADL replication."
   },
   "old_void_readme_sha256": "26e75bb30ea7619de31937e15edcbd985424a23b2872e5a1f59414983561f971",
-  "runpod_resources": "Stage 2b: one A40 (deleted); Stage 3: seven A40s + TI-JEPA A40 (all deleted); Stage 4 active: 12 A40 pods (six baseline: tigmo5fv3i82p7, msdiyeymcnsajp, cp8gnmqoobnwg1, manwlfyzlygg83, s1xjc1kp9r7z1s, 69piydbs0clc3d; six SADL: 3dvf2direl8akc, 1hh0yzaztreiws, ocg90hekgyx940, kba5mskntmikjh, at1mwz6w8bh5j6, pbqe085a4laa2h) and 300 GB network volume m7r6xwanzb; downloader xw82u6np5u2vjg deleted",
+  "runpod_resources": "Stages 2b/3 pods all deleted. Stage 4: 12 A40 training pods + collector H100 achpx22q5ih7xh + reader g77su325hvwmkb are all EXITED/terminated; 300 GB network volume m7r6xwanzb remains (data + 12 four-task checkpoint sets). Downloader xw82u6np5u2vjg and earlier collector qalgh7fnhic1i8 deleted.",
   "publication": "none; no arXiv, website, or X post",
   "stage2b": {
     "status": "pilot complete; negative SADL add-on result; n=1 historical checkpoint per model",
@@ -80,22 +80,35 @@
     },
     "toy_3b": {"pre_specified_best_relative": 0.1148, "posthoc_best_relative": 0.1227, "official_anchor_relative": 0.02327837844325354},
     "tijepa_3c": {"mean_baseline_v_t_mse": 0.5227438889329679, "mean_sadl_v_t_mse": 0.5286808855575761, "status": "exploratory null"},
-    "scope_caveat": "README epoch-1 headline is joint four-task training; Stage 3a cells are single-task PushT. 4T needs ~260 GB data and 22,782 steps/cell; not run and not refuted.",
+    "scope_caveat": "README epoch-1 headline is joint four-task training; Stage 3a cells are single-task PushT. Stage 4 subsequently ran 4T (see stage4).",
     "weights": "Raw Stage 3 arm weights were not copied off the ephemeral pods; all 28 SHA-256 hashes are archived."
   },
   "stage4": {
-    "status": "running since 2026-12-16 12:56 UTC; 12 A40 pods now one cell each (6 baseline + 6 SADL); 300 GB volume; evaluation pending",
+    "status": "complete; 12/12 training cells and 48/48 task evals; LeWM initial-training gain replicated, INTACT not; all pods stopped",
     "protocol": "stage-4-four-task/PROTOCOL.md",
-    "protocol_sha256": "a83e6b18aaa255483c7ef980cf75e44546427a1d78362ca073e3debb4da83af7",
+    "protocol_sha256": "2176d8ed3cb8a6adcf122fd30362473343b1f1d52cbde95209603d702b2223c0",
+    "results": "stage-4-four-task/RESULTS.md",
+    "results_sha256": "1a1bf0bf57bc6caa878618dc007b4ed24144c7d2c074b6ad7e3ce92679a5b30b",
+    "summary": "stage-4-four-task/stage4_summary.json",
+    "summary_sha256": "07a7ffcf8ade1ee30db8ed896734d8d1123ae02bbd88c8f6823cbe05b0d63a8d",
+    "weights_sha256": "stage-4-four-task/weights_sha256.txt",
+    "weights_sha256_sha256": "671d82995e1e2a47b4de5e863cf33e57d6029ea13e1f9e0f48fde7cc8add013b",
     "scope": "joint four-task PushT/Cube/Reacher/TwoRoom, INTACT/LEWM, baseline vs SADL, seeds 3072-3074, 22,782 steps/cell",
-    "user_choice": "12 A40 pods, one cell each, ~$35 top-up confirmed; 300 GB network volume + ~260 GB data; wall ~12-13 h",
+    "user_choice": "12 A40 pods, one cell each; 300 GB network volume + ~260 GB data",
     "run_cell_script": "stage-4-four-task/run_cell.sh",
     "run_cell_sha256": "a0e60d9754a74a4c173de3549cd60ba2b4198869bec723ef15872fa0b00e1be5",
     "analysis_script": "stage-4-four-task/analyze_stage4.py",
     "analysis_script_sha256": "f0b1a533d76144f99f9bfa9c0abdb592b4cc3dfe6683e3e95c14fa62db924f6b",
     "speed_correction": "4T A40 is ~1.8-2.3 s/step (~12-14 h/cell) due to four-task data loading; 2 cells/pod would be ~24 h. Baseline arms were restarted one-cell-per-pod at 13:22-13:23 UTC; SADL pods started 13:20-13:21 UTC.",
-    "stop_at": "baseline pods 2026-12-17T03:30:00Z; SADL pods 2026-12-17T05:00:00Z",
+    "stop_at": "baseline pods 2026-12-17T03:30:00Z; SADL pods 2026-12-17T05:00:00Z (all reached; pods EXITED)",
     "balance_after_topup": 110.7063395366,
+    "evaluation": "48 evals, 30 episodes/task (3 eval seeds x10); INTACT Direct; LeWM CEM; cube/reacher with MUJOCO_GL=osmesa",
+    "primary_result": {
+      "INTACT": {"baseline": 92.5, "sadl": 93.33333333333333, "difference_pp": 0.8333333333333357, "exact_mcnemar_p": 0.7283324808813632, "baseline_successes": 333, "sadl_successes": 336, "episodes": 360},
+      "LEWM": {"baseline": 54.166666666666664, "sadl": 72.22222222222223, "difference_pp": 18.055555555555557, "exact_mcnemar_p": 1.2129874896305885e-09, "baseline_successes": 195, "sadl_successes": 260, "episodes": 360}
+    },
+    "interpretation": "LeWM four-task epoch-1 baseline 54.17 -> SADL 72.22 (+18.06 pp, p~1.2e-9) replicates; INTACT baseline already 92.50 (published 28.2-54.4) so +0.83 pp is null. Model-dependent replication; single-GPU layout and 30/task are deviations.",
+    "weights_status": "12 four-task weight sets (35 MB each) remain on volume m7r6xwanzb; not yet copied to HF/GitHub; volume is the only copy.",
     "volume": {"id": "m7r6xwanzb", "size_gb": 300, "type": "HIGH_PERFORMANCE", "data_center": "CA-MTL-1", "mount": "/workspace/stage4"},
     "pods": {
       "INTACT_3072_BASE": "tigmo5fv3i82p7",
