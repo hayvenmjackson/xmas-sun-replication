@@ -513,7 +513,7 @@ def build(lang):
             flush_para(buf)
             heading = stripped[3:]
             add_heading(doc, heading, 1)
-            in_refs = heading.strip().lower() == "references"
+            in_refs = heading.strip().lower() in {"references", "références"}
             i += 1
             continue
         if stripped.startswith("# "):
