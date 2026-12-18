@@ -22,7 +22,7 @@
     "results_sha256": "317640fefbed9d805d48a0318f94c5dde492c239c9345de3cc0740b76ca84644",
     "checkpoint_sha256": "62717a29698f588d7d10013f95b96a3f80ec5df68043d64d2a793eaeed377392"
   },
-  "readme_sha256": "dc43950280393115a043509fa78f9b819a83a3e0ecbf55d0b0ef6f9e1efe30a3",
+  "readme_sha256": "52bb9d0c4d629b18d69edb6ff75a9233542a7c29c8ae6143dbd238f3d65c7c66",
   "toy_separate_project": {
     "boundary": "TOY_SEPARATE_PROJECT.md",
     "sha256": "eddb3aff5d9ad665b4094bf9d1ed83f4c791dead693ecb29bd6ca4434d45b1c1",
@@ -135,13 +135,17 @@
     "note": "TI-JEPA has no official four-task training cell; 4T TI-JEPA is deferred and would be exploratory."
   },
   "paper": {
-    "status": "English and French draft complete; arXiv-style DOCX on Desktop and in paper/",
-    "en_docx": "paper/SADL_FOUR_TASK_REPLICATION_DRAFT_EN.docx",
-    "en_docx_sha256": "86a14436b6d6bebbdee63c5b911362d5183fefad4a2076e33583d96db71fefaf",
+    "status": "Guest-edited English PDF is canonical and replaces the previous English DOCX; French DOCX remains a draft",
+    "en_pdf": "paper/SADL_FOUR_TASK_REPLICATION_DRAFT_EN.pdf",
+    "en_pdf_sha256": "8e88e72dbf5be24af3a1ae6bb45e1d781564ce8fa27fe07c50517a7b5b13fb77",
+    "en_pdf_source": "C:/Users/hayve/Downloads/Preprint Draft - _When Does SADL Help_.md.pdf",
     "fr_docx": "paper/SADL_FOUR_TASK_REPLICATION_DRAFT_FR.docx",
     "fr_docx_sha256": "c4e53488460579c96b0bfc050b4b777dc1363b3152f9f461962fb0ea9c34feef",
-    "desktop_en": "C:/Users/hayve/Desktop/SADL_FOUR_TASK_REPLICATION_DRAFT_EN.docx",
     "desktop_fr": "C:/Users/hayve/Desktop/SADL_FOUR_TASK_REPLICATION_DRAFT_FR.docx",
+    "docs": ["README.md", "MODELS.md", "PUBLIC_LINKS.md", "HF_README.md", "LICENSE", "NOTICE.md", "CITATION.cff", "BACKUP.md"],
+    "public_release": {"github": "https://github.com/hayvenmjackson/xmas-sun-replication", "huggingface": "https://huggingface.co/datasets/krummholz-ai/xmas-sun-replication", "github_public": true, "huggingface_public": true, "date": "2026-12-18"},
+    "paper_note": "The edited PDF abstract still says the claim is supported for INTACT while the body and results say INTACT is a ceiling/null; documentation treats INTACT as a ceiling result.",
+    "models_status": "Stage 1 initializations and trained models, Stage 2 TI-JEPA, Stage 2b historical checkpoints are public; Stage 3 weights not preserved; Stage 4 weights pending later upload; no Stage 4 untrained snapshot. See MODELS.md.",
     "source_en": "paper/paper_en_full.md",
     "source_en_sha256": "17e81c0810d52f1a6acc8aaaddbc5faec82b34ceb1ba40526ff68775a8ef5211",
     "source_fr": "paper/paper_fr.md",

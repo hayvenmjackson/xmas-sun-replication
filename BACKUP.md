@@ -1,9 +1,9 @@
 # Off-machine backups
 
-Two private copies of this research folder are maintained:
+Two public copies of this research folder are maintained:
 
-- **GitHub**: <https://github.com/hayvenmjackson/xmas-sun-replication> (private)
-- **Hugging Face**: <https://huggingface.co/datasets/krummholz-ai/xmas-sun-replication> (private dataset repo)
+- **GitHub**: <https://github.com/hayvenmjackson/xmas-sun-replication>
+- **Hugging Face**: <https://huggingface.co/datasets/krummholz-ai/xmas-sun-replication>
 
 They are not byte-identical, for size reasons:
 
@@ -15,8 +15,9 @@ They are not byte-identical, for size reasons:
 | Stage 2b historical INTACT/LeWM checkpoints | no | yes (extracted INTACT weights + LeWM) |
 | Stage 3 results, per-seed artifacts, toy grids, TI-JEPA exploratory results | yes | yes |
 | Stage 3 arm weights (28 checkpoints) | no | no — sha256 only (`weights_sha256.txt`); raw weights were not copied off the ephemeral pods |
+| Paper (English PDF, French DOCX, figure, stats, sources) | yes | yes (PDF and French DOCX; sources on GitHub) |
 | Stage 4 four-task results, configs, logs, evals | yes | yes |
-| Stage 4 four-task checkpoints (12 cells, 35 MB each) and 243 GiB data | no | no (on network volume `m7r6xwanzb`; not yet copied to HF) |
+| Stage 4 four-task checkpoints (12 cells, 35 MB each) and 243 GiB data | no | no (on network volume `m7r6xwanzb`; weights pending a later public upload; see `MODELS.md`) |
 | Raw `intact-goal-e1-single-seed42.tar.gz` (296 MB) | no | no — duplicate of the extracted INTACT weights; source: `INTACT-JEPA/INTACT` |
 | Local `.git` metadata | n/a | no |
 
@@ -35,7 +36,13 @@ the archived configs and seeds, with the caveat that raw weights are gone.
 weight hashes are in both repos (GitHub commit and HF dataset commit at
 completion). The 300 GB high-performance volume `m7r6xwanzb` (CA-MTL-1,
 ~$42/month) still holds the 243 GiB four-task data, training runs and the 12
-four-task checkpoint sets (35 MB each). Those weights are **not yet copied to
-GitHub/HF**; the volume is the only copy, so preserve it until the checkpoint
-archive decision is made. All training/eval pods and the temporary H100
-collector are stopped/terminated.
+four-task checkpoint sets (35 MB each). Those weights are **not yet in the
+public repos**; they are pending a later upload, and the volume is currently the
+only copy, so preserve it. See `MODELS.md` for the full inventory. All
+training/eval pods are stopped/terminated. The English paper is the author's
+edited PDF; the French draft is the DOCX in `paper/`.
+
+**Public release:** the GitHub repository and Hugging Face dataset were made
+public on December 18, 2026. The website source repository remains private
+under Krummholz's standing rule; the public pages were merged in PR #54
+(`2323a1d`) but not redeployed.

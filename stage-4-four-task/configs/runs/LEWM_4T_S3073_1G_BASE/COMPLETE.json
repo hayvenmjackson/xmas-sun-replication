@@ -1,0 +1,9 @@
+{
+  "cell": "LEWM_4T_S3073_1G_BASE",
+  "optimizer_steps": 22782,
+  "total_windows": 5832000,
+  "elapsed_seconds": 43422.535303501994,
+  "export_dir": "/workspace/stage4/runs/LEWM_4T_S3073_1G_BASE/exports",
+  "pbn": false,
+  "parameter_ema": false
+}

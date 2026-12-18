@@ -1,0 +1,9 @@
+{
+  "cell": "INTACT_4T_S3073_1G_BASE",
+  "optimizer_steps": 22782,
+  "total_windows": 5832000,
+  "elapsed_seconds": 47284.78256873402,
+  "export_dir": "/workspace/stage4/runs/INTACT_4T_S3073_1G_BASE/exports",
+  "pbn": false,
+  "parameter_ema": false
+}

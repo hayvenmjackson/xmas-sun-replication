@@ -1,0 +1,62 @@
+cff-version: 1.2.0
+message: "If you use this replication, cite the draft paper and the SADL paper."
+title: "When Does SADL Help? A Four-Task Replication on LeWM and INTACT"
+type: software
+authors:
+  - family-names: Jackson
+    given-names: Hayven
+    affiliation: Krummholz AI
+year: 2026
+version: 0.1.0
+license: MIT
+repository-code: "https://github.com/hayvenmjackson/xmas-sun-replication"
+url: "https://github.com/hayvenmjackson/xmas-sun-replication"
+abstract: >-
+  A from-scratch joint four-task replication of SADL on LeWM and INTACT,
+  with 12 cells, three training seeds, 48 evaluations and a paper-versus-release
+  protocol audit.
+keywords:
+  - SADL
+  - joint-embedding predictive architecture
+  - representation collapse
+  - world models
+  - LeWM
+  - INTACT
+  - replication
+preferred-citation:
+  type: article
+  title: "When Does SADL Help? A Four-Task Replication on LeWM and INTACT"
+  authors:
+    - family-names: Jackson
+      given-names: Hayven
+      affiliation: Krummholz AI
+  year: 2026
+  status: preprint
+  note: "Draft of December 17, 2026; not peer reviewed."
+references:
+  - type: article
+    title: "SADL: On the Demand-Supply Geometry of Representation Collapse"
+    authors:
+      - family-names: Sun
+        given-names: Junhan
+      - family-names: Feng
+        given-names: Yigui
+      - family-names: Liu
+        given-names: Mingzhe
+      - family-names: Xu
+        given-names: Haoyan
+      - family-names: Ye
+        given-names: Lei
+      - family-names: Han
+        given-names: Ziqi
+      - family-names: Bai
+        given-names: Hanru
+      - family-names: Zhang
+        given-names: Yanzhao
+      - family-names: Zhao
+        given-names: Hao
+      - family-names: Zhang
+        given-names: Guofeng
+    year: 2026
+    doi: "10.48550/arXiv.2611.21596"
+    url: "https://arxiv.org/abs/2611.21596"

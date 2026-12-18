@@ -1,5 +1,7 @@
 # Xmas 2026 SADL Replication Experiment
 
+**Public release.** GitHub: <https://github.com/hayvenmjackson/xmas-sun-replication> · Hugging Face: <https://huggingface.co/datasets/krummholz-ai/xmas-sun-replication> · Copyable links and post text: [PUBLIC_LINKS.md](PUBLIC_LINKS.md) · Model and weight inventory: [MODELS.md](MODELS.md). The canonical English paper is the author's edited PDF [paper/SADL_FOUR_TASK_REPLICATION_DRAFT_EN.pdf](paper/SADL_FOUR_TASK_REPLICATION_DRAFT_EN.pdf).
+
 Experiments testing SADL (Sun et al., [arXiv:2611.21596](https://arxiv.org/abs/2611.21596))
 using the official [zju3dv/SADL](https://github.com/zju3dv/SADL) implementation.
 Stages 1 and 2 ran on local CPU. Stages 2b, 3 and 4 ran on RunPod; all training
@@ -9,10 +11,14 @@ gain (+18.06 pp, episode-level p ≈ 1.2e-9; seed-level p = 0.25) but not INTACT
 (baseline already 92.5%; SADL +0.83 pp, ns). The released code differs from the
 paper's reported configuration on batch, steps and SIGReg weight; see
 `stage-4-four-task/RESULTS.md` and `paper/`. A 300 GB network volume retains the
-four-task data and checkpoints. Bilingual draft papers are in `paper/` and on
-the Desktop; the public website's Investor Training Results and R&D pages were
-updated (PR #54, main `2323a1d`, not deployed). No arXiv submission or X post has
-been made.
+four-task data and checkpoints; Stage 4 weights are not yet mirrored, see
+[MODELS.md](MODELS.md). Bilingual draft papers are in `paper/` and on the
+The canonical English paper is `paper/SADL_FOUR_TASK_REPLICATION_DRAFT_EN.pdf`.
+Its abstract still says the claim is supported for INTACT, while its body and
+the results say INTACT is a ceiling/null; the repository documentation treats
+INTACT as a ceiling result. The public website's Investor Training Results and
+R&D pages were updated in source (PR #54, main `2323a1d`) but not deployed. No
+arXiv submission or X post has been made.
 
 ## Status at a glance
 
@@ -155,20 +161,25 @@ because EGL hung. Full per-task/per-seed results:
 [stage-4-four-task/RESULTS.md](stage-4-four-task/RESULTS.md). Protocol actual
 state: [stage-4-four-task/PROTOCOL.md](stage-4-four-task/PROTOCOL.md).
 
-Bilingual draft paper: [paper/SADL_FOUR_TASK_REPLICATION_DRAFT_EN.docx](paper/SADL_FOUR_TASK_REPLICATION_DRAFT_EN.docx)
-and [paper/SADL_FOUR_TASK_REPLICATION_DRAFT_FR.docx](paper/SADL_FOUR_TASK_REPLICATION_DRAFT_FR.docx);
-Desktop copies and source are in `paper/`. Research main is at `f9cc36d`; the
-website update is PR #54, merged to main as `2323a1d`, not deployed.
+Canonical English paper: [paper/SADL_FOUR_TASK_REPLICATION_DRAFT_EN.pdf](paper/SADL_FOUR_TASK_REPLICATION_DRAFT_EN.pdf), the author's edited copy. It replaces the previous DOCX.
+French draft: [paper/SADL_FOUR_TASK_REPLICATION_DRAFT_FR.docx](paper/SADL_FOUR_TASK_REPLICATION_DRAFT_FR.docx).
+Sources and figures are in `paper/`. The website update is PR #54, merged to the
+website repository's main as `2323a1d`, not deployed.
 
 Training/eval pods are stopped; volume `m7r6xwanzb` holds the 243 GiB data and
 the 12 four-task checkpoint sets (35 MB each; hashes in
 [stage-4-four-task/weights_sha256.txt](stage-4-four-task/weights_sha256.txt)).
-The 4T weights are not yet copied to HF/GitHub; volume retention is the current
-preservation mechanism. The toy sweep is a separate project and is not evidence
-for Stage 4: [TOY_SEPARATE_PROJECT.md](TOY_SEPARATE_PROJECT.md).
+The 4T weights are not yet copied to HF/GitHub; the full inventory and the
+planned later upload are in [MODELS.md](MODELS.md). The toy sweep is a separate
+project and is not evidence for Stage 4:
+[TOY_SEPARATE_PROJECT.md](TOY_SEPARATE_PROJECT.md).
 
 ## Directory map
 
+- `MODELS.md` — model and weight inventory, including what is missing and why.
+- `PUBLIC_LINKS.md` — copyable public links and suggested X post text.
+- `LICENSE`, `NOTICE.md`, `CITATION.cff` — licensing, third-party terms, citation.
+- `HF_README.md` — the Hugging Face dataset card with YAML metadata.
 - `stage-1-tiny/` — clean tiny-model rerun: protocol, report, scripts, raw JSON,
   checkpoints, initializations, audit manifest.
   - `PROTOCOL.md`, `RESULTS.md`
